@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.6.4</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.6.5</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -209,9 +209,9 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.6.4</td></tr>
+    <tr><td>Firmware</td><td>1.0.6.5</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>26.11.2026</td></tr>
+    <tr><td>Stand</td><td>29.11.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -223,7 +223,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.6.4</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.6.5</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -700,6 +700,8 @@ Server-Schema</a></li>
 <li><a href="#zwei-dateien-ein-stand" id="toc-zwei-dateien-ein-stand">23.4 ⚠️ Zwei Dateien, ein Stand</a></li>
 <li><a href="#was-der-ablauf-voraussetzt" id="toc-was-der-ablauf-voraussetzt">23.5 Was der Ablauf
 voraussetzt</a></li>
+<li><a href="#herkunftsprüfung-für-schreibende-anfragen-seit-1.0.6.5" id="toc-herkunftsprüfung-für-schreibende-anfragen-seit-1.0.6.5">23.6
+Herkunftsprüfung für schreibende Anfragen (seit 1.0.6.5)</a></li>
 </ul></li>
 <li><a href="#der-akku-was-gemessen-ist-und-was-nicht" id="toc-der-akku-was-gemessen-ist-und-was-nicht">24 Der Akku: was
 gemessen ist — und was nicht</a>
@@ -8889,6 +8891,60 @@ Update dauert länger, und ohne diese Klammer ginge die Uhr mitten im
 Schreiben des Abbilds dunkel. Der Countdown läuft dabei bewusst weiter —
 nur sein Zuschlagen wird unterdrückt, sodass nach dem Aufheben sofort
 wieder das normale Verhalten gilt.</p>
+<h2 id="herkunftsprüfung-für-schreibende-anfragen-seit-1.0.6.5">23.6
+Herkunftsprüfung für schreibende Anfragen (seit 1.0.6.5)</h2>
+<p>Der Browser schickt die gemerkte Anmeldung (Basic-Anmeldung) bei
+<strong>jedem</strong> Aufruf an die Uhr mit, auch dann, wenn eine
+fremde Webseite im selben Browser ein Formular an die Uhr abschickt.
+Ohne Gegenmaßnahme könnte so eine beliebige Seite im Internet eine
+Meldung senden, die Uhr neu starten, das Land und damit die
+Sendefrequenz umstellen oder ein Abbild hochladen.</p>
+<p><code>CR_OTA_HerkunftOk()</code> (<code>CR_OTA.cpp</code>) prüft
+deshalb jede <strong>POST</strong>-Anfrage, bevor Cookie oder Kennwort
+angesehen werden. Beide Server auf Port 80 nutzen sie, also WebUI und
+eigener OTA-Server:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Kopfzeile der Anfrage</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Origin</code> vorhanden, Host gleich dem
+<code>Host</code>-Kopf</td>
+<td>erlaubt</td>
+</tr>
+<tr>
+<td>kein <code>Origin</code>, <code>Referer</code> mit passendem
+Host</td>
+<td>erlaubt</td>
+</tr>
+<tr>
+<td>weder <code>Origin</code> noch <code>Referer</code></td>
+<td>erlaubt: kein Browser (curl, eigene Werkzeuge); Browser schicken bei
+POST immer <code>Origin</code></td>
+</tr>
+<tr>
+<td>fremder Host, <code>Origin: null</code>, kein Schema</td>
+<td><strong>403</strong>, Logzeile <code>[WEBUI_ERR]</code> bzw.
+<code>[OTA_ERR]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Beim Firmware-Upload läuft der Upload-Rückruf vor dem
+Antwort-Handler. Die Prüfung weist dort <strong>still</strong> ab:
+<code>s_state</code> wird nicht <code>RUNNING</code>, also schreiben die
+folgenden Datenstücke nichts. Die 403 und die Logzeile kommen einmal aus
+dem Antwort-Handler. Damit das funktioniert, müssen <code>Origin</code>
+und <code>Referer</code> per <code>collectHeaders()</code> gesammelt
+werden; ohne diesen Aufruf liefert der WebServer die Kopfzeilen leer
+zurück, und die Prüfung ließe alles durch.</p>
 <h1 id="der-akku-was-gemessen-ist-und-was-nicht">24 Der Akku: was
 gemessen ist — und was nicht</h1>
 <p>Die Akkulaufzeit ist ein erklärtes Projektziel. Dieses Kapitel sagt,

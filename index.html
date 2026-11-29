@@ -61,8 +61,8 @@
       <label class="field">
         <span class="field-label">Board / Firmware</span>
         <select id="board">
-          <option value="twatch-s3-plus" data-version="1.0.6.4">
-            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.6.4
+          <option value="twatch-s3-plus" data-version="1.0.6.5">
+            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.6.5
           </option>
           <option value="heltec-wireless-paper" data-version="v4.35p - v4.35p.09.01">
             Heltec Wireless Paper — MeshCom v4.35p - v4.35p.09.01
@@ -173,8 +173,8 @@
     </section>
 
     <section class="card" data-fw="twatch-s3-plus" hidden>
-      <h2>Diese Firmware: MeshCom Watch v1.0.6.4<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
-      <p class="muted">Stand 2026-11-28 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
+      <h2>Diese Firmware: MeshCom Watch v1.0.6.5<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
+      <p class="muted">Stand 2026-11-29 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
 
       <p style="margin-top:12px">Die MeshCom Watch macht aus der LilyGo T-Watch eine tragbare MeshCom-Station
         am Handgelenk: Meldungen über LoRa auf 433&nbsp;MHz senden und empfangen, die eigene Position baken,
@@ -262,6 +262,10 @@
 
       <p class="muted" style="margin-top:18px"><b>🆕&nbsp;Zuletzt dazugekommen</b></p>
       <ul class="changelog">
+        <li>🔒&nbsp;<b>Webseite der Uhr abgesichert</b> – Änderungen (Senden, Einstellungen, Neustart,
+            Update) nimmt die Uhr nur noch von ihrer eigenen Seite an; eine fremde Webseite im
+            selben Browser kann an der Uhr nichts auslösen. Neu in der Emoji-Schrift: 👌 💡 🥶 😞
+            (1.0.6.5).</li>
         <li>🕐&nbsp;<b>Uhrzeit mit Rangfolge</b> – Netz, Satellit, Telefon, eingebaute Uhr, Funknetz:
             Satellit und Telefon korrigieren eine Uhr, die mehr als fünf Sekunden danebenliegt,
             solange keine genauere Quelle sie gestellt hat. Ein Zeittelegramm aus dem Funknetz
@@ -277,9 +281,6 @@
         <li>🏓&nbsp;<b>Ping an aktuelle MeshCom-Knoten</b> – die Uhr erkennt die Antwort von Knoten
             mit der Firmware 4.40a ab 22.11. und zeigt Laufzeit und Weg; dazu eine neue
             Systemgrundlage, Arduino 3.3.13 (1.0.6.0).</li>
-        <li>🔔&nbsp;<b>Ton je Gruppe</b> – jede Ebene (ALL, DM, jede Gruppe) lässt sich laut, leise
-            (nur Vibration) oder stumm stellen: Langdruck auf ihr Feld in der Übersicht, Knopf „Ton“
-            (1.0.5.54).</li>
       </ul>
       <p class="muted" style="margin-top:6px; font-size:0.9em">Alles Frühere steht unten in der
         Versionsgeschichte.</p>
@@ -335,7 +336,7 @@
 
       <details class="fold">
         <summary><span class="fold-head"><b>✉️ Meldungen</b>
-          <span class="fold-teaser">Übersicht nach Gruppen · Schreiben mit T9 · 98 Emojis und 32 Flaggen · Ton je Gruppe</span></span></summary>
+          <span class="fold-teaser">Übersicht nach Gruppen · Schreiben mit T9 · 102 Emojis und 32 Flaggen · Ton je Gruppe</span></span></summary>
         <ul class="changelog">
           <li><b>Übersicht nach Ebenen</b> – farbige Felder für <b>ALL</b>, <b>DM</b> und bis zu sechs
               eigene Gruppen (<code>--setgrc</code>): volle Farbe = Ungelesenes, hell = nichts Neues,
@@ -362,7 +363,7 @@
           <li><b>Gelesen und gelöscht</b> – „Alle als gelesen“ auf der Webseite, die Uhr zieht sofort
               mit. Ein Langdruck auf ein Feld der Übersicht bietet „Alle löschen“ und „Nur gelesene
               löschen“.</li>
-          <li><b>Emojis, Flaggen und Schrift</b> – 98 Emojis und 32 Länderflaggen 🇦🇹🇩🇪🇨🇭 als Bildschrift;
+          <li><b>Emojis, Flaggen und Schrift</b> – 102 Emojis und 32 Länderflaggen 🇦🇹🇩🇪🇨🇭 als Bildschrift;
               die Schrift deckt neben Deutsch auch die Sprachen der Nachbarländer ab (ę ż ć ś ń …).</li>
           <li><b>Ton je Ebene</b> – ALL, DM und jede Gruppe einzeln auf <b>laut</b>, <b>leise</b> (kein
               Ton, Vibration und Schirm bleiben) oder <b>stumm</b> (nichts, der Schirm bleibt dunkel).
@@ -517,6 +518,8 @@
         <summary><span class="fold-head"><b>🗓️ Versionsgeschichte</b>
           <span class="fold-teaser">Was seit 1.0.4.40 dazukam – für alle, die per Update nachziehen</span></span></summary>
         <ul class="changelog verlauf">
+          <li><b>1.0.6.5</b> – Webseite der Uhr nimmt Änderungen nur von der eigenen Seite an
+              (Schutz gegen fremde Webseiten im selben Browser); vier neue Emojis 👌 💡 🥶 😞.</li>
           <li><b>1.0.6.4</b> – Satellit und Telefon korrigieren die Uhr nach derselben Rangfolge;
               33 weitere Befehle der Vorlage erkannt.</li>
           <li><b>1.0.6.3</b> – Uhrzeit nach Rangfolge der Quellen, Zeittelegramme stellen nur
@@ -812,7 +815,7 @@
       <a href="https://github.com/icssw-org/MeshCom-Firmware" target="_blank" rel="noopener">MeshCom</a>
       (<a href="https://icssw.org" target="_blank" rel="noopener">icssw.org</a>)
     </p>
-    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-11-28 08:07 (CET)</p>
+    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-11-29 09:50 (CET)</p>
   </footer>
 
   <script src="app.js?v=20261115"></script>

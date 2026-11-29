@@ -1,4 +1,4 @@
 {
-  "version": "1.0.6.4",
-  "notes": "GPS und Telefon stellen die Uhr jetzt nach derselben Rangfolge: sie korrigieren eine Uhr, die mehr als 5 Sekunden danebenliegt, solange seit dem Start keine genauere Quelle (GPS vor Telefon, NTP vor GPS) gestellt hat. Damit holt das GPS auch eine driftende eingebaute Uhr zurueck, und das Telefon korrigiert beim Verbinden. Die Anzeige Synchronisiert im NTP-Schirm gilt erst nach einem echten Abgleich. Weitere 33 Befehle der MeshCom-Vorlage werden erkannt und mit einem Hinweis beantwortet, statt als Meldung ueber Funk zu gehen."
+  "version": "1.0.6.5",
+  "notes": "Die Webseite der Uhr nimmt Aenderungen (Senden, Einstellungen, Neustart, Update) nur noch von ihrer eigenen Seite an; eine fremde Webseite im selben Browser kann an der Uhr nichts mehr ausloesen. Neu in der Emoji-Schrift: OK-Hand, Gluehbirne, frierendes und enttaeuschtes Gesicht."
 }
