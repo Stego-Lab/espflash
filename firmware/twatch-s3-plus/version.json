@@ -1,4 +1,4 @@
 {
-  "version": "1.0.6.5",
-  "notes": "Die Webseite der Uhr nimmt Aenderungen (Senden, Einstellungen, Neustart, Update) nur noch von ihrer eigenen Seite an; eine fremde Webseite im selben Browser kann an der Uhr nichts mehr ausloesen. Neu in der Emoji-Schrift: OK-Hand, Gluehbirne, frierendes und enttaeuschtes Gesicht."
+  "version": "1.0.6.6",
+  "notes": "Auf der Webseite der Uhr bricht die Uhrzeit in der Meldungsliste nicht mehr um. Neu in der Emoji-Schrift: lachend mit Schweisstropfen, Schneemann und nachdenkliches Gesicht."
 }
