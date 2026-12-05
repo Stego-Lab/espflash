@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.6.12</title>
+  <title>MeshCom Watch — Handbuch 1.0.6.14</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -205,7 +205,7 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.6.12</td></tr>
+    <tr><td>Firmware</td><td>1.0.6.14</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
     <tr><td>Stand</td><td>05.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
@@ -219,7 +219,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.6.12</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.6.14</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -272,7 +272,7 @@ Nachbarschaften</a></li>
 <li><a href="#empfangen" id="toc-empfangen"><span class="toc-section-number">5.1</span> Empfangen</a></li>
 <li><a href="#senden-1" id="toc-senden-1"><span class="toc-section-number">5.2</span> Senden</a>
 <ul>
-<li><a href="#die-fünf-textbausteine" id="toc-die-fünf-textbausteine"><span class="toc-section-number">5.2.1</span> Die fünf Textbausteine</a></li>
+<li><a href="#die-textbausteine" id="toc-die-textbausteine"><span class="toc-section-number">5.2.1</span> Die Textbausteine</a></li>
 <li><a href="#was-die-farben-sagen" id="toc-was-die-farben-sagen"><span class="toc-section-number">5.2.2</span> Was die Farben sagen</a></li>
 </ul></li>
 <li><a href="#rot-bedeutet-zweierlei" id="toc-rot-bedeutet-zweierlei"><span class="toc-section-number">5.3</span> ⚠️ Rot bedeutet zweierlei</a></li>
@@ -441,7 +441,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.6.12) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.6.14) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -1244,10 +1244,50 @@ steht wieder die Übersicht, unabhängig davon, welche Ebene zuletzt offen
 war. Der Doppeltipp und die Krone bleiben in jeder Ansicht der
 Heimweg.</p>
 <h2 data-number="4.4" id="senden"><span class="header-section-number">4.4</span> Senden</h2>
-<p>Fünf vorbereitete Textbausteine. Ein Tipp sendet — siehe das Kapitel
-zum Funken für die Bedeutung der Farben. Karte 6 pingt die zuletzt
-gehörte Station; ein Langdruck auf der Karte frischt dieses Ziel
-auf.</p>
+<p>Zehn vorbereitete Textbausteine in einer Liste, die sich
+<strong>senkrecht rollen</strong> lässt (seit 1.0.6.14). Vier Karten
+stehen ganz im Bild, die fünfte lugt unten herein; beim Betreten steht
+die Liste immer am Anfang. Die Karten sind höher und liegen weiter
+auseinander als früher, damit der Finger die gemeinte trifft. Karte 6
+pingt die zuletzt gehörte Station; ein Langdruck auf der Karte frischt
+dieses Ziel auf.</p>
+<p><strong>Tippen und abbrechen (seit 1.0.6.14).</strong> Ein Tipp
+sendet nicht sofort: Die Karte füllt sich in zwei Sekunden von links
+nach rechts orange, erst dann geht die Meldung hinaus — ohne Rückfrage
+und ohne weiteres Zutun.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Währenddessen</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nichts tun</td>
+<td>die Meldung wird gesendet, die Karte zeigt den Verlauf in Farben
+(siehe Kapitel Funken)</td>
+</tr>
+<tr>
+<td><strong>dieselbe Karte</strong> noch einmal tippen</td>
+<td>abgebrochen — die Karte zeigt kurz „nicht gesendet”</td>
+</tr>
+<tr>
+<td>eine <strong>andere Karte</strong> tippen</td>
+<td>die erste ist abgebrochen, die neue läuft an</td>
+</tr>
+<tr>
+<td>Schirm verlassen oder Zielliste aufklappen</td>
+<td>abgebrochen, es geht nichts hinaus</td>
+</tr>
+</tbody>
+</table>
+<p>Wer beim Rollen über eine Karte streicht, sendet nichts: Nur ein Tipp
+ohne Fingerbewegung zählt.</p>
 <p><strong>An wen?</strong> Wird der Schirm aus der Übersicht der
 Meldungen oder von den Modulen her betreten, gehen die Bausteine als
 Rundmeldung an alle — die Kopfzeile zeigt „SENDEN”. Kommt der Wisch aus
@@ -1276,13 +1316,16 @@ So geht jeder Baustein an jedes Ziel, egal woher man kommt.</li>
 Ziel und umgekehrt.</p>
 <h2 data-number="4.5" id="schreiben-seit-1.0.5.17"><span class="header-section-number">4.5</span> Schreiben (seit 1.0.5.17)</h2>
 <p>Freier Text direkt an der Uhr, mit einer Telefontastatur. Erreichbar
-auf zwei Wegen: in „Senden” <strong>senkrecht wischen</strong> (nach
-oben oder unten), oder <strong>Langdruck</strong> im Meldungsschirm
-(siehe oben). „Senden” und „Schreiben” bilden eine Schleife: senkrecht
-wischen wechselt zwischen beiden, in welche Richtung auch immer (seit
-1.0.5.22). Waagrecht führt auch das Schreiben zu denselben Nachbarn wie
-„Senden” — links die Meldungen, rechts die Module. ✕ führt dorthin
-zurück, woher man kam. Der Entwurf bleibt dabei stehen.</p>
+auf zwei Wegen: aus „Senden” oder per <strong>Langdruck</strong> im
+Meldungsschirm (siehe oben). In „Senden” rollt ein senkrechter Wisch
+seit 1.0.6.14 die Liste der Bausteine; zum Schreiben führt, die Liste
+<strong>am Anschlag weiterzuziehen</strong>: am Anfang nach unten ziehen
+(also gleich nach dem Betreten), am Ende nach oben. Im Schreibschirm
+führt senkrecht wischen in beide Richtungen zurück nach „Senden” — die
+beiden bilden weiter eine Schleife (seit 1.0.5.22). Waagrecht führt auch
+das Schreiben zu denselben Nachbarn wie „Senden” — links die Meldungen,
+rechts die Module. ✕ führt dorthin zurück, woher man kam. Der Entwurf
+bleibt dabei stehen.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -1546,8 +1589,11 @@ Radar.</p>
 Digipeater. Die Uhr merkt sich die letzten Kennungen und zeigt jede
 Meldung nur einmal.</p>
 <h2 data-number="5.2" id="senden-1"><span class="header-section-number">5.2</span> Senden</h2>
-<p>Auf dem Sendeschirm eine der fünf Karten antippen.</p>
-<h3 data-number="5.2.1" id="die-fünf-textbausteine"><span class="header-section-number">5.2.1</span> Die fünf Textbausteine</h3>
+<p>Auf dem Sendeschirm eine Karte antippen. Die Karte füllt sich in zwei
+Sekunden orange, dann geht die Meldung hinaus; ein zweiter Tipp auf
+dieselbe Karte bricht in dieser Zeit ab („nicht gesendet”). Die Liste
+rollt — unter den ersten vier Karten liegen weitere (seit 1.0.6.14).</p>
+<h3 data-number="5.2.1" id="die-textbausteine"><span class="header-section-number">5.2.1</span> Die Textbausteine</h3>
 <p>Eine Uhr hat keine Tastatur. Die Auswahl richtet sich deshalb nach
 einer einzigen Frage: Was lässt sich am Handgelenk nicht tippen, wird im
 Funkbetrieb aber ständig gebraucht?</p>
@@ -1588,6 +1634,27 @@ laufenden Firmware (zum Beispiel „FW: 1.0.6.2”)</td>
 <td><strong>TEST</strong></td>
 <td>TEST Sendepfad</td>
 </tr>
+<tr>
+<td><strong>Ping</strong></td>
+<td>kein Text: pingt die zuletzt gehörte Station und zeigt die Laufzeit
+bis zur Antwort</td>
+</tr>
+<tr>
+<td><strong>Rapport</strong></td>
+<td>Rapport erbeten, wie hört ihr mich? (seit 1.0.6.14)</td>
+</tr>
+<tr>
+<td><strong>QRX</strong></td>
+<td>QRX, melde mich gleich wieder (seit 1.0.6.14)</td>
+</tr>
+<tr>
+<td><strong>Danke</strong></td>
+<td>Danke, 73! (seit 1.0.6.14)</td>
+</tr>
+<tr>
+<td><strong>QRT</strong></td>
+<td>Bin QRT, 73 und bis bald (seit 1.0.6.14)</td>
+</tr>
 </tbody>
 </table>
 <blockquote>
@@ -1620,7 +1687,7 @@ steht im Kopf.</p>
 <p>Der TEST-Baustein trägt sein Wort mit Absicht am Anfang: MeshCom
 führt Meldungen, die mit <strong>TEST</strong> beginnen, in einer
 eigenen Test-Line. Wer den Sendeweg erprobt, gehört dorthin und nicht in
-den laufenden Verkehr. Umgekehrt heißt das: die übrigen vier Karten
+den laufenden Verkehr. Umgekehrt heißt das: die übrigen Textkarten
 landen im <strong>normalen</strong> Verkehr.</p>
 <h3 data-number="5.2.2" id="was-die-farben-sagen"><span class="header-section-number">5.2.2</span> Was die Farben sagen</h3>
 <p>Die Farbe der Karte sagt, wo die Meldung gerade steht:</p>
@@ -4013,7 +4080,7 @@ Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.6.12 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.6.14 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>

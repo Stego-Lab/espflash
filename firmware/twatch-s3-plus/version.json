@@ -1,4 +1,4 @@
 {
-  "version": "1.0.6.12",
-  "notes": "Meldung im Detail: Kopf und Fusszeile stehen fest, der Text rollt dazwischen. Pfeile unten blaettern per Tipp (links aeltere, rechts neuere Meldung), Tipp in die Meldung fuehrt zurueck, Doppeltipp kopiert. Neu in der Emoji-Schrift: Erdkugel Asien/Australien."
+  "version": "1.0.6.14",
+  "notes": "Senden: zehn Textbausteine in einer rollenden Liste mit größeren Karten. Ein Tipp füllt die Karte in zwei Sekunden, dann wird gesendet; ein zweiter Tipp auf dieselbe Karte bricht ab."
 }

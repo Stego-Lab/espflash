@@ -61,8 +61,8 @@
       <label class="field">
         <span class="field-label">Board / Firmware</span>
         <select id="board">
-          <option value="twatch-s3-plus" data-version="1.0.6.12">
-            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.6.12
+          <option value="twatch-s3-plus" data-version="1.0.6.14">
+            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.6.14
           </option>
           <option value="heltec-wireless-paper" data-version="v4.35p - v4.35p.09.01">
             Heltec Wireless Paper — MeshCom v4.35p - v4.35p.09.01
@@ -173,7 +173,7 @@
     </section>
 
     <section class="card" data-fw="twatch-s3-plus" hidden>
-      <h2>Diese Firmware: MeshCom Watch v1.0.6.12<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
+      <h2>Diese Firmware: MeshCom Watch v1.0.6.14<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
       <p class="muted">Stand 2026-12-05 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
 
       <p style="margin-top:12px">Die MeshCom Watch macht aus der LilyGo T-Watch eine tragbare MeshCom-Station
@@ -184,13 +184,13 @@
       <a href="twatch/schirme.html" target="_blank" rel="noopener"
          style="display:block;margin-top:14px;text-decoration:none;color:inherit">
         <span style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-          <img src="twatch/schirme/funkraumuhr.png?v=c3bba267" alt="Funkraumuhr" width="96" height="96" loading="lazy"
+          <img src="twatch/schirme/funkraumuhr.png?v=db2c277d" alt="Funkraumuhr" width="96" height="96" loading="lazy"
                style="width:96px;height:96px;border-radius:12px;border:1px solid var(--border)">
-          <img src="twatch/schirme/meldungen.png?v=8fea11e2" alt="Meldungen nach Gruppen" width="96" height="96" loading="lazy"
+          <img src="twatch/schirme/meldungen.png?v=e9202cbd" alt="Meldungen nach Gruppen" width="96" height="96" loading="lazy"
                style="width:96px;height:96px;border-radius:12px;border:1px solid var(--border)">
-          <img src="twatch/schirme/meldung.png?v=0d3abde1" alt="Meldung im Detail" width="96" height="96" loading="lazy"
+          <img src="twatch/schirme/meldung.png?v=fd642a58" alt="Meldung im Detail" width="96" height="96" loading="lazy"
                style="width:96px;height:96px;border-radius:12px;border:1px solid var(--border)">
-          <img src="twatch/schirme/radar.png?v=2c0a45ea" alt="Radar" width="96" height="96" loading="lazy"
+          <img src="twatch/schirme/radar.png?v=94744e7c" alt="Radar" width="96" height="96" loading="lazy"
                style="width:96px;height:96px;border-radius:12px;border:1px solid var(--border)">
           <img src="twatch/schirme/schreiben.png?v=a12b905c" alt="Schreiben mit T9" width="96" height="96" loading="lazy"
                style="width:96px;height:96px;border-radius:12px;border:1px solid var(--border)">
@@ -264,6 +264,10 @@
 
       <p class="muted" style="margin-top:18px"><b>🆕&nbsp;Zuletzt dazugekommen</b></p>
       <ul class="changelog">
+        <li>📤&nbsp;<b>Senden ohne Fehlgriff</b> – zehn Textbausteine in einer Liste, die sich rollen
+            lässt; die Karten sind größer und liegen weiter auseinander. Ein Tipp füllt die Karte
+            in zwei Sekunden, dann wird gesendet. Ein zweiter Tipp auf dieselbe Karte bricht ab,
+            ein Tipp auf eine andere wechselt dorthin (1.0.6.14).</li>
         <li>✉️&nbsp;<b>Meldung lesen und blättern</b> – in der geöffneten Meldung stehen Kopf und
             Fußzeile (Zeit, Ziel, RSSI/SNR) fest, der Text rollt dazwischen. Zwei Pfeile unten
             blättern per Tipp: links zur älteren, rechts zur neueren Meldung. Ein Tipp in die
@@ -282,9 +286,6 @@
         <li>📤&nbsp;<b>Senden bei dichtem Funkverkehr</b> – eigene Meldungen gehen zügig hinaus: die
             Wartezeit vor dem Senden richtet sich nach der wartenden Meldung, wie in der
             MeshCom-Vorlage. Die QRV-Karte nennt Gerät und Firmwarestand (1.0.6.2).</li>
-        <li>🌍&nbsp;<b>Land stellt die Funkwerte</b> – Frequenz, Bandbreite und Spreizfaktor für alle
-            Länder im 70-cm-Bereich; ein Wechsel per <code>--setCTRY</code>, App oder Webseite
-            wirkt nach dem Neustart, den die Uhr nach zehn Sekunden selbst auslöst (1.0.6.1).</li>
       </ul>
       <p class="muted" style="margin-top:6px; font-size:0.9em">Alles Frühere steht unten in der
         Versionsgeschichte.</p>
@@ -359,7 +360,9 @@
           <li><b>Kopieren und weiterleiten</b> – ein Doppeltipp auf eine Meldung kopiert ihren Text, ein
               Langdruck aufs Textfeld fügt ihn ein.</li>
           <li><b>Schnellantwort ohne Tastatur</b> – Textbausteine für Standort (Maidenhead-Locator und
-              Vorname aus <code>--setname</code>), QSL, QRV mit Gerät und Firmwarestand, Wetter am eigenen Standort und TEST. Aus
+              Vorname aus <code>--setname</code>), QSL, QRV mit Gerät und Firmwarestand, Wetter am eigenen Standort, Rapport, QRX, Dank, QRT und TEST –
+              zehn Karten in einer rollenden Liste. Ein Tipp sendet nach zwei Sekunden, ein zweiter Tipp
+              auf dieselbe Karte bricht vorher ab. Aus
               einer geöffneten Meldung nach rechts wischen: die Bausteine antworten dem Absender, der
               Gruppe oder allen.</li>
           <li><b>Meldung statt Uhrzeit</b> – weckt eine Meldung den dunklen Schirm, zeigt die Uhr die
@@ -526,6 +529,8 @@
         <summary><span class="fold-head"><b>🗓️ Versionsgeschichte</b>
           <span class="fold-teaser">Was seit 1.0.4.40 dazukam – für alle, die per Update nachziehen</span></span></summary>
         <ul class="changelog verlauf">
+          <li><b>1.0.6.14</b> – Senden: zehn Textbausteine in einer rollenden Liste mit größeren
+              Karten; ein Tipp sendet nach zwei Sekunden, ein zweiter Tipp bricht ab.</li>
           <li><b>1.0.6.12</b> – Geöffnete Meldung mit festem Kopf und fester Fußzeile, Blättern
               per Tipp auf die Pfeile unten; neues Emoji 🌏.</li>
           <li><b>1.0.6.6</b> – Webseite der Uhr: die Uhrzeit in der Meldungsliste bricht nicht mehr
@@ -827,7 +832,7 @@
       <a href="https://github.com/icssw-org/MeshCom-Firmware" target="_blank" rel="noopener">MeshCom</a>
       (<a href="https://icssw.org" target="_blank" rel="noopener">icssw.org</a>)
     </p>
-    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-05 21:56 (CET)</p>
+    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-05 22:31 (CET)</p>
   </footer>
 
   <script src="app.js?v=20261115"></script>

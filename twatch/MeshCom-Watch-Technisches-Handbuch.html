@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.6.12</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.6.14</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -209,7 +209,7 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.6.12</td></tr>
+    <tr><td>Firmware</td><td>1.0.6.14</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
     <tr><td>Stand</td><td>05.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
@@ -223,7 +223,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.6.12</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.6.14</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -4133,6 +4133,69 @@ Ein Ziel für „Senden“: Ebenenliste, Kopfzeile, Schleife (seit
 man nie an die Textbausteine. Das Ziel der Gruppe bekam „Senden“ nur aus
 der Detailansicht einer Meldung, und in der Ebenenliste führten links
 wie rechts zur Übersicht.</p>
+<p><strong>Rollende Liste und Sendefrist in „Senden“ (seit 1.0.6.14,
+<code>CR_QuickReply.cpp</code>).</strong> Befund Christian 05.12.2026:
+Die Karten lagen so dicht, dass oft die falsche getroffen wurde. Jetzt
+sind sie 42 px hoch mit 8 px Abstand (Mittenabstand 50 px statt 34 px),
+zehn statt sechs, und <code>s_list_cont</code> rollt senkrecht.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Falle</th>
+<th>Lösung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eine rollende Liste nimmt LVGL die Wischgeste:
+<code>indev_gesture()</code> kehrt zurück, sobald ein Objekt rollt, und
+<code>lv_indev_find_scroll_obj()</code> nimmt die Liste auch am Anschlag
+als Kandidaten</td>
+<td>Der Weg zum Schreibschirm läuft über „am Anschlag weiterziehen“:
+<code>LV_EVENT_SCROLL_BEGIN</code> merkt den Rollstand,
+<code>LV_EVENT_SCROLL_THROW_BEGIN</code> (kommt beim Loslassen, bevor
+die Liste zurückfedert) entscheidet in
+<code>cr_quickreply_ueberzug()</code></td>
+</tr>
+<tr>
+<td>Ein kräftiger Wisch aus der Listenmitte bis über das Ende würde den
+Schirm wechseln</td>
+<td>Gewechselt wird nur, wenn der Kontakt am Anschlag
+<strong>begann</strong></td>
+</tr>
+<tr>
+<td>Am Anschlag teilt LVGL den Fingerweg durch 4
+(<code>LV_INDEV_DEF_SCROLL_ELASTIC_FACTOR</code>)</td>
+<td>Schwelle 12 px Rollstand = rund 50 px Fingerweg, so viel wie die
+Wischgeste braucht</td>
+</tr>
+<tr>
+<td>Ein Kontakt, der gerollt hat, darf nicht senden</td>
+<td>LVGL schickt nach einem Rollen weder <code>CLICKED</code> noch
+<code>LONG_PRESSED</code>; die Zieh-Prüfung (10 px) bleibt
+zusätzlich</td>
+</tr>
+</tbody>
+</table>
+<p>Die <strong>Sendefrist</strong> trennt Tipp und Aussendung:
+<code>cr_quickreply_tipp()</code> macht die Karte scharf (Füllung über
+einen waagrechten Farbverlauf mit zwei nebeneinanderliegenden
+Stützstellen, alle 40 ms nachgezogen), nach 2000 ms ruft der Timer
+<code>cr_quickreply_ausloesen()</code> — den früheren Klick-Handler,
+unverändert. Ein zweiter Tipp auf dieselbe Karte, ein Tipp auf eine
+andere, das Aufklappen der Zielliste und
+<code>LV_EVENT_SCREEN_UNLOAD_START</code> brechen ab. Karten, die
+ohnehin nichts täten (Wetter ohne Zeile, Ping ohne Ziel, laufende
+Aussendung), werden gar nicht erst scharf. Geprüft wird beides ohne
+Fenster mit
+<code>build/emulator --snap-sendenliste &lt;ordner&gt;</code>: zehn
+Fälle der Überzug-Entscheidung und acht Schritte der Frist samt Zähler
+der Sendeanforderungen — ein Abbruch darf nichts anfordern, eine
+abgelaufene Frist genau einen Auftrag.</p>
 <p><strong>Woher „Senden“ sein Ziel nimmt</strong>
 (<code>cr_quickreply_screen_load_start_cb</code>, beide LVGL-Ladepfade
 geprüft: <code>prev</code> oder <code>act</code> ist der alte
