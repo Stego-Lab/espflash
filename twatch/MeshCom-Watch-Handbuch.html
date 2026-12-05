@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.6.6</title>
+  <title>MeshCom Watch — Handbuch 1.0.6.12</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -205,9 +205,9 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.6.6</td></tr>
+    <tr><td>Firmware</td><td>1.0.6.12</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>29.11.2026</td></tr>
+    <tr><td>Stand</td><td>05.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -219,7 +219,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.6.6</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.6.12</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -441,7 +441,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.6.6) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.6.12) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -1180,33 +1180,45 @@ gespeichert ist.</p>
 Detailansicht mit vollem Text und Absender. Rechts in der
 Rufzeichenzeile steht seit 1.0.5.3 klein, <strong>die wievielte
 Meldung</strong> der Ebene das ist — „3/7” heißt: dritte von sieben. So
-sieht man beim Durchblättern, wie viele noch folgen. Ein Tipp oder ein
-Wisch nach links führt zurück, und es steht wieder dasselbe Blatt
-derselben Ebene da, von dem aus geöffnet wurde; ein Wisch nach rechts
-führt zum Senden — mit dem Ziel dieser Meldung (siehe unten). Unter dem
-Text steht in einer kleinen Zeile die Empfangszeit mit Ziel,
-Signalstärke (RSSI) und Rauschabstand (SNR). Sie zeigt seit 1.0.4.51
-<strong>Datum und Ortszeit</strong> — „Di 02.09. 20:30”, bei einer
-Meldung von heute nur „20:30”. Bis 1.0.4.50 stand dort „UTC 20:30”, also
-die Funk-Log-Zeit ohne Datum; eine Meldung von vorgestern war damit
-nicht einzuordnen. Die UTC-Zeit bleibt gespeichert, sie wird nur nicht
-mehr angezeigt. Wird die Zeile zu lang, bricht sie um, und „Antippen zum
-Zurück” rutscht mit nach unten. Bei langen Texten rutscht diese Zeile
-unter den Text, und die Ansicht lässt sich senkrecht rollen (seit
-1.0.3.112 — vorher schrieb sie bei langen Meldungen in den Text hinein,
-und der letzten Zeile fehlte die Unterlänge).</p>
+sieht man beim Durchblättern, wie viele noch folgen. Ein Tipp in die
+Meldung oder ein Wisch nach links führt zurück, und es steht wieder
+dasselbe Blatt derselben Ebene da, von dem aus geöffnet wurde; ein Wisch
+nach rechts führt zum Senden — mit dem Ziel dieser Meldung (siehe
+unten).</p>
+<p><strong>Fester Rahmen (seit 1.0.6.12).</strong> Kopf und Fußzeile der
+Meldung stehen fest, nur der Text rollt in einem eigenen Fenster
+dazwischen. Die Fußzeile hat immer zwei Zeilen: oben die Empfangszeit
+mit Ziel, darunter Signalstärke (RSSI) und Rauschabstand (SNR). Die Zeit
+zeigt seit 1.0.4.51 <strong>Datum und Ortszeit</strong> — „Di 02.09.
+20:30”, bei einer Meldung von heute nur „20:30”. Bis 1.0.4.50 stand dort
+„UTC 20:30”, also die Funk-Log-Zeit ohne Datum; eine Meldung von
+vorgestern war damit nicht einzuordnen. Die UTC-Zeit bleibt gespeichert,
+sie wird nur nicht mehr angezeigt. Bis 1.0.6.6 rutschte die Fußzeile bei
+langen Texten unter den Text und rollte mit; beim Durchblättern sprang
+sie deshalb von Meldung zu Meldung.</p>
+<p><strong>Blättern per Tipp (seit 1.0.6.12).</strong> In den unteren
+Ecken stehen zwei Pfeile. Ein Tipp in die Pfeilzeile links zeigt die
+nächst <strong>ältere</strong>, rechts die nächst
+<strong>neuere</strong> Meldung — sofort, ohne Wartezeit. Gibt es in
+einer Richtung nichts mehr, fehlt dort der Pfeil, und ein Tipp lässt den
+Zähler oben kurz weiß aufblinken. Wie bisher blättert auch ein Wisch
+nach oben (ältere) oder nach unten (neuere). Bei einem langen Text rollt
+der Wisch zuerst den Text; wer am Textende weiterzieht, blättert.</p>
 <p><strong>Kopieren und antworten (seit 1.0.5.21).</strong> Ein
-<strong>Doppeltipp</strong> in der Detailansicht kopiert den Text der
-Meldung; die Uhr vibriert kurz und zeigt „Kopiert”. Ein einfacher Tipp
-führt weiter zur Liste zurück, wartet dafür aber eine Drittelsekunde auf
-einen möglichen zweiten Tipp. Ein <strong>Langdruck</strong> öffnet den
-Schreibschirm (siehe „Schreiben” unten) mit dem passenden Ziel: an den
-Absender einer Direktmeldung, an die Gruppe einer Gruppenmeldung.
-Derselbe Langdruck wirkt auf jeder Zeile einer Liste und auf der freien
-Fläche darunter — dort mit der Gruppe der Ebene. Bei einer
-<strong>eigenen</strong> Direktmeldung kennt die Uhr den Empfänger
-nicht; dann bleibt das zuletzt gewählte Ziel stehen. In der Übersicht
-öffnet der Langdruck die Tafel mit Ton und Löschen.</p>
+<strong>Doppeltipp</strong> in die Meldung — Kopf oder Text, nicht die
+Pfeilzeile — kopiert den Text; die Uhr vibriert kurz und zeigt
+„Kopiert”. Danach gelten weitere Tipps eine gute halbe Sekunde lang
+nicht, damit ein dritter Tipp nicht aus der Meldung hinausführt. Ein
+einfacher Tipp in die Meldung führt zur Liste zurück, wartet dafür aber
+eine Drittelsekunde auf einen möglichen zweiten Tipp. Ein
+<strong>Langdruck</strong> öffnet den Schreibschirm (siehe „Schreiben”
+unten) mit dem passenden Ziel: an den Absender einer Direktmeldung, an
+die Gruppe einer Gruppenmeldung. Derselbe Langdruck wirkt auf jeder
+Zeile einer Liste und auf der freien Fläche darunter — dort mit der
+Gruppe der Ebene. Bei einer <strong>eigenen</strong> Direktmeldung kennt
+die Uhr den Empfänger nicht; dann bleibt das zuletzt gewählte Ziel
+stehen. In der Übersicht öffnet der Langdruck die Tafel mit Ton und
+Löschen.</p>
 <p><strong>Auch hier schließt sich die Schleife.</strong> Hinter dem
 letzten Blatt kommt wieder das erste, vor dem ersten das letzte — wie
 bei den Schirmen selbst. Man kann nicht ins Leere blättern.</p>
@@ -4001,7 +4013,7 @@ Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.6.6 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.6.12 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>

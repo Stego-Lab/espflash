@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.6.6</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.6.12</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -209,9 +209,9 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.6.6</td></tr>
+    <tr><td>Firmware</td><td>1.0.6.12</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>29.11.2026</td></tr>
+    <tr><td>Stand</td><td>05.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -223,7 +223,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.6.6</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.6.12</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -4066,10 +4066,66 @@ einmaliger Timer (350 ms) schließt, ein zweiter Tipp im Fenster löscht
 ihn und kopiert. Der Timer prüft vor dem Schließen, ob die Detailansicht
 noch aktiv ist — sonst holte ein verspäteter Tipp nach einem Wisch
 zurück.</p>
+<p><strong>Fester Rahmen und Tippzonen der Detailansicht (seit
+1.0.6.12).</strong> Der Schirm selbst rollt nicht mehr. Kopf und
+Fußzeile hängen am Root, der Text liegt in einem eigenen, senkrecht
+rollenden Fenster (<code>s_detail_fenster</code>) dazwischen. Das
+Fenster muss anklickbar bleiben — LVGL sucht das Rollobjekt vom
+getroffenen Objekt aufwärts — und reicht seine Ereignisse mit
+<code>EVENT_BUBBLE</code> an den Root, an dem alle Handler hängen. Ein
+Tipp wird nach <strong>Schirmkoordinate</strong> ausgewertet
+(<code>cr_msgscreen_detail_tipp</code>): unterhalb von
+<code>CR_MSGSCREEN_DETAIL_ZONE_Y</code> (8 px über der Trennlinie)
+blättert er sofort, links zur älteren, rechts zur neueren Meldung;
+darüber gilt die alte Regel aus Tipp und Doppeltipp. Die Grenze lag im
+ersten Entwurf auf Schirmmitte und lief damit mitten durch den Text —
+ein Tipp in die Meldung blätterte oder schloss je nach Höhe. Nach dem
+Kopieren gelten weitere Tipps 600 ms lang nicht, weil ein dritter Tipp
+sonst die Ansicht schließt.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Falle</th>
+<th>Was passierte</th>
+<th>Abhilfe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lv_obj_get_scroll_bottom()</code> als Maß für den Überzug</td>
+<td>Bei einem Text, der kürzer ist als das Fenster, liefert es den
+Leerraum darunter als negative Zahl. <strong>Jedes</strong> Loslassen
+galt als „über das Ende gezogen” und blätterte eine Meldung weiter</td>
+<td>Rollstand gegen den echten Überstand des Textes messen
+(<code>cr_msgscreen_detail_ueberzug</code>)</td>
+</tr>
+<tr>
+<td>Prüfung im Emulator nur über die Tipp-Auswertung</td>
+<td>Der <code>RELEASED</code>-Handler läuft am Gerät
+<strong>vor</strong> <code>CLICKED</code>, im Emulator war er
+ausgeblendet — der Fehler oben fiel erst an der Uhr auf</td>
+<td>Die Entscheidung liegt außerhalb des Firmware-Blocks;
+<code>--snap-detail</code> prüft sie mit acht Fällen, darunter solche,
+die blättern <strong>müssen</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Jede Entscheidung steht im Log
+(<code>[MSG] Tipp x/y Pfeilzeile rechts: neuere, Platz 12 -&gt; 11 von 35</code>,
+<code>[MSG] Tipp verworfen: gezogen von … nach …</code>,
+<code>[MSG] Ueberzug am Textende: …</code>) — ein still verworfener Tipp
+ist am Gerät von einem hängenden Schirm nicht zu unterscheiden.</p>
 <p>Im Emulator:
 <code>--snap-compose &lt;datei.ppm&gt; [Ziel] [Text]</code> und
 <code>--snap-compose-ziele …</code> mit aufgeklappter Liste
-(Gruppenplätze wie auf der Uhr vorbelegt).</p>
+(Gruppenplätze wie auf der Uhr vorbelegt). Die Detailansicht:
+<code>--snap-detail &lt;ordner&gt;</code> (zehn Lagen samt Tipp-Abfolge
+und der Überzug-Prüfung).</p>
 <h2 id="b.14-ein-ziel-für-senden-ebenenliste-kopfzeile-schleife-seit-1.0.5.26">12b.14
 Ein Ziel für „Senden“: Ebenenliste, Kopfzeile, Schleife (seit
 1.0.5.26)</h2>
