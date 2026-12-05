@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.6.14</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.6.23</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -209,9 +209,9 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.6.14</td></tr>
+    <tr><td>Firmware</td><td>1.0.6.23</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>05.12.2026</td></tr>
+    <tr><td>Stand</td><td>06.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -223,7 +223,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.6.14</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.6.23</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -445,6 +445,9 @@ die Meldung (seit 1.0.5.27)</a></li>
 <li><a href="#b.16-der-wecker-cr_alarm-und-cr_alarmscreen-seit-1.0.5.28" id="toc-b.16-der-wecker-cr_alarm-und-cr_alarmscreen-seit-1.0.5.28">12b.16
 Der Wecker: <code>CR_Alarm</code> und <code>CR_AlarmScreen</code> (seit
 1.0.5.28)</a></li>
+<li><a href="#b.17-das-riesenrad-ebenen-statt-vollbild-30-drehlagen-seit-1.0.6.23" id="toc-b.17-das-riesenrad-ebenen-statt-vollbild-30-drehlagen-seit-1.0.6.23">12b.17
+Das Riesenrad: Ebenen statt Vollbild, 30 Drehlagen (seit
+1.0.6.23)</a></li>
 </ul></li>
 <li><a href="#c-die-schriften" id="toc-c-die-schriften">12c Die
 Schriften</a>
@@ -4411,6 +4414,106 @@ Fr Sa“ lief in die Signalzeile.</li>
 <code>6|9</code> (8 Wecker, Seite 2/1), <code>7|8</code> (Klingeln und
 Bearbeiten ohne Schlummern).</li>
 </ul>
+<h2 id="b.17-das-riesenrad-ebenen-statt-vollbild-30-drehlagen-seit-1.0.6.23">12b.17
+Das Riesenrad: Ebenen statt Vollbild, 30 Drehlagen (seit 1.0.6.23)</h2>
+<p>Das vierte Zifferblatt (Quick 261205-vdb,
+<code>CR_WatchfaceRiesenrad</code>, <code>CR_FACE_RAD = 3</code>) zeigt
+das Wiener Riesenrad von der Seite. Zwölf Gondeln auf den
+5-Minuten-Stellen statt der 15 Waggons des Vorbilds — nur so fällt die
+Teilung mit dem Zifferblatt zusammen. Die Radmitte liegt 5 px über der
+Schirmmitte (119,5 | 114,5), damit der äußere Ring oben, links und
+rechts mit dem Schirmrand abschließt; der Generator vermisst das.</p>
+<p><strong>Ebenen aus dem Generator.</strong>
+<code>tools/make_riesenrad.py</code> zeichnet 4-fach überabgetastet
+(<code>BOX</code> verkleinert, wie bei der Funkraumuhr) und schreibt
+<code>CR_RiesenradBild.cpp</code>:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ebene</th>
+<th>Format</th>
+<th>Flash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grund: Himmel, Stadt, beide Ringe</td>
+<td>RGB565, 240 × 240</td>
+<td>115 KB</td>
+</tr>
+<tr>
+<td>30 Drehlagen der Speichen und Streben, 0°…29°</td>
+<td>A8-Maske 230 × 231, lauflängen-gepackt</td>
+<td>233 KB (ungepackt 1,59 MB)</td>
+</tr>
+<tr>
+<td>Gondel samt Gehänge</td>
+<td>RGB565A8, 20 × 16</td>
+<td>1 KB</td>
+</tr>
+<tr>
+<td>Gerüst, Lagerkopf, Nabe</td>
+<td>RGB565A8, 92 × 140</td>
+<td>39 KB</td>
+</tr>
+<tr>
+<td>Gondellage je ganzem Grad</td>
+<td><code>int16_t[360][2]</code></td>
+<td>1,4 KB</td>
+</tr>
+</tbody>
+</table>
+<p>Das Rad sieht nach 30° wieder gleich aus — deshalb genügen 30 Lagen
+im 1°-Schritt (1° sind am Kranz knapp 2 px; 2°-Schritte ruckeln sichtbar
+beim An- und Auslaufen). Die Masken werden in der Kranzfarbe eingefärbt
+(<code>recolor</code>); die Speichen tragen 43 % Deckkraft und ergeben
+auf dem Himmel genau ihren helleren Stahlton. Die Gondeln drehen nicht
+mit, sie hängen lotrecht: ein einziges Gondelbild, zwölfmal an die
+Stelle aus der Lagentabelle gesetzt. Die rechte Hälfte der Tabelle ist
+der Spiegel der linken (Winkel 360 − φ, Pythons <code>round()</code>
+rundet wie C <code>rint()</code>), sonst stehen einzelne Gondeln am Ende
+der Drehung 1 px daneben.</p>
+<p><strong>Auch in Ruhe Ebenen.</strong> Bis 1.0.6.21 lag in Ruhe ein
+fertiges Vollbild über allem; seit 1.0.6.22 setzt die Uhr das Blatt
+immer aus Grund + Drehlage 0 + Gondeln + Gerüst zusammen (−115 KB). Das
+alte Vollbild und die zusammengesetzte Ruhelage weichen um höchstens 5
+von 255 Stufen ab (RGB565-Rundung).</p>
+<p><strong>Entpacken einmal je Lage.</strong> Das Packformat ist das von
+LVGLs <code>lv_rle</code> (Blockgröße 1); entpackt wird im Modul selbst
+(<code>cr_wfrr_rle_entpacken()</code>) in einen 53-KB-Puffer im PSRAM,
+der ab <code>Init</code> bleibt. Das Zeichen-Callback entpackt nur, wenn
+sich die Lage geändert hat — die Animation läuft zwischen zwei Bildern,
+also nie zwischen zwei Streifen des PARTIAL-Renderings. Mit LVGLs
+eigener RLE-Dekodierung würde jedes Bild bei Cache-Größe 0 je Streifen
+neu in den LVGL-Vorrat entpackt. Der Generator prüft den Rückweg jeder
+Lage und dass eine absichtlich verfälschte Packung auffällt.</p>
+<p><strong>Die Drehung.</strong>
+<code>CR_WatchfaceRiesenrad_Drehen()</code> startet eine
+<code>lv_anim</code> über 24 s (<code>lv_anim_path_ease_in_out</code>);
+das Callback invalidiert nur, wenn sich der ganze Grad ändert. Ausgelöst
+zur vollen Stunde bei hellem Schirm und per Doppeltipp oben
+(<code>CR_FaceSel</code>). Am Ende schreibt das Log
+<code>[WFRAD] Drehung fertig: n Bilder in 24000 ms (x Bilder/s), LVGL-Vorrat …</code>.</p>
+<p>🔴 <strong>Der erste Weg lief über.</strong> 1.0.6.18 zeichnete das
+Rad je Bild aus rund 110 Linien und zwei Bögen. Das ergab 6,7 Bilder/s,
+und bei der dritten Drehung war der LVGL-Vorrat voll
+(<code>Assert lv_draw.c:99</code>, 99 %, größter freier Block 164 Byte →
+Panic-Neustart). Mit 13 Bildaufträgen je Bild sind es 12,5–13,8
+Bilder/s, Vorrat-Spitze 220 KB von 384 KB (<code>LV_MEM_SIZE</code>
+dabei von 256 auf 384 KB im PSRAM erhöht).</p>
+<p><strong>Zeiger und Rufzeichen</strong> wie bei der Funkraumuhr
+(eigene Objekte mit <code>lv_draw_triangle</code>), Längen Stunde 62,
+Minute 93, Sekunde 109 px. Das Rufzeichen steht in Ruhelage über der
+Nabe und rutscht unter sie, wenn Stunden- oder Minutenzeiger es
+überdecken (Überdeckungsprüfung wie <code>CR_Watchface</code>).
+Emulator: <code>--riesenrad</code>,
+<code>--snap-riesenrad &lt;datei.ppm&gt; [--zeit HH:MM:SS] [--dreh &lt;grad&gt;]</code>,
+Taste <code>r</code> dreht (Kapitel 26).</p>
 <h1 id="c-die-schriften">12c Die Schriften</h1>
 <p>Auf dieser Uhr sind drei verschiedene Schriftsysteme im Einsatz, und
 sie beantworten drei verschiedene Fragen. Wer eine Schrift ändern will,
@@ -10542,8 +10645,10 @@ Mock-Meldungen an und nimmt die Meldungsliste auf,
 <code>--snap-funk &lt;datei.ppm&gt;</code> die Funkraumuhr mit der
 aktuellen Ortszeit, <code>--snap-funk-q</code> dieselbe in der
 quadratischen Form,
-<code>--snap-compose &lt;datei.ppm&gt; [Ziel] [Text]</code> den
-Schreibschirm mit vorbelegtem Entwurf und
+<code>--snap-riesenrad &lt;datei.ppm&gt; [--zeit HH:MM:SS] [--dreh &lt;grad&gt;]</code>
+das Riesenrad (fest gestellte Uhrzeit, Rad um <code>grad</code>
+gedreht), <code>--snap-compose &lt;datei.ppm&gt; [Ziel] [Text]</code>
+den Schreibschirm mit vorbelegtem Entwurf und
 <code>--snap-compose-ziele</code> denselben mit aufgeklappter Zielliste
 (Gruppenplätze wie auf Christians Uhr vorbelegt). Diese Aufrufe setzen
 selbst <code>SDL_VIDEODRIVER=dummy</code>: SDL rendert in Software,

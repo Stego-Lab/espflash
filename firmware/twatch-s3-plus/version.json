@@ -1,4 +1,4 @@
 {
-  "version": "1.0.6.14",
-  "notes": "Senden: zehn Textbausteine in einer rollenden Liste mit größeren Karten. Ein Tipp füllt die Karte in zwei Sekunden, dann wird gesendet; ein zweiter Tipp auf dieselbe Karte bricht ab."
+  "version": "1.0.6.23",
+  "notes": "Viertes Zifferblatt: das Wiener Riesenrad - zur vollen Stunde dreht es eine Runde (Doppeltipp oben: außer der Reihe)."
 }
