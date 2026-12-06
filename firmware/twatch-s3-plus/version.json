@@ -1,4 +1,4 @@
 {
-  "version": "1.0.6.26",
-  "notes": "Datumsfenster jetzt auch auf der Bahnhofsuhr (Doppeltipp darauf: Monat und Tag, Monat, Tag, aus)."
+  "version": "1.0.6.27",
+  "notes": "WebUI: nach dem Senden öffnet sich der Reiter der Meldung (eigene Gruppe, DM, ALL). Konsole: --watchface datum beide|monat|tag|aus."
 }
