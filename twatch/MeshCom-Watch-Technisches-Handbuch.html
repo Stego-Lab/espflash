@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.6.24</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.6.26</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -209,7 +209,7 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.6.24</td></tr>
+    <tr><td>Firmware</td><td>1.0.6.26</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
     <tr><td>Stand</td><td>06.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
@@ -223,7 +223,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.6.24</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.6.26</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -4514,21 +4514,28 @@ Nabe und rutscht unter sie, wenn Stunden- oder Minutenzeiger es
 Emulator: <code>--riesenrad</code>,
 <code>--snap-riesenrad &lt;datei.ppm&gt; [--zeit HH:MM:SS] [--dreh &lt;grad&gt;]</code>,
 Taste <code>r</code> dreht (Kapitel 26).</p>
-<p><strong>Datumsfenster (seit 1.0.6.24).</strong> Ein
-<code>lv_obj</code> mit weißer Füllung und 2-px-Rahmen in der
-Kranzfarbe, Schrift <code>cr_font_montserrat_16_de</code> (Umlaut für
-„MÄR”). Die rechte Kante steht fest bei x = 216, 4 px vor dem inneren
-Ring; die Breite folgt dem Text (<code>lv_text_get_size</code>), das
-Fenster wächst also nach links. Neu gesetzt wird nur beim Tageswechsel
-oder beim Umschalten. Die Art steckt in zwei Bits von
-<code>iFaceOpt</code> (<code>CR_FACEOPT_DATUM_MASKE</code> 0x18; 0 =
-Monat und Tag, damit vorhandene NVS-Werte das Datum zeigen, 1 = Monat, 2
-= Tag, 3 = aus); <code>Read_Prefs()</code> lässt dafür jetzt 0…31 zu.
-Der Doppeltipp wird in <code>cr_facesel_tipp_cb()</code>
-<strong>vor</strong> der Ober-/Unterhälften-Weiche geprüft
-(<code>CR_WatchfaceRiesenrad_DatumTrifft()</code>: x 150…230,
-Fenstermitte ± 20 px) — der Bereich gilt auch bei ausgeschaltetem
-Fenster. Emulator: <code>--snap-riesenrad … --datum 0..3</code>.</p>
+<p><strong>Datumsfenster (seit 1.0.6.24, Bahnhofsuhr seit
+1.0.6.26).</strong> Gemeinsamer Baustein <code>CR_Datumsfenster</code>
+(eine <code>cr_datum_t</code>-Instanz je Zifferblatt:
+<code>CR_Datum_Anlegen/SetArt/Pruefen/Trifft</code>). Riesenrad: rechte
+Kante x = 216, Rahmen in der Kranzfarbe; Bahnhofsuhr: x = 210 (4 px vor
+dem blauen 3-Uhr-Balken), schwarzer Rahmen, geprüft einmal je Minute im
+Sweep-Timer. Ein <code>lv_obj</code> mit weißer Füllung und 2-px-Rahmen,
+Schrift <code>cr_font_montserrat_16_de</code> (Umlaut für „MÄR”). Die
+rechte Kante steht fest bei x = 216, 4 px vor dem inneren Ring; die
+Breite folgt dem Text (<code>lv_text_get_size</code>), das Fenster
+wächst also nach links. Neu gesetzt wird nur beim Tageswechsel oder beim
+Umschalten. Die Art steckt in zwei Bits von <code>iFaceOpt</code>
+(<code>CR_FACEOPT_DATUM_MASKE</code> 0x18; 0 = Monat und Tag, damit
+vorhandene NVS-Werte das Datum zeigen, 1 = Monat, 2 = Tag, 3 = aus);
+<code>Read_Prefs()</code> lässt dafür jetzt 0…31 zu. Der Doppeltipp wird
+in <code>cr_facesel_tipp_cb()</code> <strong>vor</strong> der
+Ober-/Unterhälften-Weiche geprüft
+(<code>CR_WatchfaceRiesenrad_DatumTrifft()</code> bzw.
+<code>CR_Watchface_DatumTrifft()</code>: 66 px links der rechten Kante
+bis 14 px rechts davon, Fenstermitte ± 20 px) — der Bereich gilt auch
+bei ausgeschaltetem Fenster. Emulator:
+<code>--snap-riesenrad … --datum 0..3</code>.</p>
 <p><strong>Stadtsilhouette (1.0.6.24)</strong> um ein Drittel höher: der
 Generator streckt alle Maße der Stadt ab dem unteren Rand senkrecht um
 <code>STADT_HOEHE</code> = 4/3; die Turmspitze steht bei y = 147 statt

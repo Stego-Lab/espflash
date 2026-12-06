@@ -1,4 +1,4 @@
 {
-  "version": "1.0.6.24",
-  "notes": "Riesenrad: Datumsfenster bei 3 Uhr (Doppeltipp darauf: Monat und Tag, Monat, Tag, aus), Stadtsilhouette höher."
+  "version": "1.0.6.26",
+  "notes": "Datumsfenster jetzt auch auf der Bahnhofsuhr (Doppeltipp darauf: Monat und Tag, Monat, Tag, aus)."
 }
