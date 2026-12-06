@@ -61,8 +61,8 @@
       <label class="field">
         <span class="field-label">Board / Firmware</span>
         <select id="board">
-          <option value="twatch-s3-plus" data-version="1.0.6.27">
-            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.6.27
+          <option value="twatch-s3-plus" data-version="1.0.6.28">
+            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.6.28
           </option>
           <option value="heltec-wireless-paper" data-version="v4.35p - v4.35p.09.01">
             Heltec Wireless Paper — MeshCom v4.35p - v4.35p.09.01
@@ -173,7 +173,7 @@
     </section>
 
     <section class="card" data-fw="twatch-s3-plus" hidden>
-      <h2>Diese Firmware: MeshCom Watch v1.0.6.27<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
+      <h2>Diese Firmware: MeshCom Watch v1.0.6.28<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
       <p class="muted">Stand 2026-12-06 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
 
       <p style="margin-top:12px">Die MeshCom Watch macht aus der LilyGo T-Watch eine tragbare MeshCom-Station
@@ -251,11 +251,11 @@
         <a class="btn btn-blue" href="twatch/MeshCom-Watch-Handbuch.html" target="_blank" rel="noopener"
            style="text-decoration:none">📖 Benutzerhandbuch – online lesen</a>
         <a class="btn btn-blue" href="twatch/MeshCom-Watch-Handbuch.pdf" download
-           style="text-decoration:none">⬇️ Benutzerhandbuch (PDF, 2,0&nbsp;MB)</a>
+           style="text-decoration:none">⬇️ Benutzerhandbuch (PDF, 1,9&nbsp;MB)</a>
         <a class="btn btn-blue" href="twatch/MeshCom-Watch-Technisches-Handbuch.html" target="_blank" rel="noopener"
            style="text-decoration:none">🔧 Technisches Handbuch – online lesen</a>
         <a class="btn btn-blue" href="twatch/MeshCom-Watch-Technisches-Handbuch.pdf" download
-           style="text-decoration:none">⬇️ Technisches Handbuch (PDF, 5,5&nbsp;MB)</a>
+           style="text-decoration:none">⬇️ Technisches Handbuch (PDF, 5,4&nbsp;MB)</a>
       </p>
       <p class="muted" style="margin-top:8px; font-size:0.9em">
         Das <b>Benutzerhandbuch</b> führt durch Inbetriebnahme, Bedienung, Funkbetrieb und alle
@@ -264,6 +264,11 @@
 
       <p class="muted" style="margin-top:18px"><b>🆕&nbsp;Zuletzt dazugekommen</b></p>
       <ul class="changelog">
+        <li>📻&nbsp;<b>MeshCom 4.40a.12.05 nachgezogen</b> – das frühere Land EU wird zu EU8 (gleiche
+            Frequenz, kurze Präambel), EA funkt ebenfalls mit kurzer Präambel. Schickt die App einen
+            zweiten Text, während die Uhr noch sendet, wartet er und geht danach hinaus, statt verloren
+            zu gehen. Neue App-Befehle wie <code>—applink</code> beantwortet die Uhr mit einem Hinweis,
+            statt sie als Chat zu funken (1.0.6.28).</li>
         <li>🎡&nbsp;<b>Viertes Zifferblatt: das Wiener Riesenrad</b> – zwölf rote Gondeln auf den
             5-Minuten-Stellen, der Kranz ist die Minutenteilung. Zur vollen Stunde dreht das Rad
             eine Runde, die Gondeln hängen dabei lotrecht; ein Doppeltipp oben lässt es außer der
@@ -284,12 +289,6 @@
             Update) nimmt die Uhr nur noch von ihrer eigenen Seite an; eine fremde Webseite im
             selben Browser kann an der Uhr nichts auslösen. Die Uhrzeit in der Meldungsliste bricht
             nicht mehr um. Neu in der Emoji-Schrift: 👌 💡 🥶 😞 😅 ⛄ 😔 (1.0.6.5–1.0.6.6).</li>
-        <li>🕐&nbsp;<b>Uhrzeit mit Rangfolge</b> – Netz, Satellit, Telefon, eingebaute Uhr, Funknetz:
-            Satellit und Telefon korrigieren eine Uhr, die mehr als fünf Sekunden danebenliegt,
-            solange keine genauere Quelle sie gestellt hat. Ein Zeittelegramm aus dem Funknetz
-            stellt nur vorwärts und gar nicht mehr, sobald Netz, Satellit oder Telefon gestellt
-            haben; <code>--info</code> nennt die Quelle. Weitere Befehle der MeshCom-Vorlage
-            beantwortet die Uhr mit einem Hinweis (1.0.6.3–1.0.6.4).</li>
       </ul>
       <p class="muted" style="margin-top:6px; font-size:0.9em">Alles Frühere steht unten in der
         Versionsgeschichte.</p>
@@ -307,8 +306,9 @@
           <li><b>MeshCom über LoRa</b> – SX1262 auf 433&nbsp;MHz, Protokollfassung 4.40 (eigener
               Kennbuchstabe A), mit denselben Hop-Zahlen wie die übrigen Knoten. Sendeleistung in neun
               Stufen, ganz links nur Empfang.</li>
-          <li><b>Land wählbar</b> – das Land stellt Frequenz, Bandbreite und Spreizfaktor: EU, UK, ON,
-              EA, LA, EU8, UK8, US, VR2, 435, 436, 442 und PL. Einstellbar per <code>--setCTRY</code>,
+          <li><b>Land wählbar</b> – das Land stellt Frequenz, Bandbreite und Spreizfaktor: EU8, UK, ON,
+              EA, LA, UK8, US, VR2, 435, 436, 442 und PL. Das frühere EU gibt es in MeshCom nicht
+              mehr; die Uhr stellt es selbst auf EU8 um. Einstellbar per <code>--setCTRY</code>,
               in der App oder auf der Webseite der Uhr; die Uhr startet danach selbst neu. Vorgabe
               und in Österreich und Deutschland richtig ist EU8 (433,175&nbsp;MHz).</li>
           <li><b>Kollisionsvermeidung</b> (CSMA/CA mit Hardware-CAD) – vor jeder Aussendung horcht der
@@ -533,6 +533,8 @@
         <summary><span class="fold-head"><b>🗓️ Versionsgeschichte</b>
           <span class="fold-teaser">Was seit 1.0.4.40 dazukam – für alle, die per Update nachziehen</span></span></summary>
         <ul class="changelog verlauf">
+          <li><b>1.0.6.28</b> – MeshCom 4.40a.12.05: EU wird EU8, EA mit kurzer Präambel; zweiter
+              App-Text wartet; neue App-Befehle funken nicht mehr als Chat.</li>
           <li><b>1.0.6.27</b> – Webseite: nach dem Senden öffnet sich der Reiter der Meldung;
               Konsole <code>--watchface datum</code>.</li>
           <li><b>1.0.6.26</b> – Datumsfenster auch auf der Bahnhofsuhr.</li>
@@ -843,7 +845,7 @@
       <a href="https://github.com/icssw-org/MeshCom-Firmware" target="_blank" rel="noopener">MeshCom</a>
       (<a href="https://icssw.org" target="_blank" rel="noopener">icssw.org</a>)
     </p>
-    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-06 08:47 (CET)</p>
+    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-06 11:20 (CET)</p>
   </footer>
 
   <script src="app.js?v=20261115"></script>

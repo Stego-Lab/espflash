@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.6.27</title>
+  <title>MeshCom Watch — Handbuch 1.0.6.28</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -205,7 +205,7 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.6.27</td></tr>
+    <tr><td>Firmware</td><td>1.0.6.28</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
     <tr><td>Stand</td><td>06.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
@@ -219,7 +219,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.6.27</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.6.28</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -441,7 +441,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.6.27) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.6.28) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -2009,16 +2009,18 @@ Stationsentfernungen, am GPS-Schirm und in der Positionsbake.</li>
 <li><strong>Das Land</strong> (Country-Auswahl in der App,
 <code>--setCTRY</code> oder die Einstellungsseite im Browser). Seit
 1.0.6.1 stellt das Land die Funkwerte der Uhr: Frequenz, Bandbreite und
-Spreizfaktor. Wählbar sind alle Länder im 70-cm-Bereich — EU, UK, ON,
-EA, LA, EU8, UK8, US, VR2, 435, 436, 442 und PL. <strong>Ein Wechsel
-wirkt erst nach einem Neustart</strong>; die Uhr startet dafür zehn
-Sekunden nach dem Speichern selbst neu. Bis dahin funkt sie mit dem
-bisherigen Land weiter.
+Spreizfaktor. Wählbar sind alle Länder im 70-cm-Bereich — EU8, UK, ON,
+EA, LA, UK8, US, VR2, 435, 436, 442 und PL. <strong>Ein Wechsel wirkt
+erst nach einem Neustart</strong>; die Uhr startet dafür zehn Sekunden
+nach dem Speichern selbst neu. Bis dahin funkt sie mit dem bisherigen
+Land weiter.
 <ul>
 <li><strong>In Österreich und Deutschland ist EU8 richtig</strong>
 (433,175 MHz). Das ist auch die Vorgabe.</li>
-<li>EU und EA arbeiten mit einer langen Präambel (32 Symbole). Damit
-hört die Uhr Stationen nicht, die mit EU8 senden.</li>
+<li><strong>EU gibt es seit 1.0.6.28 nicht mehr</strong>, wie in MeshCom
+ab v4.40a.12.05: Wer EU wählt oder gespeichert hatte, bekommt EU8
+(gleiche Frequenz, kurze Präambel). Auch EA funkt jetzt mit der kurzen
+Präambel (8 Symbole) und hört damit dieselben Stationen wie EU8.</li>
 <li>442 MHz liegt außerhalb des 70-cm-Bands der IARU-Region 1.</li>
 <li>Mit einem anderen Land sendet die Uhr auch ihre Bake und alles, was
 sie weiterreicht, auf der Frequenz dieses Landes.</li>
@@ -2055,7 +2057,11 @@ App-Chat). Wer einen BLE-PIN setzt (<code>--btcode</code>), verlangt
 damit für Chat <strong>und</strong> Befehle die Anmeldung — das ist der
 vorgesehene Schutz gegen fremde Telefone in Reichweite. Die Anmeldung
 gilt nur, solange die Verbindung steht: Nach dem Trennen muss sich jedes
-Telefon neu anmelden, auch das eigene (seit 1.0.5.4).</p>
+Telefon neu anmelden, auch das eigene (seit 1.0.5.4). Schickt die App
+einen Text, während der vorige noch unterwegs ist, <strong>wartet
+er</strong> (seit 1.0.6.28, bis zu vier Texte, höchstens zehn Minuten)
+und geht hinaus, sobald der Funk frei ist — vorher wurde er still
+verworfen.</p>
 <p><strong>Meldungen in den App-Gruppen (seit 1.0.3.70).</strong> Was
 die Uhr empfängt — an alle, an eine der eigenen Gruppen oder als
 Direktmeldung an das eigene Rufzeichen —, erscheint in der App im
@@ -2923,11 +2929,11 @@ aus</td>
 <tr>
 <td><code>--setCTRY</code></td>
 <td><code>[&lt;Land&gt;]</code></td>
-<td>Land im MeshCom-Netz: EU, UK, ON, EA, LA, EU8, UK8, US, VR2, 435,
-436, 442 oder PL - stellt Frequenz, Bandbreite und Spreizfaktor der Uhr;
+<td>Land im MeshCom-Netz: EU8, UK, ON, EA, LA, UK8, US, VR2, 435, 436,
+442 oder PL - stellt Frequenz, Bandbreite und Spreizfaktor der Uhr;
 wirkt erst nach dem Neustart (die Uhr startet nach 10 s selbst neu). In
-AT/DE ist EU8 richtig; EU und EA arbeiten mit Praeambel 32 und hoeren
-EU8-Stationen nicht. 868, 915 und MAN gibt es auf der Uhr nicht</td>
+AT/DE ist EU8 richtig; EU gibt es in MeshCom nicht mehr, daraus wird
+EU8. 868, 915 und MAN gibt es auf der Uhr nicht</td>
 </tr>
 <tr>
 <td><code>--txpower</code></td>
@@ -4127,7 +4133,7 @@ Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.6.27 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.6.28 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>
