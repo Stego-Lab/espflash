@@ -61,8 +61,8 @@
       <label class="field">
         <span class="field-label">Board / Firmware</span>
         <select id="board">
-          <option value="twatch-s3-plus" data-version="1.0.6.29">
-            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.6.29
+          <option value="twatch-s3-plus" data-version="1.0.6.30">
+            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.6.30
           </option>
           <option value="heltec-wireless-paper" data-version="v4.35p - v4.35p.09.01">
             Heltec Wireless Paper — MeshCom v4.35p - v4.35p.09.01
@@ -173,7 +173,7 @@
     </section>
 
     <section class="card" data-fw="twatch-s3-plus" hidden>
-      <h2>Diese Firmware: MeshCom Watch v1.0.6.29<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
+      <h2>Diese Firmware: MeshCom Watch v1.0.6.30<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
       <p class="muted">Stand 2026-12-06 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
 
       <p style="margin-top:12px">Die MeshCom Watch macht aus der LilyGo T-Watch eine tragbare MeshCom-Station
@@ -264,6 +264,10 @@
 
       <p class="muted" style="margin-top:18px"><b>🆕&nbsp;Zuletzt dazugekommen</b></p>
       <ul class="changelog">
+        <li>📍&nbsp;<b>Position aus der App ohne Umweg</b> – ein Druck auf „Set Location – Phone GPS“
+            in der MeshCom-App übernimmt die Telefon-Position, und die Uhr meldet sie sofort zurück:
+            die neue Position steht gleich in der App, ohne sie dort noch einmal von Hand zu setzen.
+            Die Uhr spricht jetzt das MeshCom-Protokoll 4.41A (1.0.6.30).</li>
         <li>📻&nbsp;<b>MeshCom 4.40a.12.05 nachgezogen</b> – das frühere Land EU wird zu EU8 (gleiche
             Frequenz, kurze Präambel), EA funkt ebenfalls mit kurzer Präambel. Schickt die App einen
             zweiten Text, während die Uhr noch sendet, wartet er und geht danach hinaus, statt verloren
@@ -286,10 +290,6 @@
             blättern per Tipp: links zur älteren, rechts zur neueren Meldung. Ein Tipp in die
             Meldung führt zurück zur Liste, ein Doppeltipp kopiert den Text. Neu in der
             Emoji-Schrift: 🌏 (1.0.6.12).</li>
-        <li>🔒&nbsp;<b>Webseite der Uhr abgesichert</b> – Änderungen (Senden, Einstellungen, Neustart,
-            Update) nimmt die Uhr nur noch von ihrer eigenen Seite an; eine fremde Webseite im
-            selben Browser kann an der Uhr nichts auslösen. Die Uhrzeit in der Meldungsliste bricht
-            nicht mehr um. Neu in der Emoji-Schrift: 👌 💡 🥶 😞 😅 ⛄ 😔 (1.0.6.5–1.0.6.6).</li>
       </ul>
       <p class="muted" style="margin-top:6px; font-size:0.9em">Alles Frühere steht unten in der
         Versionsgeschichte.</p>
@@ -534,6 +534,8 @@
         <summary><span class="fold-head"><b>🗓️ Versionsgeschichte</b>
           <span class="fold-teaser">Was seit 1.0.4.40 dazukam – für alle, die per Update nachziehen</span></span></summary>
         <ul class="changelog verlauf">
+          <li><b>1.0.6.30</b> – MeshCom-Protokoll 4.41A; „Set Location – Phone GPS“ in der App wirkt
+              sofort, die Uhr meldet die neue Position gleich zurück.</li>
           <li><b>1.0.6.29</b> – Webseite: der Reiter DM füllt das letzte Rufzeichen vor;
               zwei neue Emojis 🎅 👹.</li>
           <li><b>1.0.6.28</b> – MeshCom 4.40a.12.05: EU wird EU8, EA mit kurzer Präambel; zweiter
@@ -848,7 +850,7 @@
       <a href="https://github.com/icssw-org/MeshCom-Firmware" target="_blank" rel="noopener">MeshCom</a>
       (<a href="https://icssw.org" target="_blank" rel="noopener">icssw.org</a>)
     </p>
-    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-06 17:01 (CET)</p>
+    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-06 22:02 (CET)</p>
   </footer>
 
   <script src="app.js?v=20261115"></script>

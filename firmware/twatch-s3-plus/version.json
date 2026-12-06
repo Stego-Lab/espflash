@@ -1,4 +1,4 @@
 {
-  "version": "1.0.6.29",
-  "notes": "WebUI: der Reiter DM füllt das Zielfeld mit dem letzten Rufzeichen vor. Neue Emojis: 🎅 👹."
+  "version": "1.0.6.30",
+  "notes": "MeshCom-Protokoll 4.41A; App: „Set Location – Phone GPS“ wirkt sofort, die Uhr meldet die neue Position gleich an die App zurück"
 }
