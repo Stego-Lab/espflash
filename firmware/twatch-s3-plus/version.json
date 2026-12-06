@@ -1,4 +1,4 @@
 {
-  "version": "1.0.6.28",
-  "notes": "MeshCom-Abgleich v4.40a.12.05: EU wird EU8, EA funkt mit Präambel 8. Zweiter App-Text wartet statt verloren zu gehen. Neue App-Befehle (z. B. —applink) gehen nicht mehr als Chat über Funk."
+  "version": "1.0.6.29",
+  "notes": "WebUI: der Reiter DM füllt das Zielfeld mit dem letzten Rufzeichen vor. Neue Emojis: 🎅 👹."
 }
