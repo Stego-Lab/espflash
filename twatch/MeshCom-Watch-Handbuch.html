@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.6.30</title>
+  <title>MeshCom Watch — Handbuch 1.0.6.31</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -205,9 +205,9 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.6.30</td></tr>
+    <tr><td>Firmware</td><td>1.0.6.31</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>06.12.2026</td></tr>
+    <tr><td>Stand</td><td>07.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -219,7 +219,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.6.30</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.6.31</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -441,7 +441,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.6.30) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.6.31) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -1260,11 +1260,14 @@ bei den Schirmen selbst. Man kann nicht ins Leere blättern.</p>
 <p>Systemtelegramme des Netzes werden ausgefiltert — sie kämen sonst im
 Fünfminutentakt, 288-mal am Tag, und würden sowohl die Liste als auch
 den Schlaf der Uhr stören.</p>
-<p><strong>Emojis und Flaggen:</strong> Meldungen zeigen 98 Emojis als
-kleine Bilder (Wetter, Stimmung, Seefahrt …). Länderflaggen wie 🇦🇹 🇩🇪 🇨🇭
-sind im Text eigentlich zwei Zeichen; die Uhr fasst sie zusammen und
-zeigt das Flaggenbild — für 31 Länder (Europa, US, CA, AU; Liste
-<code>FLAGGEN</code> in <code>tools/make_emoji_data.py</code>, Bilder in
+<p><strong>Emojis und Flaggen:</strong> Meldungen zeigen 113 Emojis als
+kleine Bilder (Wetter, Stimmung, Seefahrt, Weihnachten …).
+Zusammengesetzte Emojis wie die Weihnachtsperson 🧑‍🎄 (Person +
+Christbaum) fasst die Uhr ebenfalls zu einem Bild zusammen (seit
+1.0.6.31). Länderflaggen wie 🇦🇹 🇩🇪 🇨🇭 sind im Text eigentlich zwei
+Zeichen; die Uhr fasst sie zusammen und zeigt das Flaggenbild — für 31
+Länder (Europa, US, CA, AU; Liste <code>FLAGGEN</code> in
+<code>tools/make_emoji_data.py</code>, Bilder in
 <code>tools/flaggen/</code>, seit 1.0.4.1). Ein unbekanntes Emoji oder
 eine unbekannte Flagge bleibt ein leeres Kästchen und steht im seriellen
 Log als „fehlt: U+…“.</p>
@@ -4141,7 +4144,7 @@ ob das Netz die Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.6.30 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.6.31 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>
