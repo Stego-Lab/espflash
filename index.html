@@ -19,6 +19,9 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css?v=20261115" />
+  <!-- Weihnachtskleid, wirkt nur vom 1. Dezember bis 6. Jaenner -->
+  <link rel="stylesheet" href="weihnachten.css?v=20261224" />
+  <script src="weihnachten.js?v=20261224"></script>
   <!-- ESP Web Tools (Web Serial Flasher) – lokal eingebunden, v10.2.1 -->
   <script
     type="module"
@@ -45,6 +48,15 @@
       </p>
     </section>
 
+    <!-- weihnachten: Grusskarte, nur mit html.xmas sichtbar -->
+    <section class="gruss">
+      <h2>🎁 Die Weihnachtsausgabe ist da</h2>
+      <p>MeshCom Watch 1.0.7.26 bringt 14 neue Emojis, die Gruß-Karte zum Verschicken und eine Uhr, die auch
+        nach einer langen Nacht genau geht. Einspielen über die Luft: Update-Schirm öffnen, grünen Knopf
+        antippen.</p>
+      <p>Frohe Weihnachten und 73 de Christian, OE3LCR</p>
+    </section>
+
     <!-- Browser-Warnung: nur sichtbar, wenn Web Serial fehlt -->
     <div id="unsupported" class="alert alert-error" hidden>
       <strong>Dieser Browser unterstützt kein Web Serial.</strong>
@@ -61,8 +73,8 @@
       <label class="field">
         <span class="field-label">Board / Firmware</span>
         <select id="board">
-          <option value="twatch-s3-plus" data-version="1.0.6.33">
-            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.6.33
+          <option value="twatch-s3-plus" data-version="1.0.7.26">
+            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.7.26
           </option>
           <option value="heltec-wireless-paper" data-version="v4.35p - v4.35p.09.01">
             Heltec Wireless Paper — MeshCom v4.35p - v4.35p.09.01
@@ -173,8 +185,8 @@
     </section>
 
     <section class="card" data-fw="twatch-s3-plus" hidden>
-      <h2>Diese Firmware: MeshCom Watch v1.0.6.33<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
-      <p class="muted">Stand 2026-12-12 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
+      <h2>Diese Firmware: MeshCom Watch v1.0.7.26<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
+      <p class="muted">Stand 2026-12-24 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
 
       <p style="margin-top:12px">Die MeshCom Watch macht aus der LilyGo T-Watch eine tragbare MeshCom-Station
         am Handgelenk: Meldungen über LoRa auf 433&nbsp;MHz senden und empfangen, die eigene Position baken,
@@ -184,15 +196,15 @@
       <a href="twatch/schirme.html" target="_blank" rel="noopener"
          style="display:block;margin-top:14px;text-decoration:none;color:inherit">
         <span style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-          <img src="twatch/schirme/riesenrad.png?v=37ba3e51" alt="Riesenrad" width="96" height="96" loading="lazy"
+          <img src="twatch/schirme/riesenrad.png?v=571a1757" alt="Riesenrad" width="96" height="96" loading="lazy"
                style="width:96px;height:96px;border-radius:12px;border:1px solid var(--border)">
-          <img src="twatch/schirme/meldungen.png?v=ba40b8b8" alt="Meldungen nach Gruppen" width="96" height="96" loading="lazy"
+          <img src="twatch/schirme/meldungen.png?v=ae6d05f7" alt="Meldungen nach Gruppen" width="96" height="96" loading="lazy"
                style="width:96px;height:96px;border-radius:12px;border:1px solid var(--border)">
-          <img src="twatch/schirme/meldung.png?v=44d68858" alt="Meldung im Detail" width="96" height="96" loading="lazy"
+          <img src="twatch/schirme/meldung.png?v=cb1a9ea3" alt="Meldung im Detail" width="96" height="96" loading="lazy"
                style="width:96px;height:96px;border-radius:12px;border:1px solid var(--border)">
-          <img src="twatch/schirme/radar.png?v=b9a6fa71" alt="Radar" width="96" height="96" loading="lazy"
+          <img src="twatch/schirme/radar.png?v=fce79688" alt="Radar" width="96" height="96" loading="lazy"
                style="width:96px;height:96px;border-radius:12px;border:1px solid var(--border)">
-          <img src="twatch/schirme/schreiben.png?v=a12b905c" alt="Schreiben mit T9" width="96" height="96" loading="lazy"
+          <img src="twatch/schirme/schreiben.png?v=1f168fee" alt="Schreiben mit T9" width="96" height="96" loading="lazy"
                style="width:96px;height:96px;border-radius:12px;border:1px solid var(--border)">
           <span class="btn btn-blue">🖼️ Alle Schirme im Bild</span>
         </span>
@@ -229,6 +241,9 @@
         <summary><span class="fold-head"><b>💡 Gut zu wissen beim Flashen und Aktualisieren</b>
           <span class="fold-teaser">Einstellungen sichern · „Erase device“ · http:// · Meldungsspeicher</span></span></summary>
         <ul class="changelog">
+          <li><b>MeshCom-App: BLE-PIN setzen.</b> Ohne PIN kann die App nur lesen. Den sechsstelligen PIN
+              setzt <code>--btcode &lt;pin&gt;</code> an der USB-Konsole; danach meldet sich die App damit
+              an und darf senden und einstellen.</li>
           <li><b>Einstellungen bleiben beim Browser-Flash erhalten.</b> Der Flasher schreibt Bootloader,
               Partitionstabelle und Firmware einzeln und lässt den Einstellungsspeicher stehen. Nur mit
               angehaktem „Erase device&nbsp;/ Löschen“ ist alles weg.</li>
@@ -251,11 +266,11 @@
         <a class="btn btn-blue" href="twatch/MeshCom-Watch-Handbuch.html" target="_blank" rel="noopener"
            style="text-decoration:none">📖 Benutzerhandbuch – online lesen</a>
         <a class="btn btn-blue" href="twatch/MeshCom-Watch-Handbuch.pdf" download
-           style="text-decoration:none">⬇️ Benutzerhandbuch (PDF, 1,9&nbsp;MB)</a>
+           style="text-decoration:none">⬇️ Benutzerhandbuch (PDF, 2,2&nbsp;MB)</a>
         <a class="btn btn-blue" href="twatch/MeshCom-Watch-Technisches-Handbuch.html" target="_blank" rel="noopener"
            style="text-decoration:none">🔧 Technisches Handbuch – online lesen</a>
         <a class="btn btn-blue" href="twatch/MeshCom-Watch-Technisches-Handbuch.pdf" download
-           style="text-decoration:none">⬇️ Technisches Handbuch (PDF, 5,4&nbsp;MB)</a>
+           style="text-decoration:none">⬇️ Technisches Handbuch (PDF, 6,5&nbsp;MB)</a>
       </p>
       <p class="muted" style="margin-top:8px; font-size:0.9em">
         Das <b>Benutzerhandbuch</b> führt durch Inbetriebnahme, Bedienung, Funkbetrieb und alle
@@ -264,10 +279,17 @@
 
       <p class="muted" style="margin-top:18px"><b>🆕&nbsp;Zuletzt dazugekommen</b></p>
       <ul class="changelog">
-        <li>🌄&nbsp;<b>Zehn neue Emojis</b> – 🌄 💦 🌎 🙂 💐 🕺 😬 🐦 sowie Krähe 🐦‍⬛ und Phönix 🐦‍🔥,
-            die die Uhr jeweils zu einem Bild zusammenfasst. Auf der Webseite blitzen die Meldungen
-            anderer Reiter beim Laden nicht mehr kurz auf: jede Meldung steht gleich unter ihrem
-            Reiter, eine Meldung an Gruppe 232 also unter „232“, nicht unter „ALL“ (1.0.6.33).</li>
+        <li>🎁&nbsp;<b>14 neue Emojis</b> – 🎁 🐹 👼 ✨ ⛵ 🤗 🌳 😇 🔮 🍵 🥐 🦉 🐷 🕯️, dazu die Flagge von
+            Kuwait 🇰🇼 (1.0.7.26).</li>
+        <li>👋&nbsp;<b>Gruß-Karte und Netzfrequenz</b> – eine Karte auf dem SENDEN-Schirm grüßt je nach
+            Tageszeit mit Locator, Datum, laufender Uhrzeit und Vorname. Wer zu Hause die Netzfrequenz
+            misst, bringt sie per MQTT auf die neue Kachel <b>Netz</b>, in den Gruß und als eigenen Kanal
+            nach aprs.fi (1.0.7.16–1.0.7.21).</li>
+        <li>🛡️&nbsp;<b>Sicherer und genauer</b> – Update und Bahnvorhersagen prüfen die Echtheit des
+            Servers, die Bluetooth-Verbindung verlangt zum Senden und Einstellen einen PIN, falsche
+            Kennwörter bremsen. Im Nachtschlaf hält der Uhrchip die Zeit, und WLAN oder Server halten
+            die Bedienung nicht mehr auf. <code>--fehler</code> zeigt die letzten Fehlerzeilen
+            (1.0.6.34–1.0.7.15).</li>
         <li>📍&nbsp;<b>Position aus der App ohne Umweg</b> – ein Druck auf „Set Location – Phone GPS“
             in der MeshCom-App übernimmt die Telefon-Position, und die Uhr meldet sie sofort zurück:
             die neue Position steht gleich in der App, ohne sie dort noch einmal von Hand zu setzen.
@@ -279,17 +301,6 @@
             zu gehen. Neue App-Befehle wie <code>—applink</code> beantwortet die Uhr mit einem Hinweis,
             statt sie als Chat zu funken. Auf der Webseite füllt der Reiter DM das letzte Rufzeichen vor.
             Neu in der Emoji-Schrift: 🎅 👹 (1.0.6.28–1.0.6.29).</li>
-        <li>🎡&nbsp;<b>Viertes Zifferblatt: das Wiener Riesenrad</b> – zwölf rote Gondeln auf den
-            5-Minuten-Stellen, der Kranz ist die Minutenteilung. Zur vollen Stunde dreht das Rad
-            eine Runde, die Gondeln hängen dabei lotrecht; ein Doppeltipp oben lässt es außer der
-            Reihe drehen. Das Rufzeichen weicht den Zeigern aus. Bei 3 Uhr ein Datumsfenster wie
-            bei einer Rolex, auch auf der Bahnhofsuhr – ein Doppeltipp darauf zeigt Monat und Tag,
-            nur den Monat, nur den Tag oder nichts, an der Konsole <code>--watchface datum</code>.
-            Die Webseite öffnet nach dem Senden den Reiter der Meldung (1.0.6.23–1.0.6.27).</li>
-        <li>📤&nbsp;<b>Senden ohne Fehlgriff</b> – zehn Textbausteine in einer Liste, die sich rollen
-            lässt; die Karten sind größer und liegen weiter auseinander. Ein Tipp füllt die Karte
-            in zwei Sekunden, dann wird gesendet. Ein zweiter Tipp auf dieselbe Karte bricht ab,
-            ein Tipp auf eine andere wechselt dorthin (1.0.6.14).</li>
       </ul>
       <p class="muted" style="margin-top:6px; font-size:0.9em">Alles Frühere steht unten in der
         Versionsgeschichte.</p>
@@ -321,7 +332,7 @@
           <li><b>Direktmeldungen nur einmal</b> – wiederholt ein Knoten eine Direktmeldung oder reicht
               ein Briefkasten-Knoten sie nach, erscheint und vibriert sie einmal; quittiert wird jede
               Kopie.</li>
-          <li><b>Eine Station anrufen</b> – die sechste Karte auf dem SENDEN-Schirm ruft die zuletzt
+          <li><b>Eine Station anrufen</b> – die letzte Karte auf dem SENDEN-Schirm ruft die zuletzt
               gehörte Station an und zeigt Laufzeit und Weg der Antwort. Die Uhr antwortet auch selbst
               auf Anrufe. Konsole: <code>--ping &lt;rufzeichen&gt;</code>.</li>
           <li><b>Positionsbake</b> – alle 30&nbsp;Minuten, die erste rund 2&nbsp;Minuten nach dem Start,
@@ -346,7 +357,7 @@
 
       <details class="fold">
         <summary><span class="fold-head"><b>✉️ Meldungen</b>
-          <span class="fold-teaser">Übersicht nach Gruppen · Schreiben mit T9 · 123 Emojis und 32 Flaggen · Ton je Gruppe</span></span></summary>
+          <span class="fold-teaser">Übersicht nach Gruppen · Schreiben mit T9 · 137 Emojis und 33 Flaggen · Ton je Gruppe</span></span></summary>
         <ul class="changelog">
           <li><b>Übersicht nach Ebenen</b> – farbige Felder für <b>ALL</b>, <b>DM</b> und bis zu sechs
               eigene Gruppen (<code>--setgrc</code>): volle Farbe = Ungelesenes, hell = nichts Neues,
@@ -379,7 +390,7 @@
           <li><b>Gelesen und gelöscht</b> – „Alle als gelesen“ auf der Webseite, die Uhr zieht sofort
               mit. Ein Langdruck auf ein Feld der Übersicht bietet „Alle löschen“ und „Nur gelesene
               löschen“.</li>
-          <li><b>Emojis, Flaggen und Schrift</b> – 123 Emojis und 32 Länderflaggen 🇦🇹🇩🇪🇨🇭 als Bildschrift;
+          <li><b>Emojis, Flaggen und Schrift</b> – 137 Emojis und 33 Länderflaggen 🇦🇹🇩🇪🇨🇭 als Bildschrift;
               die Schrift deckt neben Deutsch auch die Sprachen der Nachbarländer ab (ę ż ć ś ń …).</li>
           <li><b>Ton je Ebene</b> – ALL, DM und jede Gruppe einzeln auf <b>laut</b>, <b>leise</b> (kein
               Ton, Vibration und Schirm bleiben) oder <b>stumm</b> (nichts, der Schirm bleibt dunkel).
@@ -394,10 +405,10 @@
 
       <details class="fold">
         <summary><span class="fold-head"><b>📱 App, Netz und Webseite</b>
-          <span class="fold-teaser">MeshCom-App per Bluetooth · WLAN · Gateway · Webseite · 93 Konsolenbefehle</span></span></summary>
+          <span class="fold-teaser">MeshCom-App per Bluetooth · WLAN · Gateway · Webseite · 96 Konsolenbefehle</span></span></summary>
         <ul class="changelog">
-          <li><b>MeshCom-App per Bluetooth</b> – die offizielle App verbindet sich mit PIN: Chat lesen
-              und schreiben samt Gruppen; Rufzeichen, Position, Sendeleistung, Gruppen und APRS-Symbol
+          <li><b>MeshCom-App per Bluetooth</b> – die offizielle App verbindet sich mit PIN
+              (<code>--btcode</code>), ohne PIN liest sie nur mit: Chat lesen und schreiben samt Gruppen; Rufzeichen, Position, Sendeleistung, Gruppen und APRS-Symbol
               lassen sich aus der App setzen. Die Häkchen folgen den drei Stufen der MeshCom-Firmware
               (gehört, Wolke, zwei Häkchen), dazu „aufgegeben“ und „verwahrt“. Die Liste der gehörten
               Stationen füllt sich laufend. Eine Anmeldung gilt nur für die laufende Verbindung.</li>
@@ -408,19 +419,24 @@
               geht per WLAN zum MeshCom-Server, Servermeldungen zurück ins Funknetz. Server wählbar
               (<code>--gateway srv OE|DL|IT</code>), Positionsweitergabe abschaltbar.</li>
           <li><b>Telemetrie bis aprs.fi</b> – Akkuspannung, Ladung, Chiptemperatur und Empfangszahlen
-              gehen alle 30&nbsp;Minuten als APRS-Telemetrie an den MeshCom-Server (<code>--tele</code>);
+              gehen auf Wunsch alle 30&nbsp;Minuten als APRS-Telemetrie an den MeshCom-Server
+              (<code>--tele on</code>, ab Werk aus);
               Positionsbake mit eigenem APRS-Symbol und Kommentar.</li>
+          <li><b>Netzfrequenz vom eigenen Messer</b> – die Kachel <b>Netz</b> zeigt den Wert aus dem
+              eigenen MQTT-Broker, färbt sich bei Abweichungen gelb oder rot und führt per Langdruck zu
+              den letzten sechs Messungen. Einrichten auf der Webseite oder mit <code>--netz</code>.</li>
           <li><b>Webseite der Uhr</b> – <code>--web on</code>: Status, Meldungen lesen und senden,
               Stationsliste, LoRa, Akku-Logbuch (auch als CSV), Einstellungen, Update, ein Befehlsfeld
               und die Seite <b>Hilfe</b> mit allen Befehlen und Suchfeld. Dazu eine JSON-API
               (<code>/api/status.json</code>, <code>/api/akku.json</code>).</li>
           <li><b>Einstellungen sichern und wiederherstellen</b> – auf <code>/einstellungen</code> eine
               Textdatei laden: eine Befehlszeile je Wert, im Editor änderbar.</li>
-          <li><b>93 Konsolenbefehle, eine Quelle</b> – dieselben <code>--</code>-Befehle über USB,
+          <li><b>96 Konsolenbefehle, eine Quelle</b> – dieselben <code>--</code>-Befehle über USB,
               App-Chat und das Befehlsfeld der Webseite, mehrere je Zeile. <code>--help</code> am Gerät
               und die Befehlstabelle im Handbuch stammen aus derselben Liste. Kennwort-Befehle gehen
-              nie als Meldung über Funk. 125 Befehle der MeshCom-Vorlage, die es auf der Uhr nicht
-              gibt, beantwortet sie mit einem Hinweis, statt sie als Meldung zu senden.</li>
+              nie als Meldung über Funk. Gängige Namen der MeshCom-Vorlage
+              wie <code>--wifi</code> oder <code>--ble</code> versteht sie auch; was es auf der Uhr nicht
+              gibt, beantwortet sie mit einem Hinweis, statt es als Meldung zu senden.</li>
         </ul>
       </details>
 
@@ -433,7 +449,7 @@
               drehen weckt den Schirm. Am Zifferblatt öffnet ein Langdruck unten rechts die Meldungen,
               unten links den Akku-Detailschirm.</li>
           <li><b>Zwei Kachelseiten</b> – <b>UHR</b>: WLAN · Akku · GPS, Web · NTP · BLE, Audio ·
-              Vibration · MQTT. <b>MESHCOM</b>: LoRa · APRS-Bake · Track, Quittung · Relay · Gateway.
+              Vibration · MQTT. <b>MESHCOM</b>: LoRa · APRS-Bake · Track, Quittung · Relay · Gateway, Netz.
               Ein Tipp schaltet ein und aus, ein Langdruck öffnet die Einzelheiten.</li>
           <li><b>Vier Zifferblätter</b> – die Bahnhofsuhr mit Stop-to-go-Sekundenzeiger und Datum, der Stromzähler
               mit rollendem Zählwerk, die Funkraumuhr des Seefunks (Idee OE1MOJ), rund oder
@@ -521,12 +537,13 @@
           <li><b>Öffentlich und neutral</b> – keine WLAN-, MQTT- oder Zugangsdaten vorinstalliert, die
               Konfiguration erfolgt auf dem Gerät; die Update-Adresse dieser Seite ist ab Werk
               eingetragen.</li>
-          <li><b>Grundlage</b> – Arduino-Core 3.3.12 auf ESP-IDF 5.5.5, LVGL 9.6, RadioLib 7.8.1. Alle
+          <li><b>Grundlage</b> – Arduino-Core 4.0.0 auf ESP-IDF 6.1.1, LVGL 9.6, RadioLib 8.0. Alle
               Bibliotheken sind auf eine feste Fassung geschrieben, damit sich jeder ausgelieferte
               Stand genau so nachbauen lässt.</li>
           <li><b>Selbstdiagnose</b> – <code>--info</code> zeigt ein Journal der letzten fünf Neustarts
               mit Grund, Uhrzeit und Akkustand; ein Absturz sichert seinen Backtrace, und ein Wächter
-              startet die Uhr neu, wenn der Hauptlauf 30&nbsp;Sekunden hängt.</li>
+              startet die Uhr neu, wenn der Hauptlauf 30&nbsp;Sekunden hängt. <code>--fehler</code> listet die
+              letzten zwölf Fehlerzeilen.</li>
         </ul>
       </details>
 
@@ -534,6 +551,16 @@
         <summary><span class="fold-head"><b>🗓️ Versionsgeschichte</b>
           <span class="fold-teaser">Was seit 1.0.4.40 dazukam – für alle, die per Update nachziehen</span></span></summary>
         <ul class="changelog verlauf">
+          <li><b>1.0.7.26</b> – Weihnachtsausgabe: 🎁 🐹 👼 ✨ ⛵ (137 Emojis, 33 Flaggen).</li>
+          <li><b>1.0.7.16–1.0.7.21</b> – Kachel und Einzelheiten zur Netzfrequenz über MQTT, eigener Kanal
+              auf aprs.fi; Gruß-Karte mit Locator, Ortszeit und Vorname.</li>
+          <li><b>1.0.7.6–1.0.7.15</b> – Uhrchip hält die Zeit im Nachtschlaf; Sendefrist wartet auf freien
+              Funk; Langdruck ab 0,6&nbsp;s; genauere Absturzberichte in <code>--info</code>;
+              🍵 🥐 🔮 😇 🌳 🤗.</li>
+          <li><b>1.0.7.0–1.0.7.5</b> – neue Grundlage: Arduino-Core 4.0.0, ESP-IDF 6.1.1, RadioLib 8.0.</li>
+          <li><b>1.0.6.34–1.0.6.60</b> – Eingaben werden geprüft, App ohne PIN liest nur mit, Update prüft
+              die Echtheit des Servers, WLAN und Server ohne Wartepausen, <code>--fehler</code>, mehr
+              Befehlsnamen der MeshCom-Vorlage; Telemetrie ab Werk aus; 🕯️ 🐷 🦉 🇰🇼.</li>
           <li><b>1.0.6.33</b> – zehn neue Emojis 🌄 💦 🌎 🙂 💐 🕺 😬 🐦 🐦‍⬛ 🐦‍🔥 (123 Emojis); Krähe und Phönix
               erscheinen als ein Bild. Webseite: Meldungen anderer Reiter blitzen beim Laden nicht mehr auf.</li>
           <li><b>1.0.6.31</b> – fünf neue Emojis 🙃 😄 🧑 🎄 🧑‍🎄; die Weihnachtsperson erscheint als ein Bild.</li>
@@ -853,7 +880,7 @@
       <a href="https://github.com/icssw-org/MeshCom-Firmware" target="_blank" rel="noopener">MeshCom</a>
       (<a href="https://icssw.org" target="_blank" rel="noopener">icssw.org</a>)
     </p>
-    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-21 22:34 (CET)</p>
+    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-24 08:31 (CET)</p>
   </footer>
 
   <script src="app.js?v=20261115"></script>

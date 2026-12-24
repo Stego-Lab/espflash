@@ -2,9 +2,9 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.6.33</title>
+  <title>MeshCom Watch — Handbuch 1.0.7.26</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -60,7 +60,7 @@ padding: 0 4px; width: 4em;
 color: #aaaaaa;
 }
 pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
-div.sourceCode
+div.sourceCode, :not(pre) > code.sourceCode
 { }
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -94,27 +94,7 @@ code span.st { color: #4070a0; }
 code span.va { color: #19177c; } 
 code span.vs { color: #4070a0; } 
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
-@media print {
-html {
-color-scheme: light only;
-}
-html, body, pre, code {
-background-color: transparent;
-}
-body, a, a:visited, blockquote {
-color: black;
-}
-pre, code {
-padding: 0;
-}
-p, h2, h3 {
-orphans: 3;
-widows: 3;
-}
-h2, h3, h4 {
-page-break-after: avoid;
-}
-} </style>
+</style>
   <style type="text/css">
 :root {
 --blau: #0033A0; --blau-hell: #90C4E8; --rot: #E30613; --gruen: #2E9E44;
@@ -205,9 +185,9 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.6.33</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.26</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>12.12.2026</td></tr>
+    <tr><td>Stand</td><td>24.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -219,7 +199,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.6.33</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.7.26</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -283,9 +263,11 @@ Nachbarschaften</a></li>
 <li><a href="#positionsbake-kachel-aprs" id="toc-positionsbake-kachel-aprs"><span class="toc-section-number">5.6.1</span> Positionsbake (Kachel
 „APRS”)</a></li>
 <li><a href="#track-kachel-track" id="toc-track-kachel-track"><span class="toc-section-number">5.6.2</span> Track (Kachel „Track”)</a></li>
-<li><a href="#gateway-server-österreich-deutschland-oder-italien" id="toc-gateway-server-österreich-deutschland-oder-italien"><span class="toc-section-number">5.6.3</span> Gateway-Server: Österreich,
+<li><a href="#uhrentelemetrie-konsole---tele" id="toc-uhrentelemetrie-konsole---tele"><span class="toc-section-number">5.6.3</span> Uhrentelemetrie (Konsole
+<code>--tele</code>)</a></li>
+<li><a href="#gateway-server-österreich-deutschland-oder-italien" id="toc-gateway-server-österreich-deutschland-oder-italien"><span class="toc-section-number">5.6.4</span> Gateway-Server: Österreich,
 Deutschland oder Italien</a></li>
-<li><a href="#quittungen-kachel-quittung" id="toc-quittungen-kachel-quittung"><span class="toc-section-number">5.6.4</span> Quittungen (Kachel
+<li><a href="#quittungen-kachel-quittung" id="toc-quittungen-kachel-quittung"><span class="toc-section-number">5.6.5</span> Quittungen (Kachel
 „Quittung”)</a></li>
 </ul></li>
 <li><a href="#die-meshcom-app-am-telefon" id="toc-die-meshcom-app-am-telefon"><span class="toc-section-number">5.7</span> Die MeshCom-App am
@@ -310,7 +292,11 @@ passiert</a></li>
 </ul></li>
 <li><a href="#stromschienen" id="toc-stromschienen"><span class="toc-section-number">6.5</span> Stromschienen</a></li>
 <li><a href="#seite-2-selbsttätige-aussendungen" id="toc-seite-2-selbsttätige-aussendungen"><span class="toc-section-number">6.6</span> Seite 2: selbsttätige
-Aussendungen</a></li>
+Aussendungen</a>
+<ul>
+<li><a href="#netzfrequenz-vom-eigenen-messer-seit-1.0.7.16" id="toc-netzfrequenz-vom-eigenen-messer-seit-1.0.7.16"><span class="toc-section-number">6.6.1</span> Netzfrequenz vom eigenen Messer
+(seit 1.0.7.16)</a></li>
+</ul></li>
 <li><a href="#die-uhr-im-browser" id="toc-die-uhr-im-browser"><span class="toc-section-number">6.7</span> Die Uhr im Browser</a>
 <ul>
 <li><a href="#die-seite-hilfe-seit-1.0.5.32" id="toc-die-seite-hilfe-seit-1.0.5.32"><span class="toc-section-number">6.7.1</span> Die Seite Hilfe (seit
@@ -382,12 +368,18 @@ Beleuchtung ist an</a></li>
 <li><a href="#die-karte-wird-sofort-rot" id="toc-die-karte-wird-sofort-rot"><span class="toc-section-number">10.3</span> Die Karte wird sofort
 rot</a></li>
 <li><a href="#kein-empfang" id="toc-kein-empfang"><span class="toc-section-number">10.4</span> Kein Empfang</a></li>
-<li><a href="#die-uhr-lädt-am-kabel-nicht" id="toc-die-uhr-lädt-am-kabel-nicht"><span class="toc-section-number">10.5</span> Die Uhr lädt am Kabel
+<li><a href="#kein-wetter-kein-gateway-obwohl-das-wlan-verbunden-ist" id="toc-kein-wetter-kein-gateway-obwohl-das-wlan-verbunden-ist"><span class="toc-section-number">10.5</span> Kein Wetter, kein Gateway, obwohl
+das WLAN verbunden ist</a></li>
+<li><a href="#die-uhr-lädt-am-kabel-nicht" id="toc-die-uhr-lädt-am-kabel-nicht"><span class="toc-section-number">10.6</span> Die Uhr lädt am Kabel
 nicht</a></li>
-<li><a href="#ein-update-hat-den-stand-zurückgesetzt" id="toc-ein-update-hat-den-stand-zurückgesetzt"><span class="toc-section-number">10.6</span> Ein Update hat den Stand
+<li><a href="#ein-update-hat-den-stand-zurückgesetzt" id="toc-ein-update-hat-den-stand-zurückgesetzt"><span class="toc-section-number">10.7</span> Ein Update hat den Stand
 zurückgesetzt</a></li>
-<li><a href="#die-uhr-zeigt-1200-oder-eine-alte-zeit" id="toc-die-uhr-zeigt-1200-oder-eine-alte-zeit"><span class="toc-section-number">10.7</span> Die Uhr zeigt 12:00 (oder eine
+<li><a href="#die-uhr-zeigt-1200-oder-eine-alte-zeit" id="toc-die-uhr-zeigt-1200-oder-eine-alte-zeit"><span class="toc-section-number">10.8</span> Die Uhr zeigt 12:00 (oder eine
 alte Zeit)</a></li>
+<li><a href="#was-ist-zuletzt-schiefgegangen-seit-1.0.6.58" id="toc-was-ist-zuletzt-schiefgegangen-seit-1.0.6.58"><span class="toc-section-number">10.9</span> Was ist zuletzt schiefgegangen?
+(seit 1.0.6.58)</a></li>
+<li><a href="#befehle-aus-der-meshcom-firmware-seit-1.0.6.58" id="toc-befehle-aus-der-meshcom-firmware-seit-1.0.6.58"><span class="toc-section-number">10.10</span> Befehle aus der MeshCom-Firmware
+(seit 1.0.6.58)</a></li>
 </ul></li>
 <li><a href="#anhang" id="toc-anhang"><span class="toc-section-number">11</span> Anhang</a>
 <ul>
@@ -441,7 +433,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.6.33) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.7.26) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -651,11 +643,11 @@ Die BOOT-Taste gehört dann vollständig jenem Konzept, diese Firmware
 fasst sie dort nicht an.</p>
 <blockquote>
 <p>⚠️ <strong>Wischen schaltet nie.</strong> Das klingt
-selbstverständlich, war es aber nicht: LVGL meldet einen Langdruck
-bereits nach 400 ms, unabhängig davon, ob der Finger sich weiterbewegt.
-Jeder Wisch riss dadurch in eine Detailseite. Entschieden wird deshalb
-erst beim Loslassen — und wenn der Finger dabei gewandert ist, war es
-ein Wisch.</p>
+selbstverständlich, war es aber nicht: LVGL meldet einen Langdruck nach
+600 ms (seit 1.0.7.14, vorher schon nach 400 ms), unabhängig davon, ob
+der Finger sich weiterbewegt. Jeder Wisch riss dadurch in eine
+Detailseite. Entschieden wird deshalb erst beim Loslassen — und wenn der
+Finger dabei gewandert ist, war es ein Wisch.</p>
 </blockquote>
 <h2 data-number="3.3" id="zwei-schleifen-ein-kreuzungspunkt"><span class="header-section-number">3.3</span> Zwei Schleifen, ein
 Kreuzungspunkt</h2>
@@ -830,6 +822,13 @@ gelesen worden und gibt den tatsächlichen Stand wieder:</p>
 <td>Modul 1</td>
 </tr>
 <tr>
+<td><strong>Netz</strong></td>
+<td>—</td>
+<td>—</td>
+<td>Modul 2</td>
+<td>Modul 2</td>
+</tr>
+<tr>
 <td><strong>NTP</strong></td>
 <td>—</td>
 <td>—</td>
@@ -938,6 +937,10 @@ beim Loslassen öffnet sich der Meldungsschirm, mit oder ohne rote
 Meldungszahl. <strong>Unten links</strong> führt der Langdruck zum
 Akku-Detailschirm, dort wo auch die Ladestrom-Warnung (rotes Dreieck)
 herkommt. Ein Wisch, der in einer Ecke beginnt, bleibt ein Wisch.</p>
+<p><strong>Rote Zahl unten rechts:</strong> Sie zählt die ungelesenen
+Meldungen. Ab zwei Stellen wird aus dem Kreis eine Pille, die nach links
+wächst; ab 1000 steht „999+“, gezählt wird trotzdem weiter. Das gilt für
+alle vier Zifferblätter.</p>
 <p><strong>Vier Zifferblätter zur Wahl</strong> (Stromzähler seit
 1.0.4.146, Funkraumuhr seit 1.0.5.14, Riesenrad seit 1.0.6.23): Ab Werk
 zeigt die Uhr die Bahnhofsuhr mit Zeigern. Wer mag, kann stattdessen den
@@ -1091,6 +1094,13 @@ Funkraumuhr ein, <code>--watchface riesenrad</code> (oder
 <code>3</code>) das Riesenrad, entsprechend <code>bahnhofsuhr</code>
 (<code>0</code>) und <code>stromzaehler</code> (<code>1</code>).</p>
 <h2 data-number="4.3" id="meldungen"><span class="header-section-number">4.3</span> Meldungen</h2>
+<p><strong>Fremde Direktmeldungen bleiben draußen (seit
+1.0.6.55).</strong> Eine Direktmeldung, die weder an dich gerichtet ist
+noch von dir stammt, zeigt die Uhr nicht an: kein Eintrag, kein Ton,
+kein Wecken. Vorher standen solche Meldungen unter ALL. Rundrufe und
+alle Gruppen bleiben sichtbar wie bisher. Als Digipeater und Gateway
+reicht die Uhr fremde Direktmeldungen weiterhin weiter; wie viele sie
+ausgeblendet hat, zeigt <code>--info</code>.</p>
 <p><strong>Die Übersicht.</strong> Der Schirm beginnt mit einer
 Übersicht der Ebenen als farbige Felder: <strong>ALL</strong> (alles
 außer Direktmeldungen und den eigenen Gruppen), <strong>DM</strong>
@@ -1260,17 +1270,18 @@ bei den Schirmen selbst. Man kann nicht ins Leere blättern.</p>
 <p>Systemtelegramme des Netzes werden ausgefiltert — sie kämen sonst im
 Fünfminutentakt, 288-mal am Tag, und würden sowohl die Liste als auch
 den Schlaf der Uhr stören.</p>
-<p><strong>Emojis und Flaggen:</strong> Meldungen zeigen 123 Emojis als
+<p><strong>Emojis und Flaggen:</strong> Meldungen zeigen 137 Emojis als
 kleine Bilder (Wetter, Stimmung, Seefahrt, Weihnachten …).
 Zusammengesetzte Emojis wie die Weihnachtsperson 🧑‍🎄 (Person +
 Christbaum, seit 1.0.6.31), die Krähe 🐦‍⬛ und den Phönix 🐦‍🔥 (seit
 1.0.6.32) fasst die Uhr ebenfalls zu einem Bild zusammen. Länderflaggen
 wie 🇦🇹 🇩🇪 🇨🇭 sind im Text eigentlich zwei Zeichen; die Uhr fasst sie
-zusammen und zeigt das Flaggenbild — für 31 Länder (Europa, US, CA, AU;
-Liste <code>FLAGGEN</code> in <code>tools/make_emoji_data.py</code>,
-Bilder in <code>tools/flaggen/</code>, seit 1.0.4.1). Ein unbekanntes
-Emoji oder eine unbekannte Flagge bleibt ein leeres Kästchen und steht
-im seriellen Log als „fehlt: U+…“.</p>
+zusammen und zeigt das Flaggenbild — für 32 Länder (Europa, US, CA, AU,
+Kuwait; Liste <code>FLAGGEN</code> in
+<code>tools/make_emoji_data.py</code>, Bilder in
+<code>tools/flaggen/</code>, seit 1.0.4.1). Ein unbekanntes Emoji oder
+eine unbekannte Flagge bleibt ein leeres Kästchen und steht im seriellen
+Log als „fehlt: U+…“.</p>
 <p><strong>Buchstaben aus Nachbarländern:</strong> Meldungen können seit
 1.0.4.173 auch ę ż ć ś ń und ihre Verwandten anzeigen — die Schrift der
 Meldungsliste und der Einzelansicht deckt jetzt neben Deutsch,
@@ -1282,13 +1293,15 @@ steht wieder die Übersicht, unabhängig davon, welche Ebene zuletzt offen
 war. Der Doppeltipp und die Krone bleiben in jeder Ansicht der
 Heimweg.</p>
 <h2 data-number="4.4" id="senden"><span class="header-section-number">4.4</span> Senden</h2>
-<p>Zehn vorbereitete Textbausteine in einer Liste, die sich
+<p>Elf vorbereitete Textbausteine in einer Liste, die sich
 <strong>senkrecht rollen</strong> lässt (seit 1.0.6.14). Vier Karten
 stehen ganz im Bild, die fünfte lugt unten herein; beim Betreten steht
 die Liste immer am Anfang. Die Karten sind höher und liegen weiter
-auseinander als früher, damit der Finger die gemeinte trifft. Karte 6
-pingt die zuletzt gehörte Station; ein Langdruck auf der Karte frischt
-dieses Ziel auf.</p>
+auseinander als früher, damit der Finger die gemeinte trifft. Die
+Ping-Karte ist die letzte Karte ganz unten, darüber steht TEST Sendepfad
+(seit 1.0.7.20); sie pingt die zuletzt gehörte Station, ein Langdruck
+auf der Karte frischt dieses Ziel auf. Davor steht die Gruß-Karte, deren
+Uhrzeit mitläuft (siehe Kapitel Funken).</p>
 <p><strong>Tippen und abbrechen (seit 1.0.6.14).</strong> Ein Tipp
 sendet nicht sofort: Die Karte füllt sich in zwei Sekunden von links
 nach rechts orange, erst dann geht die Meldung hinaus — ohne Rückfrage
@@ -1311,8 +1324,10 @@ und ohne weiteres Zutun.</p>
 (siehe Kapitel Funken)</td>
 </tr>
 <tr>
-<td><strong>dieselbe Karte</strong> noch einmal tippen</td>
-<td>abgebrochen — die Karte zeigt kurz „nicht gesendet”</td>
+<td>die <strong>laufende Karte berühren</strong> (antippen, halten oder
+darüberstreichen)</td>
+<td>sofort abgebrochen — die Karte zeigt kurz „nicht gesendet”;
+Loslassen oder Halten sendet danach nichts</td>
 </tr>
 <tr>
 <td>eine <strong>andere Karte</strong> tippen</td>
@@ -1324,8 +1339,52 @@ und ohne weiteres Zutun.</p>
 </tr>
 </tbody>
 </table>
+<p>Abgebrochen wird schon beim Berühren der laufenden Karte, nicht erst
+beim Loslassen (seit 1.0.7.13): Es ist gleich, ob der Finger liegen
+bleibt, wandert oder erst nach Ablauf der zwei Sekunden loslässt.</p>
 <p>Wer beim Rollen über eine Karte streicht, sendet nichts: Nur ein Tipp
 ohne Fingerbewegung zählt.</p>
+<p><strong>Tippen, während gesendet wird (seit 1.0.7.14).</strong> Kein
+Tipp verpufft mehr still. Was ein Tipp bewirkt, solange eine Aussendung
+läuft:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lage</th>
+<th>Tipp auf eine andere Karte</th>
+<th>Tipp auf die sendende Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>orange (Funk sendet noch)</td>
+<td>Kopfzeile „SENDET NOCH”, es passiert nichts</td>
+<td>ebenso</td>
+</tr>
+<tr>
+<td>blau (Quittung steht aus)</td>
+<td>die Frist läuft; danach bleibt die Karte orange, bis der Funk frei
+ist (höchstens 40 s, sonst „nicht gesendet”)</td>
+<td>Kopfzeile „QUITTUNG OFFEN”</td>
+</tr>
+<tr>
+<td>Ping-Karte blau (Pong steht aus)</td>
+<td>wie blau</td>
+<td>Kopfzeile „PONG OFFEN”</td>
+</tr>
+</tbody>
+</table>
+<p>Jeder Hinweis steht 1,5 s in der Kopfzeile, dazu ein kurzer Klick am
+Handgelenk. Zwischen zwei Aussendungen liegen mindestens 10 s: Eine
+Karte, die früher dran wäre, wartet orange (Kopfzeile kurz „WARTET AUF
+FUNK”) und geht dann von selbst hinaus. Wer die wartende Karte berührt,
+bricht ab wie während der Füllung. Die alte Karte zeigt weiter ihr
+eigenes Blau, Grün oder Rot.</p>
 <p><strong>An wen?</strong> Wird der Schirm aus der Übersicht der
 Meldungen oder von den Modulen her betreten, gehen die Bausteine als
 Rundmeldung an alle — die Kopfzeile zeigt „SENDEN”. Kommt der Wisch aus
@@ -1387,8 +1446,10 @@ bleibt dabei stehen.</p>
 </tr>
 <tr>
 <td><strong>Modus</strong> (unten links)</td>
-<td><code>ABC</code> → <code>abc</code> → <code>T9</code> →
-<code>123</code></td>
+<td>Der Schirm beginnt in <code>T9</code> (seit 1.0.7.4, davor
+<code>ABC</code>). Die Taste schaltet weiter: <code>T9</code> →
+<code>123</code> → <code>ABC</code> → <code>abc</code> →
+<code>T9</code>. Der gewählte Modus bleibt bis zum Neustart stehen.</td>
 </tr>
 <tr>
 <td><strong>T9</strong> (seit 1.0.5.23)</td>
@@ -1425,9 +1486,10 @@ Bausteinen</td>
 </tbody>
 </table>
 <p>Findet T9 kein Wort, bleiben die Ziffern stehen und unten rechts
-steht „kein Wort” — dann auf <code>ABC</code> wechseln und das Wort
-Buchstabe für Buchstabe tippen.</p>
-<p>Höchstens 150 Byte; der Zähler steht unten rechts im Textfeld, ein
+steht „kein Wort” — dann mit der Modustaste auf <code>ABC</code> oder
+<code>abc</code> wechseln (von <code>T9</code> aus zweimal bzw. dreimal
+tippen) und das Wort Buchstabe für Buchstabe tippen.</p>
+<p>Höchstens 160 Byte; der Zähler steht unten rechts im Textfeld, ein
 Umlaut zählt doppelt. Nach dem grünen Haken ist der Entwurf geleert; bei
 Rot bleibt der Text zum erneuten Senden stehen.
 <strong>Weiterleiten</strong> geht so: Meldung öffnen, Doppeltipp,
@@ -1631,6 +1693,14 @@ Meldung nur einmal.</p>
 Sekunden orange, dann geht die Meldung hinaus; ein zweiter Tipp auf
 dieselbe Karte bricht in dieser Zeit ab („nicht gesendet”). Die Liste
 rollt — unter den ersten vier Karten liegen weitere (seit 1.0.6.14).</p>
+<p><strong>Am USB-Kabel (seit 1.0.6.55).</strong> An der Konsole sendet
+eine Zeile mit zwei Doppelpunkten davor: <code>::Hallo</code> geht an
+alle, <code>::{2321}Hallo</code> an die Gruppe 2321,
+<code>::{OE3XYZ-12}Hallo</code> als Direktmeldung. Die Uhr antwortet mit
+einer Zeile, ob die Meldung eingereiht wurde, und wenn nicht, warum. Es
+gelten dieselben Sperren wie am Sendeschirm (Rufzeichen gesetzt,
+Sendeleistung nicht 0, Textlänge). Das geht nur am Kabel, nicht über die
+WebUI.</p>
 <h3 data-number="5.2.1" id="die-textbausteine"><span class="header-section-number">5.2.1</span> Die Textbausteine</h3>
 <p>Eine Uhr hat keine Tastatur. Die Auswahl richtet sich deshalb nach
 einer einzigen Frage: Was lässt sich am Handgelenk nicht tippen, wird im
@@ -1669,15 +1739,6 @@ laufenden Firmware (zum Beispiel „FW: 1.0.6.2”)</td>
 %, Feuchte 51 %, Wind 10 km/h, Regen 0.0 mm, Sonne 389 W/m²</td>
 </tr>
 <tr>
-<td><strong>TEST</strong></td>
-<td>TEST Sendepfad</td>
-</tr>
-<tr>
-<td><strong>Ping</strong></td>
-<td>kein Text: pingt die zuletzt gehörte Station und zeigt die Laufzeit
-bis zur Antwort</td>
-</tr>
-<tr>
 <td><strong>Rapport</strong></td>
 <td>Rapport erbeten, wie hört ihr mich? (seit 1.0.6.14)</td>
 </tr>
@@ -1693,21 +1754,55 @@ bis zur Antwort</td>
 <td><strong>QRT</strong></td>
 <td>Bin QRT, 73 und bis bald (seit 1.0.6.14)</td>
 </tr>
+<tr>
+<td><strong>Gruß</strong></td>
+<td>Guten Abend aus <em>Locator</em>! 21.12.2026 20:31:05, ⚡
+Netzfrequenz 50,018 Hz. 73 de <em>Vorname</em> (seit 1.0.7.20)</td>
+</tr>
+<tr>
+<td><strong>TEST</strong></td>
+<td>TEST Sendepfad</td>
+</tr>
+<tr>
+<td><strong>Ping</strong></td>
+<td>kein Text: pingt die zuletzt gehörte Station und zeigt die Laufzeit
+bis zur Antwort</td>
+</tr>
 </tbody>
 </table>
+<p>Die Tabelle steht in der Reihenfolge des Schirms.
+<strong>TEST</strong> und <strong>Ping</strong> stehen seit 1.0.7.20 am
+Ende der Liste, darüber als letzte Textkarte der
+<strong>Gruß</strong>.</p>
 <blockquote>
 <p><em>Locator</em> und „de <em>Vorname</em>” entfallen, wenn keine
 Standortquelle bzw. kein Vorname (<code>--setname</code>) gesetzt ist —
 die Zeile beginnt dann direkt mit „gesendet von …“.</p>
 </blockquote>
 <blockquote>
+<p><strong>Gruß</strong> wird laufend neu zusammengesetzt. Der Gruß
+richtet sich nach der Ortszeit: 5–9:59 Uhr „Guten Morgen”, 10–17:59 Uhr
+„Guten Tag”, sonst „Guten Abend”. Ohne gestellte Uhr steht „Hallo” da,
+und Datum und Zeit fehlen. Der <em>Locator</em> kommt aus derselben
+Standortkette wie bei der Standortkarte. Die Netzfrequenz erscheint nur
+mit einem frischen Messwert (höchstens 5 Minuten alt, wie auf der
+Kachel). Fehlt einer der Teile, entfällt er samt seinem Satzzeichen; „de
+<em>Vorname</em>” entfällt wie bei der Standortkarte ohne
+<code>--setname</code>. Die Karte zählt die Sekunden mit, solange
+„Senden” offen ist; gesendet wird genau, was im Moment des Sendens auf
+ihr steht. Die längste Zeile hat rund 100 Byte, die Grenze liegt bei
+160.</p>
+</blockquote>
+<blockquote>
 <p><strong>Wetter</strong> holt die Werte beim Betreten des Schirms in
 Echtzeit von Open-Meteo (Position aus derselben Standortkette wie die
-Standort-Karte, Gruß nach Tageszeit, Wettersymbol nach Wetterlage und
-Tag/Nacht). Solange die Antwort aussteht oder kein WLAN bzw. kein
-Standort bekannt ist, bleibt die Karte grau, nennt den Grund und sendet
-nichts. Eine geholte Zeile gilt 30 Minuten. Zum Prüfen ohne Senden:
-<code>--wetter</code> schreibt die Zeile ins Log.</p>
+Standort-Karte, Wettersymbol nach Wetterlage und Tag/Nacht). Der Gruß
+folgt seit 1.0.7.21 derselben Regel wie die Gruß-Karte: 5–9:59 Uhr
+„Guten Morgen“, 10–17:59 Uhr „Guten Tag“, sonst „Guten Abend“, ohne
+gestellte Uhr „Hallo“. Solange die Antwort aussteht oder kein WLAN bzw.
+kein Standort bekannt ist, bleibt die Karte grau, nennt den Grund und
+sendet nichts. Eine geholte Zeile gilt 30 Minuten. Zum Prüfen ohne
+Senden: <code>--wetter</code> schreibt die Zeile ins Log.</p>
 </blockquote>
 <blockquote>
 <p>⚠️ <strong>Auf der Karte steht wörtlich das, was hinausgeht.</strong>
@@ -1931,7 +2026,31 @@ Funk geht bei Track höchstens alle 5 Minuten eine Position hinaus, die
 Track-Position nach einem Fix wartet, bis die Höhe eingeschwungen ist
 (höchstens eine Minute). Konsole: <code>--track on|off</code>. Vorgabe:
 aus.</p>
-<h3 data-number="5.6.3" id="gateway-server-österreich-deutschland-oder-italien"><span class="header-section-number">5.6.3</span> Gateway-Server: Österreich,
+<h3 data-number="5.6.3" id="uhrentelemetrie-konsole---tele"><span class="header-section-number">5.6.3</span> Uhrentelemetrie (Konsole
+<code>--tele</code>)</h3>
+<p>Die Uhr kann wie ein MeshCom-Knoten Messwerte (Akkuspannung, Ladung,
+Chiptemperatur, Netzfrequenz und LoRa-Empfang je Stunde) an das
+Sonderziel <code>100001</code> schicken; der Server reicht sie nach
+aprs.fi weiter.</p>
+<ul>
+<li><strong>Ab Werk ist die Telemetrie AUS</strong>. Eine frische Uhr
+sendet sie nicht von sich aus.</li>
+<li><strong>Einschalten:</strong> <code>--tele on</code> (Konsole,
+Browser oder App-Chat), ausschalten mit <code>--tele off</code>.
+<code>--tele 30</code> stellt den Abstand in Minuten ein (5 bis 120,
+Vorgabe 30), <code>--tele send</code> schickt die nächste Zeile
+sofort.</li>
+<li>Eine <strong>bestehende Uhr</strong>, auf der die Telemetrie vor dem
+Update eingeschaltet war, behält ihren Stand.</li>
+<li>Ohne gültiges Rufzeichen unterbleibt sie.</li>
+<li><strong>Kanal 4</strong> ist seit 1.0.7.16 die Netzfrequenz
+(„Netz“), seit 1.0.7.19 zeigt aprs.fi sie direkt in Hz, etwa
+<code>50.010 Hz</code> (2-mHz-Schritte, 49,744 bis 50,254 Hz). Das Feld
+bleibt leer, solange <code>--netz</code> aus ist oder kein frischer Wert
+vorliegt. Die Weckungen je Stunde gehen nicht mehr nach aprs.fi.
+Einrichtung siehe <a href="#netzfrequenz-vom-eigenen-messer-seit-1.0.7.16">Netzfrequenz</a>.</li>
+</ul>
+<h3 data-number="5.6.4" id="gateway-server-österreich-deutschland-oder-italien"><span class="header-section-number">5.6.4</span> Gateway-Server: Österreich,
 Deutschland oder Italien</h3>
 <p>Das Gateway der Uhr liefert Gehörtes an einen MeshCom-Server und holt
 von dort die Meldungen fürs Funknetz. Seit 1.0.3.107 lässt sich wählen,
@@ -1950,13 +2069,21 @@ gespeichert; <code>--gateway</code> ohne Zusatz zeigt Zustand und
 Server. Die App sieht seit derselben Version auch den echten Zustand von
 Gateway, Positionssperre und Webserver — davor meldete die Uhr ihr
 grundsätzlich „aus”.</p>
-<h3 data-number="5.6.4" id="quittungen-kachel-quittung"><span class="header-section-number">5.6.4</span> Quittungen (Kachel
+<h3 data-number="5.6.5" id="quittungen-kachel-quittung"><span class="header-section-number">5.6.5</span> Quittungen (Kachel
 „Quittung”)</h3>
-<p>Eingeschaltet bestätigt die Uhr empfangene Meldungen selbsttätig —
-dieselbe Quittung, die die eigene Sendekarte grün werden lässt.</p>
+<p>Eingeschaltet bestätigt die Uhr als <strong>Gateway</strong>
+Rundrufmeldungen, die sie selbst zum Server getragen hat — dieselbe
+Quittung, die beim Absender die Wolke mit Häkchen zeigt.</p>
 <ul>
+<li><strong>Seit 1.0.6.55 nur im Gateway-Betrieb.</strong> Ohne
+Gateway-Betrieb hat die Kachel keine Wirkung. Vorher quittierte die Uhr
+jeden gehörten Rundruf, und die App des Absenders zeigte „beim Server
+angekommen”, obwohl die Uhr gar nichts zum Server getragen hatte.</li>
 <li>Nur auf <strong>neu</strong> empfangene Rundrufmeldungen (Ziel
 <code>*</code>), nicht auf jedes gehörte Paket.</li>
+<li>Kommt die Uhr 90 Sekunden lang nicht zum Senden (Kanal belegt),
+verfällt die Quittung. Das gilt auch für die Quittung auf
+Direktmeldungen und für die Antwort auf einen Ping.</li>
 <li>Erst <strong>nach der Entdopplung</strong>: Dasselbe Paket kommt
 zwei- bis dreimal herein, dreifaches Quittieren würde das Netz belasten
 statt ihm zu helfen.</li>
@@ -1991,6 +2118,9 @@ die MeshCom-Handy-App die Uhr unter einem Namen, der mit
 zeigt die App die Einstellungen der Uhr — samt der Netzwerkdaten des
 WLAN (IP-Adresse, Gateway, Subnetzmaske, DNS) — und liest den
 empfangenen Funkverkehr am großen Bildschirm mit.</p>
+<p>Wer die BLE-Kachel ausschaltet, während ein Telefon verbunden ist,
+trennt es damit sofort. Die Uhr ist für Telefone dann unsichtbar, bis
+die Kachel wieder eingeschaltet wird.</p>
 <p>Dieser Name wird beim Start der Uhr gebildet. Wer das Rufzeichen
 ändert, sieht den neuen Namen in der Geräteliste der App deshalb erst
 nach dem nächsten Start — die Uhr selbst funkt sofort unter dem neuen
@@ -2060,8 +2190,9 @@ Position ist vertrauenswürdiger als eine einmal getippte.</p>
 bewusste Entscheidung des Betreibers): Eine dort getippte Meldung geht
 über denselben Weg hinaus wie die Sendekarten — samt Rufzeichen-Pflicht
 und allen Sendesperren (Empfangsbetrieb und Akku-Schutz stoppen auch den
-App-Chat). Wer einen BLE-PIN setzt (<code>--btcode</code>), verlangt
-damit für Chat <strong>und</strong> Befehle die Anmeldung — das ist der
+App-Chat). Dafür braucht die Uhr einen BLE-PIN (<code>--btcode</code>):
+Ohne PIN darf die App nur lesen, mit PIN gelten Chat
+<strong>und</strong> Befehle erst nach der Anmeldung — das ist der
 vorgesehene Schutz gegen fremde Telefone in Reichweite. Die Anmeldung
 gilt nur, solange die Verbindung steht: Nach dem Trennen muss sich jedes
 Telefon neu anmelden, auch das eigene (seit 1.0.5.4). Schickt die App
@@ -2140,7 +2271,7 @@ was man nur zeitweilig schaltet:</p>
 <td><strong>MESHCOM</strong></td>
 <td>LoRa · APRS · Track</td>
 <td>Quittung · Relay · Gateway</td>
-<td>frei</td>
+<td>Netz · frei · frei</td>
 </tr>
 </tbody>
 </table>
@@ -2232,8 +2363,8 @@ lässt.</p>
 Grün</strong> können Sie tippen — bei <strong>Blau und Grau</strong>
 gibt es nur etwas zu sehen. Eine graue Kachel ist kein Fehler: Sie
 bedeutet, dass diese Uhr die betreffende Ausstattung nicht hat.</p>
-<p>Zwei Module machen es genauer, weil sie einen Zustand zwischen „aus”
-und „liefert” kennen:</p>
+<p>Einige Module machen es genauer, weil sie einen Zustand zwischen
+„aus” und „liefert” kennen:</p>
 <p><strong>GPS:</strong> rot = aus · orange = sucht · blau = letzte
 Position bekannt · grün = aktueller Fix</p>
 <blockquote>
@@ -2243,9 +2374,20 @@ berechnen — der Fix kommt nach dem ersten Tragetag in Sekunden statt
 Minuten. Voraussetzung: GPS war zuletzt lange genug an (die kleine
 Backup-Zelle des Moduls lädt nur bei laufendem GPS).</p>
 </blockquote>
+<p><strong>NTP:</strong> rot = aus · orange = eingeschaltet, seit dem
+Start noch kein Abgleich · grün = die Uhr ist per NTP gestellt (seit
+1.0.6.58; vorher wurde die Kachel schon beim Einschalten grün)</p>
 <p><strong>LoRa:</strong> rot = Funkmodul stromlos · blau = nur Empfang
 (Reglerstufe 0 oder Akku-Schutz; beim Akku-Schutz gibt ein Tipp das
 Senden wieder frei, seit 1.0.4.122) · grün = senden und empfangen</p>
+<p><strong>Netz:</strong> grau = aus · grün = an, Messwert frisch ·
+orange = an, aber seit mehr als 5 Minuten kein Wert · gelb = Stufe 1 ·
+rot = Stufe 2 (seit 1.0.7.16, siehe <a href="#netzfrequenz-vom-eigenen-messer-seit-1.0.7.16">Netzfrequenz</a>)</p>
+<p><strong>BLE:</strong> rot = aus · grün = an · gelb mit „ab Neustart“
+= eingeschaltet, startet aber erst nach dem nächsten Neustart (im
+laufenden Betrieb reicht der Speicher nicht; Neustart per RESET-Taste
+oder <code>--REBOOT</code>); Antippen nimmt die Freigabe zurück (seit
+1.0.7.12, vorher fiel die Kachel stumm auf Rot)</p>
 <blockquote>
 <p>⚠️ <strong>Grün heißt „eingeschaltet”, nicht „funktioniert”.</strong>
 Die Farbe gibt wieder, was Sie eingestellt haben. Ob das Funkmodul auch
@@ -2440,18 +2582,27 @@ Knotenposition: GPS-Fix oder zuletzt gesetzte Position</td>
 </tr>
 <tr>
 <td><strong>Quittung</strong></td>
-<td>Die Uhr bestätigt empfangene Rundrufmeldungen selbsttätig</td>
+<td>Als Gateway bestätigt die Uhr Rundrufmeldungen, die sie zum Server
+getragen hat. Ohne Gateway-Betrieb hat die Kachel keine Wirkung (seit
+1.0.6.55)</td>
 </tr>
 <tr>
 <td><strong>Track</strong></td>
 <td>Positionen nach Tempo zum Server, wie der App-Schalter TRACK (nur
 mit GPS-Fix)</td>
 </tr>
+<tr>
+<td><strong>Netz</strong></td>
+<td>Die Netzfrequenz vom eigenen Messer kommt an die Uhr und geht mit
+der Uhrentelemetrie nach aprs.fi (seit 1.0.7.16, siehe unten)</td>
+</tr>
 </tbody>
 </table>
-<p>Dazu kommt auf dieser Seite die Kachel <strong>Web</strong> (siehe
-unten). Die übrigen Plätze sind frei und warten auf künftige
-Schalter.</p>
+<p>Die Kachel <strong>Netz</strong> steht in der untersten Reihe links.
+Antippen schaltet sie ein oder aus (der Zustand bleibt gespeichert), ein
+Langdruck öffnet ihre Detailseite mit den letzten sechs Messungen. Die
+beiden übrigen Plätze der untersten Reihe sind frei und warten auf
+künftige Schalter.</p>
 <blockquote>
 <p>⚠️ <strong>Warum diese beiden nicht bei den Modulkacheln
 stehen:</strong> Ein eingeschaltetes LoRa-Modul heißt „die Uhr kann
@@ -2462,6 +2613,133 @@ werden. Deshalb liegt die Entscheidung auf einer eigenen Seite.</p>
 <p>Was die beiden im Funkbetrieb genau tun — Takt, Bedingungen, Vorrang
 — steht im Kapitel <a href="#funken-mit-meshcom">Funken mit
 MeshCom</a>.</p>
+<h3 data-number="6.6.1" id="netzfrequenz-vom-eigenen-messer-seit-1.0.7.16"><span class="header-section-number">6.6.1</span> Netzfrequenz vom eigenen
+Messer (seit 1.0.7.16)</h3>
+<p>Wer zu Hause einen Messer für die Netzfrequenz betreibt, der seine
+Werte per MQTT an einen eigenen Broker schickt, sieht die Frequenz an
+der Uhr und auf aprs.fi unter dem eigenen Rufzeichen. Die Kachel
+<strong>Netz</strong> zeigt eine Sinuswelle und darunter den letzten
+Wert, etwa <code>49,987 Hz</code>.</p>
+<p><strong>Einrichten</strong> (Konsole, Browser oder App-Chat):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--netz server &lt;name&gt;</code></td>
+<td>Name oder Adresse des eigenen Brokers (getrennt von
+<code>--setMQTTserver</code>)</td>
+</tr>
+<tr>
+<td><code>--netz port &lt;n&gt;</code></td>
+<td>Port, Vorgabe 1883</td>
+</tr>
+<tr>
+<td><code>--netz topic &lt;thema&gt;</code></td>
+<td>das Thema, auf dem der Messer veröffentlicht</td>
+</tr>
+<tr>
+<td><code>--netz user &lt;name&gt;</code></td>
+<td>Benutzername, falls der Broker einen verlangt (<code>off</code> =
+anonym)</td>
+</tr>
+<tr>
+<td><code>--setNETZpwd &lt;kennwort&gt;</code></td>
+<td>Kennwort; es wird nie angezeigt und nie ins Protokoll geschrieben
+(<code>off</code> löscht es)</td>
+</tr>
+<tr>
+<td><code>--netz on</code></td>
+<td>einschalten (wie Antippen der Kachel)</td>
+</tr>
+<tr>
+<td><code>--tele on</code>, <code>--tele 10</code></td>
+<td>die Uhrentelemetrie einschalten und alle 10 Minuten senden</td>
+</tr>
+</tbody>
+</table>
+<p>Broker, Port, Thema, Benutzer und Kennwort lassen sich auch in der
+<strong>WebUI</strong> unter <em>Einstellungen → Netzfrequenz (eigener
+Messer per MQTT)</em> eintragen (seit 1.0.7.17); das Kennwort zeigt die
+Seite nie an, leer lassen behält es.</p>
+<p><code>--netz</code> ohne Zusatz zeigt den Zustand: letzter Wert,
+Abweichung in mHz, Stufe, Verbindung zum Broker. In einer zweiten Zeile
+steht seit 1.0.7.21 die Messzeit des letzten Werts und woher sie stammt,
+etwa <code>Messzeit 12:34:56.789 (Messer), 0 Zeit verworfen</code> oder
+<code>Messzeit 12:34:56 (Empfang), 0 Zeit verworfen</code>. Dieselben
+zwei Zeilen stehen in <code>--info</code> unter „Netzfrequenz“.</p>
+<p><strong>Erwartung an den Messer:</strong> Er veröffentlicht auf dem
+Thema entweder die Frequenz <strong>in Hz als Zahl mit Punkt</strong>,
+also <code>49.987</code>, oder (seit 1.0.7.21, empfohlen) JSON mit der
+Messzeit:</p>
+<pre><code>{&quot;f&quot;:49.987,&quot;t&quot;:&lt;Millisekunden seit 1970, UTC&gt;}</code></pre>
+<p><code>t</code> ist das Ende des Messfensters; die Uhr zeigt dann die
+Messzeit auf die Millisekunde. Im JSON zählt der Wert von
+<code>f</code>; fehlt <code>f</code>, zählt wie bisher die erste Zahl,
+die nicht in Anführungszeichen steht (der Wert von <code>t</code> zählt
+dabei nie). <code>t</code> gilt nur als ganze Zahl ohne
+Anführungszeichen. Ist die Uhr gestellt, darf <code>t</code> höchstens
+300 Sekunden von ihrer Zeit abweichen; ist sie noch nicht gestellt, gilt
+<code>t</code>, wenn es zwischen 2025 und 2100 liegt. Sonst gilt die
+Empfangszeit, der Wert selbst bleibt, und <code>--netz</code> zählt
+„Zeit verworfen“. Die Uhr stellt sich nie nach dem Messer. Bis drei
+Nachkommastellen werden übernommen, die vierte rundet. Werte außerhalb
+von 45 bis 55 Hz verwirft die Uhr und zählt sie. Thema und Nutzlast
+zusammen sollen unter etwa 120 Byte bleiben, längere Nachrichten fallen
+weg.</p>
+<p><strong>Stufen</strong> wie auf netzfrequenz.info: Stufe 1 unter
+49,800 oder ab 50,200 Hz, Stufe 2 unter 49,000 oder ab 51,500 Hz. Zurück
+Richtung Normal geht es erst 20 mHz innerhalb der Grenze. Ein
+Stufenwechsel schickt die nächste Telemetriezeile sofort statt erst im
+Takt — höchstens alle 5 Minuten.</p>
+<p><strong>Weitergabe nach aprs.fi:</strong> Kanal 4 der Uhrentelemetrie
+heißt seit 1.0.7.16 „Netz“; aprs.fi zeigt seit 1.0.7.19 die Frequenz in
+Hz, etwa <code>50.010 Hz</code> (49,744 bis 50,254 Hz in
+2-mHz-Schritten, Stufe 2 bleibt am Rand stehen). Ohne frischen Wert —
+Netz aus, noch nie ein Wert oder der letzte älter als 5 Minuten — bleibt
+das Feld leer.</p>
+<p><strong>Frisch</strong> heißt: der letzte Wert kam vor höchstens 5
+Minuten an. Trägt er seit 1.0.7.21 eine angenommene Messzeit vom Messer
+und ist die Uhr gestellt, darf auch die Messzeit höchstens 5 Minuten alt
+sein. So zeigt ein vom Broker gehaltener Altwert nach einem Ausfall des
+Messers nicht mehr 5 Minuten lang „frisch“. Das gilt gleich für die
+Farbe der Kachel, das Telemetriefeld und die Netzfrequenz auf der
+Gruß-Karte. Siehe Abschnitt „Uhrentelemetrie“ im Kapitel <a href="#funken-mit-meshcom">Funken mit MeshCom</a>.</p>
+<p><strong>Detailseite</strong> (Langdruck auf die Kachel, Überschrift
+„50Hz NETZ“, damit sie niemand für das Funknetz hält): die letzten sechs
+Messungen mit Uhrzeit, Frequenz und Abweichung, darunter ob die
+Weitergabe läuft, wann die letzte T#-Zeile ging und ob die Verbindung
+zum Broker steht. Stammt die Uhrzeit vom Messer, steht sie mit
+Millisekunden da (<code>12:34:56.789</code>), sonst als Empfangszeit
+(<code>12:34:56</code>). Die Stufe zeigt seit 1.0.7.21 nur noch die
+Farbe der Zeile: gelb Stufe 1, rot Stufe 2.</p>
+<p><code>--netz test 49.987</code> speist einen Wert ein, als käme er
+vom Messer — zum Ausprobieren ohne Broker. JSON geht genauso, etwa
+<code>--netz test {&quot;f&quot;:49.969,&quot;t&quot;:&lt;ms&gt;}</code>. Eine feste Zahl
+aus einem Beispiel ist auf einer gestellten Uhr zu alt und wird als
+Messzeit verworfen (gut, um das Verwerfen zu sehen). Für eine
+angenommene Messzeit am Mac im Terminal <code>date +%s000</code>
+aufrufen und die Zahl für <code>&lt;ms&gt;</code> einsetzen. Aus dem
+App-Chat und aus Safari kommen die schrägen Anführungszeichen der
+iPhone-Tastatur an; die Uhr macht beim Testwert gerade daraus.</p>
+<blockquote>
+<p>⚠️ Bei eingeschalteter Telemetrie geht auch ein <strong>Testwert
+wirklich nach aprs.fi</strong>. Zum Ausprobieren vorher
+<code>--tele off</code>.</p>
+</blockquote>
+<blockquote>
+<p>⚠️ Die Verbindung zum Broker <strong>kostet Akku</strong>: Die Uhr
+hält eine eigene TCP-Verbindung mit einem Lebenszeichen alle 60
+Sekunden, solange Netz eingeschaltet ist und WLAN besteht.</p>
+</blockquote>
 <h2 data-number="6.7" id="die-uhr-im-browser"><span class="header-section-number">6.7</span> Die Uhr im Browser</h2>
 <p>Die Kachel <strong>Web</strong> (Globus, zweite Kachelseite) startet
 einen kleinen Webserver auf der Uhr; sobald er läuft, zeigt der
@@ -2727,7 +3005,7 @@ etwa das Rufzeichen oder die WLAN-Zugänge.</p>
 <h2 data-number="7.1" id="verbindung-herstellen"><span class="header-section-number">7.1</span> Verbindung herstellen</h2>
 <p>Die Uhr mit einem <strong>USB-Datenkabel</strong> anschließen und
 einen seriellen Monitor auf <strong>115200 Baud</strong> öffnen:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/.platformio/penv/bin/pio</span> device monitor <span class="at">-b</span> 115200</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/.platformio/penv/bin/pio</span> device monitor <span class="at">-b</span> 115200</span></code></pre></div>
 <blockquote>
 <p>⚠️ <strong>Das Öffnen der Verbindung startet die Uhr neu.</strong>
 Das ist normal und nicht zu vermeiden — der ESP32-S3 startet über den
@@ -2736,7 +3014,7 @@ nativen USB-Anschluss bei jedem Verbindungsaufbau neu.</p>
 <p>Mehrere Befehle lassen sich in einer Zeile verketten.</p>
 <h2 data-number="7.2" id="verfügbare-befehle"><span class="header-section-number">7.2</span> Verfügbare Befehle</h2>
 <p>Die folgende Liste ist beim Bau dieses Handbuchs aus dem Quelltext
-gelesen worden (<code>InfoHelp.cpp</code>) und umfasst <strong>92
+gelesen worden (<code>InfoHelp.cpp</code>) und umfasst <strong>95
 Befehle</strong> — es ist dieselbe Liste, die die Uhr auf
 <code>--help</code> ausgibt.</p>
 <p>Schreibweise: <code>&lt;pflicht&gt;</code> · <code>[wahlfrei]</code>
@@ -2760,21 +3038,22 @@ Befehle</strong> — es ist dieselbe Liste, die die Uhr auf
 <td><code>--setCALL</code></td>
 <td><code>[&lt;rufzeichen&gt;]</code></td>
 <td>Eigenes Rufzeichen setzen oder anzeigen - wird grossgeschrieben,
-mind. 3 Zeichen; ohne gueltiges sendet die Uhr NICHT</td>
+Aufbau wie im MeshCom-Netz (z. B. OE3XYZ-12); “none”, das
+Werksrufzeichen XX0XXX und Formfehler werden abgelehnt (nichts
+gespeichert); ohne gueltiges sendet die Uhr NICHT</td>
 </tr>
 <tr>
 <td><code>--setname</code></td>
 <td><code>[&lt;Vorname&gt;\|none]</code></td>
-<td>Vorname am Ende von Schnellantwort 1 (QTH-Meldung, “…73 55 de
-<Vorname>”); max. 15 Zeichen, kein Leerzeichen; “none” loescht ihn -
-ohne Namen endet die Meldung mit “73 55”</td>
+<td>Vorname fuer die Schnellantwort (“73 55 de <Vorname>”), hoechstens
+15 Zeichen, ohne Leerzeichen; “none” loescht ihn</td>
 </tr>
 <tr>
 <td><code>--setSSID</code></td>
 <td><code>[&lt;platz&gt;] &lt;netzname&gt;\|off\|none\|on</code></td>
 <td>WLAN-Netzname fuer Platz 1..3; “<platz> off” (oder “none”, das
-schickt die RST-Taste der App) leert den Platz, nacktes “off” schaltet
-WLAN aus</td>
+schickt die RST-Taste der App) leert den Platz; ohne Platz schaltet
+“on”/“off” das WLAN wie –wlan</td>
 </tr>
 <tr>
 <td><code>--setPWD</code></td>
@@ -2854,7 +3133,8 @@ Leerzeichen sind ungueltig (MQTT-Wildcards, Broker trennt sonst)</td>
 <tr>
 <td><code>--setNTPserver</code></td>
 <td><code>[&lt;adresse&gt;]\|on\|off</code></td>
-<td>Zeitserver setzen oder Zeitabgleich ein-/ausschalten</td>
+<td>Zeitserver setzen; “on”/“off” schaltet den Zeitabgleich (wird
+gespeichert, nie als Servername abgelegt)</td>
 </tr>
 <tr>
 <td><code>--setTZ</code></td>
@@ -2976,7 +3256,7 @@ hoechstens alle 5 min; ohne Fix wirkungslos (Vorgabe aus)</td>
 <td><code>--wlan</code></td>
 <td><code>[on\|off\|scan]</code></td>
 <td>WLAN ein/aus wie die Kachel - schaltet den Funkchip wirklich ab
-(–setSSID off nur die Freigabe); scan = bekannte Netze sofort suchen
+(–setSSID on|off tut dasselbe); scan = bekannte Netze sofort suchen
 (trennt die bestehende Verbindung); ohne Argument: Zustand samt
 Stack-Sicht (Netz, RSSI, IP) und Suchautomat</td>
 </tr>
@@ -3148,9 +3428,28 @@ an)</td>
 <td><code>--tele</code></td>
 <td><code>[on\|off\|send\|&lt;min&gt;]</code></td>
 <td>Uhrentelemetrie an den MeshCom-Server (von dort zu aprs.fi): Akku V,
-Ladung %, Chiptemperatur, Weckungen/h, LoRa-Empfang/h - Intervall 5..120
-min (Vorgabe 30, an); send = naechste Zeile sofort; ohne Wert:
-Zustand</td>
+Ladung %, Chiptemperatur, Netzfrequenz (mHz, mit –netz), LoRa-Empfang/h
+- ab Werk AUS (einschalten mit –tele on), Intervall 5..120 min (Vorgabe
+30); send = naechste Zeile sofort; ohne Wert: Zustand</td>
+</tr>
+<tr>
+<td><code>--netz</code></td>
+<td><code>[on\|off\|test &lt;Hz&gt;\|server &lt;name&gt;\|port &lt;n&gt;\|topic &lt;thema&gt;\|user &lt;name&gt;]</code></td>
+<td>Netzfrequenz vom eigenen Messer (Hz als Zahl, z.B. 49.987, oder JSON
+{“f”:49.987,“t”:<ms UTC>} mit t = Messzeit, hoechstens 300 s neben der
+Uhrzeit, sonst Empfangszeit und “Zeit verworfen”; 45..55 Hz); an = Kanal
+4 “Netz” der Uhrentelemetrie fuellen (Abweichung in mHz; –tele on, –tele
+10 fuer 10 min); Stufe 1/2 zieht die naechste Zeile vor; test = Zahl
+oder JSON wie vom Messer einspeisen; server/port/topic/user = eigener
+Broker, getrennt von –setMQTTserver (Port-Vorgabe 1883, “off” leert);
+ohne Wert: Zustand</td>
+</tr>
+<tr>
+<td><code>--setNETZpwd</code></td>
+<td><code>[&lt;kennwort&gt;\|off]</code></td>
+<td>Kennwort fuer den Netzfrequenz-Broker, wird nie angezeigt
+(verschluesselt abgelegt); off loescht; ohne Wert: gesetzt oder
+nicht</td>
 </tr>
 <tr>
 <td><code>--setCHGCUR</code></td>
@@ -3210,8 +3509,9 @@ misslungener Hebeversuche, hoechstens 300 s</td>
 <tr>
 <td><code>--memory</code></td>
 <td>—</td>
-<td>Speicher aufschluesseln (intern/DMA/PSRAM, frei und groesster
-Block)</td>
+<td>Speicher aufschluesseln (intern/DMA/PSRAM: frei, groesster Block,
+Tiefstand seit Start), LVGL-Vorrat samt kleinstem freien Block und
+Stapel-Reserve der Tasks</td>
 </tr>
 <tr>
 <td><code>--wetter</code></td>
@@ -3262,11 +3562,10 @@ kein Schirm-Wecken; Liste und Zaehler bleiben; macht nie lauter als
 </tr>
 <tr>
 <td><code>--crashtest</code></td>
-<td><code>panic\|loop</code></td>
-<td>Absichtlicher Absturz (Uhr startet neu): panic = Schreibzugriff auf
-Adresse 0, loop = Hauptlauf 40 s blockieren (Loop-Waechter muss nach 30
-s neu starten) - der naechste Boot zeigt Grund, Backtrace und Brotkrume
-im Reset-Journal (–info)</td>
+<td><code>panic\|loop\|stack\|iwdt\|nest\|wdt\|wdtsperre</code></td>
+<td>(nur Entwicklerabbild) Absturz, Neustart: panic = Adresse 0, loop =
+Hauptlauf 40 s, stack, iwdt, nest (wie 19.12.), wdt = LVGL-Task haengt
+(Task-Watchdog), wdtsperre = Hauptlauf haelt die LVGL-Sperre</td>
 </tr>
 <tr>
 <td><code>--sleeptest</code></td>
@@ -3362,7 +3661,8 @@ mit dem eigenen Rufzeichen; “nopos off” strahlt auch Positionen ab</td>
 <tr>
 <td><code>--btcode</code></td>
 <td><code>&lt;6-stellig&gt;\|0</code></td>
-<td>BLE-PIN fuer die App setzen; 0 = kein Schutz (Zugang offen)</td>
+<td>BLE-PIN fuer die App setzen; 0 = kein PIN (die App darf dann nur
+lesen)</td>
 </tr>
 <tr>
 <td><code>--exportSET</code></td>
@@ -3377,6 +3677,13 @@ mit dem eigenen Rufzeichen; “nopos off” strahlt auch Positionen ab</td>
 <td>Einfuegefenster oeffnen: danach den Block aus –exportSET einfuegen
 und Enter druecken; jede Zeile wird ausgefuehrt, 10 s nach der letzten
 Zeile Bericht + Speichern; danach –REBOOT</td>
+</tr>
+<tr>
+<td><code>--fehler</code></td>
+<td><code>[clear]</code></td>
+<td>Fehlerring: die letzten 12 Fehlerzeilen ([E] und […_ERR]) mit Alter
+und Wiederholungen - auch die, die ohne USB-Kabel verloren gingen;
+“clear” leert den Ring (die Zahl “seit Start” in –info bleibt)</td>
 </tr>
 <tr>
 <td><code>--info</code></td>
@@ -3573,25 +3880,33 @@ Flash-Speichers</strong>, und die kommt nicht per OTA: einmal per
 USB-Kabel oder über den Browser-Flasher (craith.cloud/espflash) flashen.
 Wer nur per OTA aktualisiert, hat weiterhin die letzten 30 Meldungen —
 die Uhr meldet das beim Start im Log
-(<code>Partition &#39;msgs&#39; fehlt</code>).</p>
+(<code>Partition &#39;msgs&#39; fehlt</code>). Seit 1.0.6.58 sagt sie es auch
+ohne Kabel: Der Meldungsschirm blendet nach dem Start einmal den Hinweis
+„Nur 30 Meldungen bleiben gesichert. Einmal per Kabel flashen” ein, und
+<code>--info</code> nennt die Lage in der Zeile „Meldungsspeicher”.</p>
 <h2 data-number="8.7" id="einstellungen-sichern-und-wiederherstellen-seit-1.0.3.125-text-seit-1.0.3.132"><span class="header-section-number">8.7</span> Einstellungen sichern und
 wiederherstellen (seit 1.0.3.125, Text seit 1.0.3.132)</h2>
 <p>Unten auf der Seite <strong>Einstellungen</strong> gibt es den
 Abschnitt <strong>Sicherung</strong>: „Sicherung herunterladen” liefert
-alle Einstellungen als Textdatei <code>twatch-einstellungen.txt</code> —
-<strong>samt Kennwörtern im Klartext</strong>, also sicher aufbewahren.
-Die Datei ist genau das, was man in die Konsole tippen würde:
-<strong>eine Befehlszeile je Wert</strong>
-(<code>--setCALL OE3LCR-30</code>), Kommentarzeilen beginnen mit
-<code>#</code>. Sie lässt sich im Texteditor ändern oder kürzen, etwa um
-nur die WLAN-Plätze zurückzuspielen — oder man pflegt sich eigene
-Befehlslisten. Zum Wiederherstellen die Datei auswählen (oder den Text
-einfügen) und „Wiederherstellen” drücken; verlangt ein Kennwort-Befehl
-einen Neustart, steht das im Bericht, und der Knopf „Neustart” ist
-gleich daneben. Eine JSON-Sicherung aus 1.0.3.125 wird weiterhin
-angenommen. Vor einem Flash über den Browser-Flasher trotzdem sichern:
-seit 7. September 2026 bleiben die Einstellungen dabei zwar stehen
-(siehe unten), mit angehaktem „Erase device” sind sie aber weg.</p>
+alle Einstellungen als Textdatei <code>twatch-einstellungen.txt</code>,
+<strong>außer</strong> dem APRS-Schlüssel (<code>--setAPRSKEY</code>)
+und dem Bahndaten-Token (<code>--setANOTOKEN</code>); das Web-Kennwort
+steckt als <code>--setOTApwd</code> in der Datei. Die Datei enthält
+<strong>Kennwörter im Klartext</strong>, also sicher aufbewahren. Die
+Datei ist genau das, was man in die Konsole tippen würde: <strong>eine
+Befehlszeile je Wert</strong> (<code>--setCALL OE3LCR-30</code>),
+Kommentarzeilen beginnen mit <code>#</code>. Sie lässt sich im
+Texteditor ändern oder kürzen, etwa um nur die WLAN-Plätze
+zurückzuspielen — oder man pflegt sich eigene Befehlslisten. Zum
+Wiederherstellen die Datei auswählen (oder den Text einfügen) und
+„Wiederherstellen” drücken (angenommen werden nur Einstellungen, keine
+Aktionen wie <code>--ping</code> oder <code>--REBOOT</code>; abgelehnte
+Zeilen stehen im Bericht); verlangt ein Kennwort-Befehl einen Neustart,
+steht das im Bericht, und der Knopf „Neustart” ist gleich daneben. Eine
+JSON-Sicherung aus 1.0.3.125 wird weiterhin angenommen. Vor einem Flash
+über den Browser-Flasher trotzdem sichern: seit 7. September 2026
+bleiben die Einstellungen dabei zwar stehen (siehe unten), mit
+angehaktem „Erase device” sind sie aber weg.</p>
 <p><strong>Dasselbe über die USB-Konsole (seit 1.0.3.132):</strong>
 <code>--exportSET</code> gibt alle Einstellungen als fertige
 Konsolenbefehle aus, eine Zeile je Wert
@@ -3804,18 +4119,41 @@ Nacht über wach bleibt, obwohl er nichts zu tun hat.</li>
 Uhr, ob sie <strong>zwei Minuten still liegt</strong>, der Schirm dunkel
 ist und weder USB-Kabel noch App angeschlossen sind. Dann schläft der
 Prozessor in Zyklen von bis zu einer Minute. Ein ankommendes Funkpaket,
-eine Berührung oder eine Bewegung weckt ihn sofort; ist das Paket nichts
-für die Uhr, schläft sie nach einer Drittelsekunde weiter. <strong>Der
-Funkempfang läuft durchgehend</strong> — keine Meldung geht
-verloren.</li>
+eine Berührung oder die Krone weckt ihn sofort; eine Bewegung bemerkt
+die Uhr am Ende des laufenden Zyklus, also <strong>spätestens nach etwa
+einer Minute</strong>. Ist das Paket nichts für die Uhr, schläft sie
+nach einer Drittelsekunde weiter. <strong>Der Funkempfang läuft
+durchgehend</strong> — keine Meldung geht verloren. Die Uhr schläft nur,
+wenn der Empfänger wirklich auf Empfang steht; steht er nicht, startet
+sie ihn selbst neu und bleibt so lange wach.</li>
 <li><strong>Zu beachten:</strong> Während einer Schlafphase ruht das
 WLAN — Meldungen über den Draht (Internet) und die App-Verbindung
 fehlen, bis die Uhr aufwacht. Deshalb ab Werk aus. Am Kabel schläft die
 Uhr nie. <code>--info</code> zeigt je Nacht die Phasen, den Schlafanteil
 und warum eine Phase endete.</li>
+<li><strong>Uhrzeit:</strong> Im Schlaf zählt der Prozessor die Zeit mit
+einem ungenaueren Taktgeber weiter. Seit 1.0.7.9 stellt die Uhr ihre
+Zeit deshalb nach jedem Aufwachen aus dem Uhrchip nach, der einen
+eigenen Quarz hat. Ohne diesen Abgleich ging sie in der Nacht
+16./17.12.2026 um knapp drei Minuten vor; jetzt bleibt sie auf zwei
+Sekunden genau, auch ohne WLAN. Ein Wecker im Nachtfenster klingelt
+damit pünktlich. Seit 1.0.7.11 holt sie auch auf, wenn sie in der Nacht
+weit <strong>zurückliegt</strong> (5 bis 30 Minuten): Zeigen zwei
+Messungen nacheinander denselben Rückstand, stellt sie sich aus dem
+Uhrchip vor. Was in der Nacht passiert ist, zeigt <code>--info</code> in
+den Zeilen „Uhrchip-Sprung“ (größter Sprung beim Aufwachen, mit Zyklus
+und Uhrzeit) und „Uhrchip-NTP“ (wie viel die Netzzeit danach noch
+korrigiert hat und wie weit der Uhrchip vor dem Neuschreiben
+danebenlag). Seit 1.0.7.12 erkennt die Uhr den Sprung beim ersten
+Einschlafen nach vielen wachen Stunden und nimmt ihn sofort zurück.
+Liegt sie dennoch 5 bis 30 Minuten vor oder zurück, stellt sie sich nach
+zwei gleichen Messungen aus dem Uhrchip. Nachzulesen in
+<code>--info</code>, Zeile „Schlafsprung“.</li>
 <li><strong>Gemessen:</strong> In der Nacht 20./21.09.2026 lief die
 längste Phase <strong>über sechs Stunden</strong> am Stück, der
-Prozessor schlief darin 91 % der Zeit.</li>
+Prozessor schlief darin 91 % der Zeit. In der Nacht 16./17.12.2026
+(1.0.7.8, Funkempfang durchgehend an) schlief er 88 % der Zeit, der Akku
+verlor dabei rund <strong>22 mV je Stunde</strong>.</li>
 </ul>
 <h3 data-number="9.3.8" id="digipeater-pause-in-der-nacht---setecodigi-ab-werk-aus-seit-1.0.4.145"><span class="header-section-number">9.3.8</span> Digipeater-Pause in der Nacht
 (<code>--setECODIGI</code>, ab Werk <strong>aus</strong>, seit
@@ -3830,8 +4168,11 @@ weiter kommen.</li>
 Uhr <strong>fremde Pakete nicht mehr weiter</strong>. Alles andere
 bleibt: Sie <strong>empfängt</strong> weiter jedes Paket, zeigt
 Meldungen an, sendet ihre eigene Positionsbake, quittiert
-Direktmeldungen und reicht als Gateway weiterhin ins Internet weiter. Um
-07:00 arbeitet der Digipeater wieder wie gewohnt.</li>
+Direktmeldungen und reicht als Gateway weiterhin ins Internet weiter,
+solange das WLAN läuft. Ist zusätzlich der Nachtschlaf eingeschaltet,
+ruht das WLAN während jeder Schlafphase und damit auch der Gateway-Weg;
+er läuft weiter, sobald die Uhr aufwacht. Um 07:00 arbeitet der
+Digipeater wieder wie gewohnt.</li>
 <li><strong>Doppelter Gewinn:</strong> Jede unterlassene Weiterleitung
 spart eine Aussendung von rund einer Sekunde. Zusätzlich darf die Uhr
 nach einem solchen Paket <strong>sofort weiterschlafen</strong>, statt
@@ -4046,6 +4387,10 @@ unter Startlast) können die Stufen nur abfedern.</p>
 Beleuchtung ist an</h2>
 <p>Die Uhr startet gerade. Der Startvorgang dauert einige Sekunden, weil
 dabei das Akku-Logbuch ausgegeben wird.</p>
+<p>Das WLAN verbindet sich seit 1.0.6.57 erst nach dem Start, im
+Hintergrund. Die Uhr ist dadurch etwa eine halbe Minute früher bedienbar
+und hört ebenso viel früher auf Funk. WLAN-Kachel, Zeitabgleich und MQTT
+folgen rund 20 Sekunden später.</p>
 <blockquote>
 <p>Das bloße Öffnen der seriellen Verbindung startet die Uhr übrigens
 <strong>nicht</strong> neu (am Gerät geprüft) — erscheint ein
@@ -4070,7 +4415,26 @@ warten, erneut tippen.</p>
 <p>Nach dem Aufspielen einer neuen Firmware sind Meldungsliste und
 Stationstabelle leer — sie liegen im flüchtigen Speicher. Gespeicherte
 Einstellungen und das Akku-Logbuch überstehen den Neustart dagegen.</p>
-<h2 data-number="10.5" id="die-uhr-lädt-am-kabel-nicht"><span class="header-section-number">10.5</span> Die Uhr lädt am Kabel
+<p>Bleibt die Stationstabelle länger leer, hilft <code>--info</code>:
+Die Zeile „LoRa-Empfaenger“ sagt, ob der Funkempfänger auf Empfang
+steht. Steht dort „HOERT NICHT“, startet die Uhr den Empfang von selbst
+neu (zuerst nach einer Sekunde, dann in wachsendem Abstand bis zu einer
+Minute); die Zeile zählt mit, wie oft das nötig war. „sendet gerade“ ist
+kein Fehler.</p>
+<h2 data-number="10.5" id="kein-wetter-kein-gateway-obwohl-das-wlan-verbunden-ist"><span class="header-section-number">10.5</span> Kein Wetter, kein Gateway,
+obwohl das WLAN verbunden ist</h2>
+<p>Die Uhr muss dafür Servernamen in Adressen auflösen.
+<code>--info</code> zeigt in der Zeile „Namensaufloesung“ je Ziel
+(Server, Wetter, MQTT) den Stand: „fertig“, „laeuft“ oder „FEHLER“.
+Steht dort „FEHLER“, antwortet der Namensserver des WLAN nicht. Die Uhr
+versucht es beim Server alle zwei Minuten von selbst erneut, das Wetter
+beim nächsten Abruf. Bedienung und Funk laufen währenddessen normal
+weiter.</p>
+<p>Für MQTT gibt es dazu die Zeile „MQTT-Schreiben“. Sie zählt, wie oft
+die Uhr nicht senden konnte, weil die Verbindung zum Broker stockte, und
+wie oft sie die Verbindung deshalb selbst getrennt und neu aufgebaut
+hat. Beides sollte im Normalbetrieb bei null stehen.</p>
+<h2 data-number="10.6" id="die-uhr-lädt-am-kabel-nicht"><span class="header-section-number">10.6</span> Die Uhr lädt am Kabel
 nicht</h2>
 <p>Zeigt das Batteriesymbol <strong><code>~</code> statt des
 Ladeblitzes</strong>, ist die USB-Quelle zu schwach und der Ladestrom
@@ -4078,10 +4442,10 @@ wurde auf null geregelt (VINDPM, siehe Kapitel Akku). Kräftigere Quelle
 oder anderes Kabel verwenden; hartnäckige Fälle löst die Krone (länger
 als sechs Sekunden halten, dann neu anstecken). <code>--akku</code>
 zählt mit, wie lange dieser Zustand insgesamt bestand.</p>
-<h2 data-number="10.6" id="ein-update-hat-den-stand-zurückgesetzt"><span class="header-section-number">10.6</span> Ein Update hat den Stand
+<h2 data-number="10.7" id="ein-update-hat-den-stand-zurückgesetzt"><span class="header-section-number">10.7</span> Ein Update hat den Stand
 zurückgesetzt</h2>
 <p>Server und Uhr trugen dieselbe Versionsnummer. Siehe Anhang.</p>
-<h2 data-number="10.7" id="die-uhr-zeigt-1200-oder-eine-alte-zeit"><span class="header-section-number">10.7</span> Die Uhr zeigt 12:00 (oder eine
+<h2 data-number="10.8" id="die-uhr-zeigt-1200-oder-eine-alte-zeit"><span class="header-section-number">10.8</span> Die Uhr zeigt 12:00 (oder eine
 alte Zeit)</h2>
 <p>Die Uhr kennt fünf Zeitquellen, nach ihrem Rang: <strong>NTP</strong>
 über WLAN (bei jedem WLAN-Verbinden und danach stündlich), das
@@ -4095,9 +4459,12 @@ gestellt hat — das Telefon stellt dabei nicht mehr nach GPS oder NTP,
 das GPS nicht mehr nach NTP (seit 1.0.6.4). Ein <code>{CET}</code>
 stellt die Uhr nur vorwärts und gar nicht mehr, sobald NTP, GPS oder das
 Telefon die Zeit seit dem Start gestellt oder bestätigt haben (seit
-1.0.6.3) — eine verspätete Bake kann die Uhr so nicht zurückstellen. Bis
-1.0.3.113 war die RTC stromlos und NTP lief nur beim Einschalten, daher
-früher das 12:00.</p>
+1.0.6.3) — eine verspätete Bake kann die Uhr so nicht zurückstellen.
+Liegt ein <code>{CET}</code> mehr als eine Stunde voraus, stellt die Uhr
+erst, wenn ein zweites 4 bis 12 Minuten später dazu passt (seit
+1.0.6.54); eine einzelne falsche Bake verstellt die Uhr so nicht mehr um
+Stunden. Bis 1.0.3.113 war die RTC stromlos und NTP lief nur beim
+Einschalten, daher früher das 12:00.</p>
 <p>Steht die Zeit falsch: <code>--info</code> zeigt in der Zeile
 „Uhrzeit“, welche Quelle zuletzt gestellt hat und welche seit dem Start
 die beste war. Im Log stehen <code>[RTC]</code>,
@@ -4108,6 +4475,139 @@ die beste war. Im Log stehen <code>[RTC]</code>,
 <code>[MESH] Systemzeit aus dem Funknetz gestellt</code> und
 <code>[TZ] Zeitquelle seit dem Start</code>. Fehlt alles, hat die Uhr
 weder Fix noch Netz.</p>
+<h2 data-number="10.9" id="was-ist-zuletzt-schiefgegangen-seit-1.0.6.58"><span class="header-section-number">10.9</span> Was ist zuletzt
+schiefgegangen? (seit 1.0.6.58)</h2>
+<p>Die Uhr merkt sich die letzten zwölf Fehlerzeilen seit dem Start,
+auch wenn kein Kabel steckt und niemand das Log mitliest.
+<code>--fehler</code> gibt sie aus, mit dem Alter jeder Zeile;
+<code>--fehler clear</code> leert die Liste. Der Befehl geht über die
+Konsole, die WebUI und die MeshCom-App (dort nur mit gesetztem BLE-PIN,
+ohne PIN darf die App nur <code>--info</code> lesen). Nach einem
+Neustart ist die Liste leer; was vor einem Absturz geschah, steht im
+Neustart-Journal von <code>--info</code>.</p>
+<p><code>--info</code> zeigt dazu, ob unterwegs etwas verloren ging. Im
+Normalfall steht in diesen Zeilen „keine”:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Zeile</th>
+<th>zeigt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fehler seit Start</td>
+<td>Zahl der Fehlerzeilen und die jüngste davon</td>
+</tr>
+<tr>
+<td>BLE-Verluste</td>
+<td>Rahmen von und zur App, die nicht ankamen</td>
+</tr>
+<tr>
+<td>Meldungsspeicher</td>
+<td>Belegung, Lage des Speichers, verworfene Meldungen</td>
+</tr>
+<tr>
+<td>UDP, MQTT-Senden</td>
+<td>ob der Port offen ist und ob Sendungen scheiterten</td>
+</tr>
+<tr>
+<td>LoRa-Fehler, CSMA</td>
+<td>Fehler des Funkchips; wie oft der Kanal vor dem Senden frei oder
+belegt war</td>
+</tr>
+<tr>
+<td>Speicher-Fehlschlaege</td>
+<td>Speicheranforderungen, die abgelehnt wurden</td>
+</tr>
+<tr>
+<td>Stapel-Reserve</td>
+<td>der knappste Stapel aller Aufgaben seit dem Start</td>
+</tr>
+</tbody>
+</table>
+<p>Bei Speicherfragen hilft <code>--memory</code>: je Bereich der freie
+Speicher, der größte Block und der Tiefstand seit dem Start. Das
+Neustart-Journal trägt seit 1.0.6.58 den Speicherstand kurz vor dem
+Neustart („Heap 31k frei, Block 22k”).</p>
+<h2 data-number="10.10" id="befehle-aus-der-meshcom-firmware-seit-1.0.6.58"><span class="header-section-number">10.10</span> Befehle aus der
+MeshCom-Firmware (seit 1.0.6.58)</h2>
+<p>Wer die Befehle der MeshCom-Firmware gewohnt ist, kann einige davon
+unverändert eingeben. Die Uhr führt sie als ihren eigenen Befehl aus und
+sagt es dazu (<code>--wifi ist auf dieser Uhr --wlan</code>):</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Eingabe</th>
+<th>läuft als</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--wifi on</code> / <code>off</code></td>
+<td><code>--wlan on</code> / <code>off</code></td>
+</tr>
+<tr>
+<td><code>--ble on</code> / <code>off</code></td>
+<td><code>--setBLE on</code> / <code>off</code></td>
+</tr>
+<tr>
+<td><code>--operatorname &lt;name&gt;</code></td>
+<td><code>--setname &lt;name&gt;</code></td>
+</tr>
+<tr>
+<td><code>--setownntp &lt;adresse&gt;</code></td>
+<td><code>--setNTPserver &lt;adresse&gt;</code></td>
+</tr>
+<tr>
+<td><code>--sendtele</code></td>
+<td><code>--tele send</code></td>
+</tr>
+<tr>
+<td><code>--sendtrack</code></td>
+<td><code>--sendPOS</code></td>
+</tr>
+<tr>
+<td><code>--heap</code></td>
+<td><code>--memory</code></td>
+</tr>
+<tr>
+<td><code>--id</code>, <code>--pos</code></td>
+<td><code>--info</code></td>
+</tr>
+<tr>
+<td><code>--update check</code></td>
+<td><code>--checkOTA</code></td>
+</tr>
+<tr>
+<td><code>--utcoff &lt;stunden&gt;</code></td>
+<td><code>--setTZ</code> mit fester Verschiebung, etwa
+<code>--utcoff 2</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <code>--utcoff</code> setzt eine feste Verschiebung <strong>ohne
+Sommerzeit</strong>. Wer die Umstellung behalten will, nimmt
+<code>--setTZ</code> mit der vollen Regel (siehe Kapitel „Bedienung über
+die Konsole”).</p>
+</blockquote>
+<blockquote>
+<p>ℹ️ <code>--sendtrack</code> sendet in der MeshCom-Firmware eine
+LoRa-APRS-Bake. Die gibt es auf der Uhr nicht; sie sendet stattdessen
+ihre MeshCom-Position, wie <code>--sendPOS</code>.</p>
+</blockquote>
+<p>Andere Namen der MeshCom-Firmware beantwortet die Uhr wie bisher mit
+einem Hinweis, etwa <code>--pingcall</code> oder
+<code>--batt</code>.</p>
 <h1 data-number="11" id="anhang"><span class="header-section-number">11</span> Anhang</h1>
 <h2 data-number="11.1" id="technische-eckdaten"><span class="header-section-number">11.1</span> Technische Eckdaten</h2>
 <table>
@@ -4144,7 +4644,7 @@ ob das Netz die Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.6.33 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.7.26 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>

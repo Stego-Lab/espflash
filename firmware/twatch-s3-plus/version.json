@@ -1,4 +1,4 @@
 {
-  "version": "1.0.6.33",
-  "notes": "Emojis 🌄 💦 🌎 🙂 💐 🕺 😬 🐦, Krähe 🐦‍⬛ und Phönix 🐦‍🔥 als ein Bild (123 Emojis); WebUI-Meldungen: Reiter blitzen beim Laden nicht mehr auf"
+  "version": "1.0.7.26",
+  "notes": "Weihnachtsausgabe: 🎁 🐹 👼 ✨ ⛵ 🤗 🌳 😇 🔮 🍵 🥐 🦉 🐷 🕯 neu (137 Emojis, 33 Flaggen); Gruss-Karte mit Locator und Uhrzeit; Kachel Netz zeigt die Netzfrequenz vom eigenen MQTT-Broker; Uhrzeit bleibt im Nachtschlaf genau; WLAN und Server blockieren die Bedienung nicht mehr; Update prueft die Echtheit des Servers; --fehler zeigt die letzten Fehler. WICHTIG: Ohne BLE-PIN kann die App nur lesen - PIN setzen mit --btcode <6 Ziffern>."
 }
