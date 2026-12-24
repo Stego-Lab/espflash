@@ -224,7 +224,7 @@
       </ul>
 
       <div class="alert alert-warn" style="margin-top:14px">
-        <strong>In vier Schritten startklar</strong>
+        <strong>In fünf Schritten startklar</strong>
         <ol style="margin:8px 0 0; padding-left:22px">
           <li><b>Flashen, dann einmal RESET drücken.</b> Ohne RESET bleibt die USB-Konsole nach dem
               Flashen stumm.</li>
@@ -234,6 +234,10 @@
               <code>admin</code>). Vorher bleiben Webseite und Update gesperrt.</li>
           <li><b>WLAN eintragen:</b> Findet die Uhr kein bekanntes Netz, spannt sie einen eigenen
               Hotspot auf; Netz und Kennwort trägt man dort im Browser ein.</li>
+          <li><b>MeshCom-App koppeln:</b> Bluetooth einschalten (<code>--setBLE on</code>, ab Werk aus)
+              und einen PIN setzen: <code>--btcode &lt;pin&gt;</code>, genau sechs Ziffern
+              (100000–999999). Die App fragt ihn beim Verbinden ab; ohne PIN darf sie nur lesen,
+              nicht senden und nichts einstellen.</li>
         </ol>
       </div>
 
@@ -241,9 +245,6 @@
         <summary><span class="fold-head"><b>💡 Gut zu wissen beim Flashen und Aktualisieren</b>
           <span class="fold-teaser">Einstellungen sichern · „Erase device“ · http:// · Meldungsspeicher</span></span></summary>
         <ul class="changelog">
-          <li><b>MeshCom-App: BLE-PIN setzen.</b> Ohne PIN kann die App nur lesen. Den sechsstelligen PIN
-              setzt <code>--btcode &lt;pin&gt;</code> an der USB-Konsole; danach meldet sich die App damit
-              an und darf senden und einstellen.</li>
           <li><b>Einstellungen bleiben beim Browser-Flash erhalten.</b> Der Flasher schreibt Bootloader,
               Partitionstabelle und Firmware einzeln und lässt den Einstellungsspeicher stehen. Nur mit
               angehaktem „Erase device&nbsp;/ Löschen“ ist alles weg.</li>
