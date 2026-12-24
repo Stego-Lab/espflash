@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.7.29</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.7.30</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -189,7 +189,7 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.7.29</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.30</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
     <tr><td>Stand</td><td>24.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
@@ -203,7 +203,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.29</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.30</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -4536,7 +4536,7 @@ fest. Die Logzeilen „Frist Karte N …“ nennen seitdem den
 <strong>Platz</strong> in der Liste
 (<code>CR_SendeKarten_Platz(idx, s_weihnachtDa) + 1</code>), die
 Ping-Logs „Ping-Karte“.</p>
-<p><strong>Weihnachtskarte (seit 1.0.7.27, 261224-xms, E-104).</strong>
+<p><strong>Weihnachtskarte (seit 1.0.7.27, 261224-xms, E-110).</strong>
 Kennung 11, Platz zwischen Gruß und TEST, sichtbar nur im Dezember bei
 gestellter Uhr. <code>cr_quickreply_weihnacht_auffrischen()</code>
 entscheidet das bei jedem Betreten, setzt alle Karten neu (ohne die
@@ -4545,7 +4545,8 @@ Karte rücken TEST und Ping auf) und würfelt einmal
 <code>CR_WeihnachtRegel_Zeile()</code> (Host-Suite
 <code>test_weihnachtregel</code>): derselbe Wurf ergibt denselben Text,
 damit Karte und Funkspruch gleich sind. Verschiedene Emojis füllen bis
-höchstens 159 Byte auf (Puffer 160).</p>
+höchstens 159 Byte auf (Puffer 160); elf stehen zur Wahl (🦌 seit
+1.0.7.30).</p>
 <p>Den Wortlaut der Gruß-Karte baut <code>CR_GrussRegel.h</code>
 (<code>CR_GrussRegel_Zeile()</code>, Host-Suite
 <code>test_grussregel</code>): Gruß nach Ortsstunde mit den Grenzen
@@ -8424,6 +8425,13 @@ zurück)</td>
 </tr>
 </tbody>
 </table>
+<p>Seit 1.0.7.30 (E-111) gilt die Stunde für die <strong>Summe</strong>
+aller Schritte, die ohne zweite Bake gestellt haben
+(<code>CR_CetSprungProbe.vorsprung</code>). Vorher zählte nur der
+einzelne Schritt, gemessen an der schon verstellten Uhr; eine Folge
+falscher Baken kam so beliebig weit. Die Summe beginnt neu, sobald NTP,
+GPS oder Telefon gestellt haben, bei der ersten Zeit einer ungestellten
+Uhr und nach einem bestätigten Sprung.</p>
 <p>Das Netz sendet alle fünf Minuten, die nächste oder übernächste Bake
 bestätigt also. Sendet eine einzelne Station eine falsche Zeit, während
 andere die richtige senden, löscht jede richtige Bake die Probe, und die
@@ -8468,6 +8476,13 @@ genau bei einer echten NTP-Antwort, auch beim stündlichen Abgleich im
 Hintergrund. Er setzt nur ein Flag; gemeldet wird in
 <code>WZ_NTP_Loop()</code> im Main-Task.</p>
 </blockquote>
+<p><strong>Der NTP-Schalter (seit 1.0.7.30, E-111).</strong> Was
+<code>WZ_NTP_Loop()</code> tut, entscheidet
+<code>CR_NtpRegel_Aktion()</code> (<code>CR_NtpRegel.h</code>,
+Host-Suite <code>test_ntpregel</code>): Aus verwirft jede Anforderung
+und hält ein laufendes SNTP an, Einschalten gleicht sofort ab. Kein
+anderer Code setzt <code>en_NTP</code>; bis 1.0.7.29 tat das jeder
+WLAN-Connect.</p>
 <h3 id="weiterreichen-nur-frisch">Weiterreichen nur frisch</h3>
 <p>Als Digipeater reicht die Uhr ein <code>{CET}</code> nur weiter, wenn
 sie vertrauenswürdig ist und die Bake höchstens 150 Sekunden von der

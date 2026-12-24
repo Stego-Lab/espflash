@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.7.29</title>
+  <title>MeshCom Watch — Handbuch 1.0.7.30</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -185,7 +185,7 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.7.29</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.30</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
     <tr><td>Stand</td><td>24.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
@@ -199,7 +199,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.7.29</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.7.30</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -433,7 +433,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.7.29) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.7.30) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -2392,7 +2392,9 @@ Backup-Zelle des Moduls lädt nur bei laufendem GPS).</p>
 </blockquote>
 <p><strong>NTP:</strong> rot = aus · orange = eingeschaltet, seit dem
 Start noch kein Abgleich · grün = die Uhr ist per NTP gestellt (seit
-1.0.6.58; vorher wurde die Kachel schon beim Einschalten grün)</p>
+1.0.6.58; vorher wurde die Kachel schon beim Einschalten grün). Aus
+bleibt aus, auch nach dem nächsten WLAN-Verbinden und einem Neustart
+(seit 1.0.7.30); die Uhr läuft dann allein weiter</p>
 <p><strong>LoRa:</strong> rot = Funkmodul stromlos · blau = nur Empfang
 (Reglerstufe 0 oder Akku-Schutz; beim Akku-Schutz gibt ein Tipp das
 Senden wieder frei, seit 1.0.4.122) · grün = senden und empfangen</p>
@@ -3247,7 +3249,8 @@ EU8. 868, 915 und MAN gibt es auf der Uhr nicht</td>
 <td><code>[&lt;dBm&gt;]</code></td>
 <td>LoRa-Sendeleistung 2..22 dBm, wird auf die naechste der 8 Stufen
 gelegt (App-Schieber); die Sendesperre bleibt dem Geraete-Schieber
-vorbehalten</td>
+vorbehalten; nur das Zurueckspielen einer Sicherung setzt sie
+wieder</td>
 </tr>
 <tr>
 <td><code>--setgrc</code></td>
@@ -3698,8 +3701,9 @@ Zeile Bericht + Speichern; danach –REBOOT</td>
 <td><code>--fehler</code></td>
 <td><code>[clear]</code></td>
 <td>Fehlerring: die letzten 12 Fehlerzeilen ([E] und […_ERR]) mit Alter
-und Wiederholungen - auch die, die ohne USB-Kabel verloren gingen;
-“clear” leert den Ring (die Zahl “seit Start” in –info bleibt)</td>
+und Wiederholungen - auch die, die ohne USB-Kabel verloren gingen; die
+Liste kommt am USB-Kabel und auf der Statusseite der WebUI; “clear”
+leert den Ring (die Zahl “seit Start” in –info bleibt)</td>
 </tr>
 <tr>
 <td><code>--info</code></td>
@@ -3919,10 +3923,11 @@ Wiederherstellen die Datei auswählen (oder den Text einfügen) und
 Aktionen wie <code>--ping</code> oder <code>--REBOOT</code>; abgelehnte
 Zeilen stehen im Bericht); verlangt ein Kennwort-Befehl einen Neustart,
 steht das im Bericht, und der Knopf „Neustart” ist gleich daneben. Eine
-JSON-Sicherung aus 1.0.3.125 wird weiterhin angenommen. Vor einem Flash
-über den Browser-Flasher trotzdem sichern: seit 7. September 2026
-bleiben die Einstellungen dabei zwar stehen (siehe unten), mit
-angehaktem „Erase device” sind sie aber weg.</p>
+JSON-Sicherung aus 1.0.3.125 wird weiterhin angenommen. War das Senden
+beim Sichern gesperrt, ist es das nach dem Zurückspielen auch (seit
+1.0.7.30). Vor einem Flash über den Browser-Flasher trotzdem sichern:
+seit 7. September 2026 bleiben die Einstellungen dabei zwar stehen
+(siehe unten), mit angehaktem „Erase device” sind sie aber weg.</p>
 <p><strong>Dasselbe über die USB-Konsole (seit 1.0.3.132):</strong>
 <code>--exportSET</code> gibt alle Einstellungen als fertige
 Konsolenbefehle aus, eine Zeile je Wert
@@ -4496,11 +4501,11 @@ schiefgegangen? (seit 1.0.6.58)</h2>
 <p>Die Uhr merkt sich die letzten zwölf Fehlerzeilen seit dem Start,
 auch wenn kein Kabel steckt und niemand das Log mitliest.
 <code>--fehler</code> gibt sie aus, mit dem Alter jeder Zeile;
-<code>--fehler clear</code> leert die Liste. Der Befehl geht über die
-Konsole, die WebUI und die MeshCom-App (dort nur mit gesetztem BLE-PIN,
-ohne PIN darf die App nur <code>--info</code> lesen). Nach einem
-Neustart ist die Liste leer; was vor einem Absturz geschah, steht im
-Neustart-Journal von <code>--info</code>.</p>
+<code>--fehler clear</code> leert die Liste. Die Liste erscheint am
+USB-Kabel und seit 1.0.7.30 in der WebUI auf der Statusseite unter
+„Letzte Fehler“ (neueste zuerst). In der MeshCom-App erscheint sie
+nicht. Nach einem Neustart ist die Liste leer; was vor einem Absturz
+geschah, steht im Neustart-Journal von <code>--info</code>.</p>
 <p><code>--info</code> zeigt dazu, ob unterwegs etwas verloren ging. Im
 Normalfall steht in diesen Zeilen „keine”:</p>
 <table>
@@ -4660,7 +4665,7 @@ ob das Netz die Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.7.29 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.7.30 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>
