@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.7.26</title>
+  <title>MeshCom Watch — Handbuch 1.0.7.27</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -185,7 +185,7 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.7.26</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.27</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
     <tr><td>Stand</td><td>24.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
@@ -199,7 +199,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.7.26</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.7.27</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -433,7 +433,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.7.26) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.7.27) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -1301,7 +1301,8 @@ auseinander als früher, damit der Finger die gemeinte trifft. Die
 Ping-Karte ist die letzte Karte ganz unten, darüber steht TEST Sendepfad
 (seit 1.0.7.20); sie pingt die zuletzt gehörte Station, ein Langdruck
 auf der Karte frischt dieses Ziel auf. Davor steht die Gruß-Karte, deren
-Uhrzeit mitläuft (siehe Kapitel Funken).</p>
+Uhrzeit mitläuft, und im Dezember als zwölfte die Weihnachtskarte (siehe
+Kapitel Funken).</p>
 <p><strong>Tippen und abbrechen (seit 1.0.6.14).</strong> Ein Tipp
 sendet nicht sofort: Die Karte füllt sich in zwei Sekunden von links
 nach rechts orange, erst dann geht die Meldung hinaus — ohne Rückfrage
@@ -1760,6 +1761,12 @@ laufenden Firmware (zum Beispiel „FW: 1.0.6.2”)</td>
 Netzfrequenz 50,018 Hz. 73 de <em>Vorname</em> (seit 1.0.7.20)</td>
 </tr>
 <tr>
+<td><strong>Weihnacht</strong></td>
+<td>🎄 Frohe Weihnachten aus <em>Locator</em>! Besinnliche Festtage,
+Gesundheit und einen guten Rutsch ins neue Jahr! 73 de <em>Vorname</em>
+🎁⛄✨👼🔔 (nur im Dezember, seit 1.0.7.27)</td>
+</tr>
+<tr>
 <td><strong>TEST</strong></td>
 <td>TEST Sendepfad</td>
 </tr>
@@ -1772,8 +1779,8 @@ bis zur Antwort</td>
 </table>
 <p>Die Tabelle steht in der Reihenfolge des Schirms.
 <strong>TEST</strong> und <strong>Ping</strong> stehen seit 1.0.7.20 am
-Ende der Liste, darüber als letzte Textkarte der
-<strong>Gruß</strong>.</p>
+Ende der Liste, darüber der <strong>Gruß</strong> und im Dezember die
+<strong>Weihnachtskarte</strong>.</p>
 <blockquote>
 <p><em>Locator</em> und „de <em>Vorname</em>” entfallen, wenn keine
 Standortquelle bzw. kein Vorname (<code>--setname</code>) gesetzt ist —
@@ -1792,6 +1799,15 @@ Kachel). Fehlt einer der Teile, entfällt er samt seinem Satzzeichen; „de
 „Senden” offen ist; gesendet wird genau, was im Moment des Sendens auf
 ihr steht. Die längste Zeile hat rund 100 Byte, die Grenze liegt bei
 160.</p>
+</blockquote>
+<blockquote>
+<p><strong>Weihnacht</strong> steht nur im Dezember in der Liste und nur
+bei gestellter Uhr. Bei jedem Öffnen von „Senden” würfelt die Uhr einen
+von drei Grußsätzen und die Reihenfolge der weihnachtlichen Emojis neu;
+danach bleibt die Karte stehen, und gesendet wird genau, was auf ihr
+steht. Die Emojis füllen die Meldung bis knapp an die Grenze von 160
+Byte auf. <em>Locator</em> und „de <em>Vorname</em>” entfallen wie bei
+der Gruß-Karte.</p>
 </blockquote>
 <blockquote>
 <p><strong>Wetter</strong> holt die Werte beim Betreten des Schirms in
@@ -4644,7 +4660,7 @@ ob das Netz die Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.7.26 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.7.27 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>
