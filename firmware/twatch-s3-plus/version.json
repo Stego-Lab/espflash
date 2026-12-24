@@ -1,4 +1,4 @@
 {
-  "version": "1.0.7.27",
-  "notes": "Weihnachtsausgabe: Weihnachtskarte im SENDEN-Schirm mit Locator und gewuerfelten Emojis (nur im Dezember); 137 Emojis, 33 Flaggen; Gruss-Karte mit Uhrzeit; Kachel Netz zeigt die Netzfrequenz vom eigenen MQTT-Broker; Uhrzeit bleibt im Nachtschlaf genau; Update prueft die Echtheit des Servers; --fehler zeigt die letzten Fehler. WICHTIG: Ohne BLE-PIN kann die App nur lesen - PIN setzen mit --btcode <6 Ziffern>."
+  "version": "1.0.7.29",
+  "notes": "Weihnachtsausgabe: Weihnachtskarte im SENDEN-Schirm mit Locator und gewuerfelten Emojis (nur im Dezember); 142 Emojis (neu: Schneeberg, Hirsch, Gefluegelkeule, Weinglas, Teller), 33 Flaggen; Gruss-Karte mit Uhrzeit; Kachel Netz zeigt die Netzfrequenz vom eigenen MQTT-Broker; Uhrzeit bleibt im Nachtschlaf genau; Update prueft die Echtheit des Servers; --fehler zeigt die letzten Fehler. WICHTIG: Ohne BLE-PIN kann die App nur lesen - PIN setzen mit --btcode <6 Ziffern>."
 }
