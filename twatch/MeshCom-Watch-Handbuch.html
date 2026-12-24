@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.7.30</title>
+  <title>MeshCom Watch — Handbuch 1.0.7.31</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -185,9 +185,9 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.7.30</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.31</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>24.12.2026</td></tr>
+    <tr><td>Stand</td><td>25.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -199,7 +199,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.7.30</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.7.31</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -433,7 +433,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.7.30) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.7.31) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -1270,7 +1270,7 @@ bei den Schirmen selbst. Man kann nicht ins Leere blättern.</p>
 <p>Systemtelegramme des Netzes werden ausgefiltert — sie kämen sonst im
 Fünfminutentakt, 288-mal am Tag, und würden sowohl die Liste als auch
 den Schlaf der Uhr stören.</p>
-<p><strong>Emojis und Flaggen:</strong> Meldungen zeigen 142 Emojis als
+<p><strong>Emojis und Flaggen:</strong> Meldungen zeigen 143 Emojis als
 kleine Bilder (Wetter, Stimmung, Seefahrt, Weihnachten …).
 Zusammengesetzte Emojis wie die Weihnachtsperson 🧑‍🎄 (Person +
 Christbaum, seit 1.0.6.31), die Krähe 🐦‍⬛ und den Phönix 🐦‍🔥 (seit
@@ -3032,7 +3032,7 @@ nativen USB-Anschluss bei jedem Verbindungsaufbau neu.</p>
 <p>Mehrere Befehle lassen sich in einer Zeile verketten.</p>
 <h2 data-number="7.2" id="verfügbare-befehle"><span class="header-section-number">7.2</span> Verfügbare Befehle</h2>
 <p>Die folgende Liste ist beim Bau dieses Handbuchs aus dem Quelltext
-gelesen worden (<code>InfoHelp.cpp</code>) und umfasst <strong>95
+gelesen worden (<code>InfoHelp.cpp</code>) und umfasst <strong>101
 Befehle</strong> — es ist dieselbe Liste, die die Uhr auf
 <code>--help</code> ausgibt.</p>
 <p>Schreibweise: <code>&lt;pflicht&gt;</code> · <code>[wahlfrei]</code>
@@ -3572,6 +3572,24 @@ Draht, wie bisher) + Nachtruhe (22-7) fuers Licht - Ton/Vibration
 bleiben unberuehrt; ohne Argument Status</td>
 </tr>
 <tr>
+<td><code>--vib</code></td>
+<td><code>[{alles,udp,lora} {on,off}]</code></td>
+<td>Vibration: alles = ueberhaupt (auch Wecker), udp/lora = bei Meldung
+je Empfangsweg; ohne Argument Status</td>
+</tr>
+<tr>
+<td><code>--setBRIGHT</code></td>
+<td><code>[10..100]</code></td>
+<td>Helligkeit des Schirms in Prozent (wie der Regler im Setup); ohne
+Wert: anzeigen</td>
+</tr>
+<tr>
+<td><code>--setBLANK</code></td>
+<td><code>[0\|10\|20\|30\|60\|300\|600\|1800]</code></td>
+<td>Anzeigedauer in Sekunden, die Stufen des Reglers im Setup; 0 = immer
+an; ohne Wert: anzeigen</td>
+</tr>
+<tr>
 <td><code>--msgton</code></td>
 <td><code>[&lt;all\|dm\|gruppennummer&gt; {laut\|leise\|stumm}]</code></td>
 <td>Ton je Ebene der Meldungsliste (ALL, DM, jede Gruppe): laut = wie
@@ -3637,6 +3655,12 @@ und Riesenrad): beide = “DEZ 6”, monat, tag oder aus - nur die Anzeige,
 nicht das Stellen der Uhrzeit; ohne Art zeigt es die aktuelle</td>
 </tr>
 <tr>
+<td><code>--watchface</code></td>
+<td><code>form rund\|quadrat\|akku on\|off\|ruf on\|off</code></td>
+<td>wie der Doppeltipp: Form der Funkraumuhr, Batterie und Rufzeichen am
+Zifferblatt</td>
+</tr>
+<tr>
 <td><code>--screen</code></td>
 <td><code>on\|off\|stat\|&lt;Name&gt;</code></td>
 <td>Schirm wecken (wie ein Kronendruck, Ablaufzeit laeuft neu) oder
@@ -3646,9 +3670,15 @@ Messlaeufe am Kabel und die Fernbedienung; nicht gespeichert</td>
 </tr>
 <tr>
 <td><code>--wecker</code></td>
-<td><code>list\|add HH:MM [Tage\|taeglich\|werktags\|einmal\|JJJJ-MM-TT] [vib\|ton\|beides] [min\|aus]\|del n\|on n\|off n\|test n\|aus\|schlummern</code></td>
-<td>Wecker (8 Plaetze): anzeigen, anlegen (Tage z.B. Mo,Mi,Fr),
-loeschen, ein/aus; test n laesst ihn sofort klingeln</td>
+<td><code>list\|add HH:MM [Wdh] [vib\|ton\|beides] [min\|aus]\|del n\|on n\|off n\|test n\|aus\|schlummern</code></td>
+<td>Wecker (8 Plaetze); Wdh = einmal, taeglich, werktags, Mo,Mi,Fr,
+JJJJ-MM-TT; test n klingelt sofort</td>
+</tr>
+<tr>
+<td><code>--wecker</code></td>
+<td><code>platz &lt;1..8&gt; frei\|HH:MM &lt;Wdh&gt; vib\|ton\|beides &lt;min\|aus&gt; on\|off</code></td>
+<td>Platz genau so belegen oder leeren (so schreibt es die
+Sicherung)</td>
 </tr>
 <tr>
 <td><code>--setMERK</code></td>
@@ -3672,6 +3702,12 @@ nur auf Meldungen an das eigene Rufzeichen, nicht auf Rundrufe; das ist
 die Quittung, auf die der Absender wartet</td>
 </tr>
 <tr>
+<td><code>--setACK</code></td>
+<td><code>[on\|off]</code></td>
+<td>Auf Rundrufe mit Quittung antworten, nur im Gateway-Betrieb
+(Standard aus, wie die Kachel); ohne Wert: anzeigen</td>
+</tr>
+<tr>
 <td><code>--gateway</code></td>
 <td><code>on\|off\|nopos on\|off\|srv OE\|DL\|IT</code></td>
 <td>Gateway: Gehoertes geht ins Internet, Servermeldungen ins Funknetz -
@@ -3686,9 +3722,9 @@ lesen)</td>
 <tr>
 <td><code>--exportSET</code></td>
 <td>—</td>
-<td>Alle Einstellungen als Konsolenbefehle ausgeben, eine Zeile je Wert
-(Kennwoerter im Klartext!) - Block kopieren und aufbewahren; Gegenstueck
-–importSET</td>
+<td>Einstellungen als Konsolenbefehle ausgeben (Kennwoerter im
+Klartext!), Gegenstueck –importSET. Ohne Drehung, Lagesensor-Achsen,
+APRS-Schluessel, AssistNow-Zugang, –setDEBUG</td>
 </tr>
 <tr>
 <td><code>--importSET</code></td>
@@ -3908,28 +3944,55 @@ ohne Kabel: Der Meldungsschirm blendet nach dem Start einmal den Hinweis
 wiederherstellen (seit 1.0.3.125, Text seit 1.0.3.132)</h2>
 <p>Unten auf der Seite <strong>Einstellungen</strong> gibt es den
 Abschnitt <strong>Sicherung</strong>: „Sicherung herunterladen” liefert
-alle Einstellungen als Textdatei <code>twatch-einstellungen.txt</code>,
-<strong>außer</strong> dem APRS-Schlüssel (<code>--setAPRSKEY</code>)
-und dem Bahndaten-Token (<code>--setANOTOKEN</code>); das Web-Kennwort
-steckt als <code>--setOTApwd</code> in der Datei. Die Datei enthält
-<strong>Kennwörter im Klartext</strong>, also sicher aufbewahren. Die
-Datei ist genau das, was man in die Konsole tippen würde: <strong>eine
-Befehlszeile je Wert</strong> (<code>--setCALL OE3LCR-30</code>),
-Kommentarzeilen beginnen mit <code>#</code>. Sie lässt sich im
-Texteditor ändern oder kürzen, etwa um nur die WLAN-Plätze
-zurückzuspielen — oder man pflegt sich eigene Befehlslisten. Zum
-Wiederherstellen die Datei auswählen (oder den Text einfügen) und
-„Wiederherstellen” drücken (angenommen werden nur Einstellungen, keine
-Aktionen wie <code>--ping</code> oder <code>--REBOOT</code>; abgelehnte
-Zeilen stehen im Bericht); verlangt ein Kennwort-Befehl einen Neustart,
-steht das im Bericht, und der Knopf „Neustart” ist gleich daneben. Eine
-JSON-Sicherung aus 1.0.3.125 wird weiterhin angenommen. War das Senden
-beim Sichern gesperrt, ist es das nach dem Zurückspielen auch (seit
-1.0.7.30). Vor einem Flash über den Browser-Flasher trotzdem sichern:
-seit 7. September 2026 bleiben die Einstellungen dabei zwar stehen
-(siehe unten), mit angehaktem „Erase device” sind sie aber weg.</p>
+die Einstellungen als Textdatei <code>twatch-einstellungen.txt</code>.
+Die Datei enthält <strong>Kennwörter im Klartext</strong>, also sicher
+aufbewahren. Das Kennwort der Weboberfläche und für Updates steckt als
+<code>--setOTApwd</code> mit drin.</p>
+<p>Seit 1.0.7.31 sind auch dabei: Helligkeit und Anzeigedauer
+(<code>--setBRIGHT</code>, <code>--setBLANK</code>), Vibration je
+Empfangsweg (<code>--vib</code>), Quittungen auf Rundrufe
+(<code>--setACK</code>), alle acht Wecker-Plätze
+(<code>--wecker platz</code>, auch die freien, damit nach dem
+Zurückspielen keine alten übrig bleiben), GPS-Vorverstärker und
+AssistNow ein/aus (<code>--gps lna</code>, <code>--gpsano</code>), der
+Broker der Netzfrequenz samt Kennwort (<code>--netz</code>,
+<code>--setNETZpwd</code>), der WLAN-Platz der App
+(<code>--setAppSlot</code>), das Datumsfenster der Zifferblätter
+(<code>--watchface datum</code>) sowie Form der Funkraumuhr, Batterie
+und Rufzeichen am Zifferblatt (<code>--watchface form</code>,
+<code>--watchface akku</code>, <code>--watchface ruf</code>).</p>
+<p><code>--vib alles</code> schaltet die Vibration überhaupt (auch die
+des Weckers), <code>--vib udp</code> und <code>--vib lora</code> nur die
+bei Meldungen über den jeweiligen Weg.</p>
+<p><strong>Nicht</strong> in der Sicherung stehen: die Drehung des
+Schirms, die Achsen-Zuordnung des Lagesensors
+(<code>--imu remap</code>), der APRS-Schlüssel
+(<code>--setAPRSKEY</code>), der AssistNow-Zugang
+(<code>--setANOTOKEN</code>) und die Stufe der Protokollausgabe
+(<code>--setDEBUG</code>). Diese stellt man nach dem Zurückspielen
+selbst ein.</p>
+<p>Am USB-Kabel trennt <code>--</code> innerhalb eines Kennworts den
+Befehl an dieser Stelle, beim Wiederherstellen über die Weboberfläche
+nicht: Enthält ein Kennwort diese Zeichenfolge, den Weg über die
+Weboberfläche nehmen.</p>
+<p>Die Datei ist genau das, was man in die Konsole tippen würde:
+<strong>eine Befehlszeile je Wert</strong>
+(<code>--setCALL OE3LCR-30</code>), Kommentarzeilen beginnen mit
+<code>#</code>. Sie lässt sich im Texteditor ändern oder kürzen, etwa um
+nur die WLAN-Plätze zurückzuspielen — oder man pflegt sich eigene
+Befehlslisten. Zum Wiederherstellen die Datei auswählen (oder den Text
+einfügen) und „Wiederherstellen” drücken (angenommen werden nur
+Einstellungen, keine Aktionen wie <code>--ping</code> oder
+<code>--REBOOT</code>; abgelehnte Zeilen stehen im Bericht); verlangt
+ein Kennwort-Befehl einen Neustart, steht das im Bericht, und der Knopf
+„Neustart” ist gleich daneben. Eine JSON-Sicherung aus 1.0.3.125 wird
+weiterhin angenommen. War das Senden beim Sichern gesperrt, ist es das
+nach dem Zurückspielen auch (seit 1.0.7.30). Vor einem Flash über den
+Browser-Flasher trotzdem sichern: seit 7. September 2026 bleiben die
+Einstellungen dabei zwar stehen (siehe unten), mit angehaktem „Erase
+device” sind sie aber weg.</p>
 <p><strong>Dasselbe über die USB-Konsole (seit 1.0.3.132):</strong>
-<code>--exportSET</code> gibt alle Einstellungen als fertige
+<code>--exportSET</code> gibt die Einstellungen als fertige
 Konsolenbefehle aus, eine Zeile je Wert
 (<code>--setCALL OE3LCR-30</code>, Kommentarzeilen beginnen mit
 <code>#</code>). Den Block zwischen „Anfang“ und „Ende“ kopieren und
@@ -4665,7 +4728,7 @@ ob das Netz die Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.7.30 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.7.31 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>

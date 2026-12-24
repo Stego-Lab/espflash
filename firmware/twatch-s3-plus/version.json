@@ -1,4 +1,4 @@
 {
-  "version": "1.0.7.30",
-  "notes": "Fix-Build: Sendesperre bleibt nach dem Zurueckspielen einer Sicherung, NTP aus bleibt aus, Zeittelegramme stellen in Summe hoechstens 1 h vor, Fehlerliste in der WebUI, Rentier in der Weihnachtskarte"
+  "version": "1.0.7.31",
+  "notes": "Sicherung jetzt vollstaendig: Wecker, Helligkeit, Anzeigedauer, Vibration, Zifferblatt-Optionen, Netzfrequenz; T9 schreibt an der 160-Byte-Grenze ohne Verlust; Emoji Besteck"
 }
