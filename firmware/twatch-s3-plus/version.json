@@ -1,4 +1,4 @@
 {
-  "version": "1.0.7.32",
-  "notes": "Stoppschild mit STOP als Emoji; Gruppennummern ohne fuehrende Null; Positionskommentar einheitlich geprueft (max. 25 Byte); Vorarbeiten fuer MeshCom 5"
+  "version": "1.0.7.33",
+  "notes": "Neue Emojis: Kirche, Sonne hinter Wolke, lachend, Gans und lecker (149 Emojis, 33 Flaggen)"
 }

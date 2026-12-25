@@ -51,7 +51,7 @@
     <!-- weihnachten: Grusskarte, nur mit html.xmas sichtbar -->
     <section class="gruss">
       <h2>🎁 Die Weihnachtsausgabe ist da</h2>
-      <p>MeshCom Watch 1.0.7.32 verschickt Weihnachtsgrüße über Funk: Auf dem SENDEN-Schirm wartet eine
+      <p>MeshCom Watch 1.0.7.33 verschickt Weihnachtsgrüße über Funk: Auf dem SENDEN-Schirm wartet eine
         Weihnachtskarte mit deinem Locator und Emojis, die sie jedes Mal neu würfelt 🎄🎅🦌🎁⛄✨👼🔔. Einspielen über die Luft: Update-Schirm öffnen, grünen Knopf
         antippen.</p>
       <p>Frohe Weihnachten und 73 de Christian, OE3LCR</p>
@@ -73,8 +73,8 @@
       <label class="field">
         <span class="field-label">Board / Firmware</span>
         <select id="board">
-          <option value="twatch-s3-plus" data-version="1.0.7.32">
-            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.7.32
+          <option value="twatch-s3-plus" data-version="1.0.7.33">
+            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.7.33
           </option>
           <option value="heltec-wireless-paper" data-version="v4.35p - v4.35p.09.01">
             Heltec Wireless Paper — MeshCom v4.35p - v4.35p.09.01
@@ -185,7 +185,7 @@
     </section>
 
     <section class="card" data-fw="twatch-s3-plus" hidden>
-      <h2>Diese Firmware: MeshCom Watch v1.0.7.32<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
+      <h2>Diese Firmware: MeshCom Watch v1.0.7.33<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
       <p class="muted">Stand 2026-12-25 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
 
       <p style="margin-top:12px">Die MeshCom Watch macht aus der LilyGo T-Watch eine tragbare MeshCom-Station
@@ -290,8 +290,8 @@
         <li>🔧&nbsp;<b>Fehlerliste im Browser</b> – die Statusseite der Uhr zeigt die letzten Fehlerzeilen mit Alter.
             Ein ausgeschalteter Zeitabgleich (NTP) bleibt aus, und eine Sicherung nimmt auch die Sendesperre mit
             (1.0.7.30).</li>
-        <li>🦌&nbsp;<b>21 neue Emojis</b> – 🛑 🍴 🏔️ 🦌 🍗 🍷 🍽️ 🎁 🐹 👼 ✨ ⛵ 🤗 🌳 😇 🔮 🍵 🥐 🦉 🐷 🕯️, dazu die Flagge von
-            Kuwait 🇰🇼 (1.0.7.32).</li>
+        <li>🦌&nbsp;<b>26 neue Emojis</b> – ⛪ 🌥️ 😆 🪿 😋 🛑 🍴 🏔️ 🦌 🍗 🍷 🍽️ 🎁 🐹 👼 ✨ ⛵ 🤗 🌳 😇 🔮 🍵 🥐 🦉 🐷 🕯️, dazu die Flagge von
+            Kuwait 🇰🇼 (1.0.7.33).</li>
         <li>👋&nbsp;<b>Gruß-Karte und Netzfrequenz</b> – eine Karte auf dem SENDEN-Schirm grüßt je nach
             Tageszeit mit Locator, Datum, laufender Uhrzeit und Vorname. Wer zu Hause die Netzfrequenz
             misst, bringt sie per MQTT auf die neue Kachel <b>Netz</b>, in den Gruß und als eigenen Kanal
@@ -352,7 +352,7 @@
 
       <details class="fold">
         <summary><span class="fold-head"><b>✉️ Meldungen</b>
-          <span class="fold-teaser">Übersicht nach Gruppen · Schreiben mit T9 · 144 Emojis und 33 Flaggen · Ton je Gruppe</span></span></summary>
+          <span class="fold-teaser">Übersicht nach Gruppen · Schreiben mit T9 · 149 Emojis und 33 Flaggen · Ton je Gruppe</span></span></summary>
         <ul class="changelog">
           <li><b>Übersicht nach Ebenen</b> – farbige Felder für <b>ALL</b>, <b>DM</b> und bis zu sechs
               eigene Gruppen (<code>--setgrc</code>): volle Farbe = Ungelesenes, hell = nichts Neues,
@@ -385,7 +385,7 @@
           <li><b>Gelesen und gelöscht</b> – „Alle als gelesen“ auf der Webseite, die Uhr zieht sofort
               mit. Ein Langdruck auf ein Feld der Übersicht bietet „Alle löschen“ und „Nur gelesene
               löschen“.</li>
-          <li><b>Emojis, Flaggen und Schrift</b> – 144 Emojis und 33 Länderflaggen 🇦🇹🇩🇪🇨🇭 als Bildschrift;
+          <li><b>Emojis, Flaggen und Schrift</b> – 149 Emojis und 33 Länderflaggen 🇦🇹🇩🇪🇨🇭 als Bildschrift;
               die Schrift deckt neben Deutsch auch die Sprachen der Nachbarländer ab (ę ż ć ś ń …).</li>
           <li><b>Ton je Ebene</b> – ALL, DM und jede Gruppe einzeln auf <b>laut</b>, <b>leise</b> (kein
               Ton, Vibration und Schirm bleiben) oder <b>stumm</b> (nichts, der Schirm bleibt dunkel).
@@ -546,6 +546,7 @@
         <summary><span class="fold-head"><b>🗓️ Versionsgeschichte</b>
           <span class="fold-teaser">Was seit 1.0.4.40 dazukam – für alle, die per Update nachziehen</span></span></summary>
         <ul class="changelog verlauf">
+          <li><b>1.0.7.33</b> – Kirche, Sonne hinter Wolke, Gans und zwei Gesichter: ⛪ 🌥️ 😆 🪿 😋 (149 Emojis, 33 Flaggen).</li>
           <li><b>1.0.7.32</b> – Stoppschild 🛑 mit Schriftzug STOP (144 Emojis, 33 Flaggen), Gruppennummern ohne führende
               Null, der Positionskommentar wird überall nach derselben Regel geprüft.</li>
           <li><b>1.0.7.31</b> – Sicherung mit Weckern, Helligkeit, Vibration und Zifferblatt-Optionen, neue Befehle
