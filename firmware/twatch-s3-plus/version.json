@@ -1,4 +1,4 @@
 {
-  "version": "1.0.7.31",
-  "notes": "Sicherung jetzt vollstaendig: Wecker, Helligkeit, Anzeigedauer, Vibration, Zifferblatt-Optionen, Netzfrequenz; T9 schreibt an der 160-Byte-Grenze ohne Verlust; Emoji Besteck"
+  "version": "1.0.7.32",
+  "notes": "Stoppschild mit STOP als Emoji; Gruppennummern ohne fuehrende Null; Positionskommentar einheitlich geprueft (max. 25 Byte); Vorarbeiten fuer MeshCom 5"
 }

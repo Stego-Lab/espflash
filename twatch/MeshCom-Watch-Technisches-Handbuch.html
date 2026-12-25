@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.7.31</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.7.32</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -189,7 +189,7 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.7.31</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.32</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
     <tr><td>Stand</td><td>25.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
@@ -203,7 +203,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.31</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.32</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -2117,11 +2117,11 @@ liest <code>CR_VERSION</code> deshalb selbst aus <code>globals.h</code>
 und trägt sie in <code>version.json</code> <strong>und</strong> ins
 Web-Flasher-Manifest ein; von Hand abgeschrieben wird sie nirgends.</p>
 <p>Seit 13.12.2026 fährt <code>ota_release.sh</code> vor dem Bau die
-Host-Tests (<code>tools/hosttests.sh</code>, Selbsttests und Vergleich
-gegen die Referenz). Ist ein Test rot, fehlt der Referenz-Klon oder ist
-nichts gelaufen, bricht es ab, bevor etwas gebaut oder kopiert wird.
-Einen Schalter zum Überspringen gibt es bewusst nicht: Der Test
-<code>test_prefs_loescht_nie</code> sichert, dass
+Host-Tests (<code>tools/hosttests.sh</code>, Selbsttests, Vergleich
+gegen die Referenz und MeshCom 5). Ist ein Test rot, fehlt der
+Referenz-Klon oder ist nichts gelaufen, bricht es ab, bevor etwas gebaut
+oder kopiert wird. Einen Schalter zum Überspringen gibt es bewusst
+nicht: Der Test <code>test_prefs_loescht_nie</code> sichert, dass
 <code>PREFVERSION</code> eingefroren bleibt und kein Merge das Löschen
 der Einstellungen zurückbringt (Kapitel 22.4) – das wirkt nur, wenn der
 Test vor jedem Release auch läuft.</p>
@@ -4972,7 +4972,7 @@ auf völlig verschiedene Weise erzeugt und eingebunden.</p>
 <tr>
 <td><strong>Emoji-Bildschrift</strong></td>
 <td><code>src/CR_EmojiData.cpp</code></td>
-<td>176 Bilder (143 Emojis, 33 Flaggen)</td>
+<td>177 Bilder (144 Emojis, 33 Flaggen)</td>
 <td>farbige Emojis im Funkverkehr</td>
 </tr>
 </tbody>
@@ -5143,8 +5143,8 @@ sondern ein Bild.</p>
 <tbody>
 <tr>
 <td>Zeichenvorrat</td>
-<td><strong>176</strong> Bilder: 143 Emojis und 33 Flaggen
-(<code>CR_EmojiData.cpp</code>, Stand 1.0.7.31); die ZWJ-Folgen 🧑‍🎄 🐦‍⬛ 🐦‍🔥
+<td><strong>177</strong> Bilder: 144 Emojis und 33 Flaggen
+(<code>CR_EmojiData.cpp</code>, Stand 1.0.7.32); die ZWJ-Folgen 🧑‍🎄 🐦‍⬛ 🐦‍🔥
 liegen wie die Flaggen auf Privatgebrauchs-Codepunkten (U+F0300–U+F0302,
 Tabelle <code>cr_emoji_zwj_folgen[]</code> in
 <code>CR_Emoji.cpp</code>)</td>
@@ -8673,16 +8673,18 @@ Deutschland richtig:</p>
 <tr>
 <td>Sync-Wort</td>
 <td><strong>0x2B</strong></td>
-<td><code>LORA_SYNC_WORD_MESHCOM</code></td>
+<td>Länderprofil (<code>kMeshSync</code>)</td>
 </tr>
 </tbody>
 </table>
 <p>Seit 1.0.6.1 kommen die ersten fünf aus der Profiltabelle
-<code>kCountryProfile[]</code> in <code>CR_MeshCom.cpp</code>, nicht
-mehr aus den Defines in
-<code>variants/t-watch-S3-plus/pins_arduino.h</code> (die stehen dort
-weiter als EU8-Vorgabe, werden beim Funkstart aber nicht gelesen). Die
-Zahlen stammen aus der Vorlage (<code>country_profile.cpp</code>, Stand
+<code>kCountryProfile[]</code> in <code>CR_MeshCom.cpp</code>, seit
+1.0.7.32 auch das Sync-Wort. Funkstart und Bandsuche lesen alles über
+<code>CR_MeshCom_ActiveFunkwerte()</code>, Frequenz und Bandbreite in
+Hertz (E-114). Die Defines in
+<code>variants/t-watch-S3-plus/pins_arduino.h</code> stehen dort nur
+noch als EU8-Vorgabe und werden beim Funkstart nicht gelesen. Die Zahlen
+stammen aus der Vorlage (<code>country_profile.cpp</code>, Stand
 <code>dev</code> 68286e0 vom 23.11.2026):</p>
 <table>
 <thead>
@@ -9608,9 +9610,12 @@ Christian 14.08.): Das APRS-Symbol kommt wahlweise binär
 gemessen den <strong>Textweg</strong>, <code>0x95</code> bleibt trotzdem
 implementiert (dasselbe Doppelweg-Muster wie bei der Position, deren
 Binärtrio die App ebenfalls links liegen lässt); der Kommentar über
-<code>--atxt</code>/<code>--aprscomment</code> (max. 40 Zeichen,
-<code>none</code> löscht, <code>&quot;</code> und <code>\</code> sind wegen
-des JSON- und APRS-Wegs abgelehnt). Alle drei Werte liegen im NVS
+<code>--atxt</code>/<code>--aprscomment</code> (max. 25 Byte, Umlaute
+zählen doppelt; <code>none</code> löscht; abgelehnt sind <code>&quot;</code>
+und <code>\</code> wegen des JSON- und APRS-Wegs,
+<code>{ } : , ; /</code> als Trennzeichen des APRS-Rahmens und ein
+<code>#</code> am Ende, weil <code>#</code> Kommentar und Name trennt —
+Regel <code>CR_AtxtRegel.h</code>). Alle drei Werte liegen im NVS
 (<code>symid</code>/<code>symcd</code>/<code>atxt</code>) — und
 <strong>die Positionsbake und das SA-Telegramm lesen dieselben
 Werte</strong>. Das ist die Lehre aus dem Zustand davor: Das

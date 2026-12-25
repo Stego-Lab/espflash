@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.7.31</title>
+  <title>MeshCom Watch — Handbuch 1.0.7.32</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -185,7 +185,7 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.7.31</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.32</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
     <tr><td>Stand</td><td>25.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
@@ -199,7 +199,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.7.31</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.7.32</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -433,7 +433,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.7.31) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.7.32) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -1270,7 +1270,7 @@ bei den Schirmen selbst. Man kann nicht ins Leere blättern.</p>
 <p>Systemtelegramme des Netzes werden ausgefiltert — sie kämen sonst im
 Fünfminutentakt, 288-mal am Tag, und würden sowohl die Liste als auch
 den Schlaf der Uhr stören.</p>
-<p><strong>Emojis und Flaggen:</strong> Meldungen zeigen 143 Emojis als
+<p><strong>Emojis und Flaggen:</strong> Meldungen zeigen 144 Emojis als
 kleine Bilder (Wetter, Stimmung, Seefahrt, Weihnachten …).
 Zusammengesetzte Emojis wie die Weihnachtsperson 🧑‍🎄 (Person +
 Christbaum, seit 1.0.6.31), die Krähe 🐦‍⬛ und den Phönix 🐦‍🔥 (seit
@@ -1702,6 +1702,9 @@ einer Zeile, ob die Meldung eingereiht wurde, und wenn nicht, warum. Es
 gelten dieselben Sperren wie am Sendeschirm (Rufzeichen gesetzt,
 Sendeleistung nicht 0, Textlänge). Das geht nur am Kabel, nicht über die
 WebUI.</p>
+<p><strong>Gruppennummern</strong> schreibt die Uhr seit 1.0.7.32
+überall ohne führende Null: Wer <code>0232</code> eingibt, sendet an
+232.</p>
 <h3 data-number="5.2.1" id="die-textbausteine"><span class="header-section-number">5.2.1</span> Die Textbausteine</h3>
 <p>Eine Uhr hat keine Tastatur. Die Auswahl richtet sich deshalb nach
 einer einzigen Frage: Was lässt sich am Handgelenk nicht tippen, wird im
@@ -2185,8 +2188,12 @@ es auf der Uhr nicht.</li>
 bestimmt, wie die Uhr auf den MeshCom-Karten erscheint (Vorgabe: Person
 zu Fuß); der Kommentar ist ein kurzer Text, den die Positionsbake
 mitsendet. Beides lässt sich in der App oder per Konsole einstellen
-(<code>--symid</code>, <code>--symcd</code>, <code>--atxt</code>) — die
-App zeigt immer genau das, was die Uhr wirklich sendet.</li>
+(<code>--symid</code>, <code>--symcd</code>, <code>--atxt</code>), in
+der WebUI unter „Einstellungen“ — die App zeigt immer genau das, was die
+Uhr wirklich sendet. Der Kommentar darf höchstens 25 Byte lang sein (ein
+Umlaut zählt doppelt), keines der Zeichen <code>&quot; \ { } : , ; /</code>
+enthalten und seit 1.0.7.32 nicht auf <code>#</code> enden. Was dagegen
+verstößt, lehnt die Uhr mit Begründung ab.</li>
 </ul>
 <p><strong>Die Chip-Temperatur im Wetterfeld der App (seit
 1.0.4.52).</strong> Das Feld „TEMP” im Sensor-/Wetterbereich der App
@@ -3337,8 +3344,8 @@ Fuss</td>
 <tr>
 <td><code>--atxt</code></td>
 <td><code>[&lt;text&gt;\|none]</code></td>
-<td>APRS-Kommentar hinter der Position (max 40 Zeichen); none
-loescht</td>
+<td>APRS-Kommentar hinter der Position (max 25 Byte, kein # am Ende);
+none loescht</td>
 </tr>
 <tr>
 <td><code>--aprscomment</code></td>
@@ -4728,7 +4735,7 @@ ob das Netz die Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.7.31 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.7.32 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>
