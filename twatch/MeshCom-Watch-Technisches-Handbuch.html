@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.7.34</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.7.35</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -189,9 +189,9 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.7.34</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.35</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>26.12.2026</td></tr>
+    <tr><td>Stand</td><td>27.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -203,7 +203,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.34</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.35</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -4121,6 +4121,14 @@ Quelle mit dem Meldungsschirm</td>
 Farbautomat in <code>CR_Compose_Loop()</code> (GUI-Task)</td>
 </tr>
 <tr>
+<td>Quittung</td>
+<td><code>s_gesendetLen</code> merkt, wie viele Byte am Textanfang im
+Auftrag stecken; bei <code>WZ_TX_DONE</code> gehen nur sie weg,
+Weitergeschriebenes bleibt (seit 1.0.7.35, bei Direktmeldungen dauert
+die Quittung bis 160 s). Wird der Text kürzer als das Gesendete, ist er
+ein neuer Entwurf und bleibt ganz</td>
+</tr>
+<tr>
 <td>Öffnen von außen</td>
 <td><code>CR_Compose_Open(dst, returnRoot)</code>: ✕ führt zu
 <code>returnRoot</code> zurück</td>
@@ -4740,7 +4748,26 @@ gestern (Mitternacht). Damit geht keine Minute verloren, auch wenn ein
 Schlafzyklus über sie hinweg gelaufen wäre. Nach dem Start, nach dem
 Stellen der Uhr oder nach einem Sprung von mehr als 10 min wird das
 Fenster auf eine Sekunde gesetzt, so werden keine alten Wecker
-nachgeholt. Ohne gestellte Uhr (vor 2023) ist nichts fällig.</p>
+nachgeholt. Ohne gestellte Uhr (vor 2023) ist nichts fällig. Während es
+klingelt, ruht die Prüfung, danach reicht das Fenster zurück: Ein
+zweiter Wecker klingelt im Anschluss. Deshalb sind es seit 1.0.7.35 elf
+statt zehn Minuten, die Grenze muss über der längsten Klingeldauer
+liegen. Alles Fällige kommt zuerst in <code>s_wartet</code> (ein Bit je
+Platz) und klingelt der Reihe nach; vorher ging der zweite von zwei
+Weckern zur selben Minute verloren. Damit ein gerade umgestellter Platz
+dabei nicht sofort nachklingelt, merkt sich <code>s_geaendert[]</code>
+je Platz den Zeitpunkt der letzten Änderung; fällig ist nur, was danach
+liegt (<code>CR_WeckerStand_Faellig()</code>, seit 1.0.7.35).</p>
+<p><strong>Zwei Tasks am selben Platz (seit 1.0.7.35).</strong> Das
+Abschalten eines einmaligen Weckers prüft und ändert unter einer Sperre
+und nur, wenn der Platz seit Klingelbeginn unverändert ist
+(<code>CR_WeckerStand_EinmalAus()</code>). Ins NVS schreibt immer nur
+ein Task, Kopie und <code>putBytes()</code> liegen unter einem Mutex:
+Der letzte Schreiber hat damit den neuesten Stand.</p>
+<p><strong>Host-Test.</strong> <code>test_weckerablauf</code> führt den
+echten <code>CR_Alarm.cpp</code> mit simulierter Uhr aus (Attrappen in
+<code>test/support/host_wecker.h</code>): fällig, klingeln, schlummern,
+zwei Plätze, gestellte Uhr, Sommerzeit.</p>
 <p><strong>Klingeln.</strong> <code>CR_Power_KeepAwake(true)</code>
 (symmetrisch freigegeben in <code>cr_alarm_ende</code>), bei dunklem
 Schirm <code>handlePressPWR()</code>, dann
@@ -4748,7 +4775,8 @@ Schirm <code>handlePressPWR()</code>, dann
 kommt das Signal: <code>CR_Haptic_Play(CR_HAPTIC_FX_EIN)</code> und/oder
 <code>CR_Audio_Frei(988 Hz, 4 × 140 ms)</code>. Ohne spielbereites Audio
 vibriert ein Ton-Wecker zusätzlich. Nach 10 min ist Schluss.
-<strong>Schlummern</strong> setzt <code>s_schlummerBis</code>,
+<strong>Schlummern</strong> setzt <code>s_schlummerBis[]</code> (seit
+1.0.7.35 je Platz, davor konnte nur einer schlummern),
 <strong>Aus</strong> schaltet Einmal- und Datumswecker ab. Die Knöpfe im
 GUI-Task setzen nur Merker (<code>CR_Alarm_Request…</code>). Die Krone
 ruft im Main-Task <code>CR_Alarm_Schlummern()</code> statt
@@ -5144,7 +5172,7 @@ sondern ein Bild.</p>
 <tr>
 <td>Zeichenvorrat</td>
 <td><strong>183</strong> Bilder: 150 Emojis und 33 Flaggen
-(<code>CR_EmojiData.cpp</code>, Stand 1.0.7.34); die ZWJ-Folgen 🧑‍🎄 🐦‍⬛ 🐦‍🔥
+(<code>CR_EmojiData.cpp</code>, Stand 1.0.7.35); die ZWJ-Folgen 🧑‍🎄 🐦‍⬛ 🐦‍🔥
 liegen wie die Flaggen auf Privatgebrauchs-Codepunkten (U+F0300–U+F0302,
 Tabelle <code>cr_emoji_zwj_folgen[]</code> in
 <code>CR_Emoji.cpp</code>)</td>

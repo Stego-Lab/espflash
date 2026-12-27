@@ -51,7 +51,7 @@
     <!-- weihnachten: Grusskarte, nur mit html.xmas sichtbar -->
     <section class="gruss">
       <h2>🎁 Die Weihnachtsausgabe ist da</h2>
-      <p>MeshCom Watch 1.0.7.34 verschickt Weihnachtsgrüße über Funk: Auf dem SENDEN-Schirm wartet eine
+      <p>MeshCom Watch 1.0.7.35 verschickt Weihnachtsgrüße über Funk: Auf dem SENDEN-Schirm wartet eine
         Weihnachtskarte mit deinem Locator und Emojis, die sie jedes Mal neu würfelt 🎄🎅🦌🎁⛄✨👼🔔. Einspielen über die Luft: Update-Schirm öffnen, grünen Knopf
         antippen.</p>
       <p>Frohe Weihnachten und 73 de Christian, OE3LCR</p>
@@ -73,8 +73,8 @@
       <label class="field">
         <span class="field-label">Board / Firmware</span>
         <select id="board">
-          <option value="twatch-s3-plus" data-version="1.0.7.34">
-            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.7.34
+          <option value="twatch-s3-plus" data-version="1.0.7.35">
+            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.7.35
           </option>
           <option value="heltec-wireless-paper" data-version="v4.35p - v4.35p.09.01">
             Heltec Wireless Paper — MeshCom v4.35p - v4.35p.09.01
@@ -185,7 +185,7 @@
     </section>
 
     <section class="card" data-fw="twatch-s3-plus" hidden>
-      <h2>Diese Firmware: MeshCom Watch v1.0.7.34<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
+      <h2>Diese Firmware: MeshCom Watch v1.0.7.35<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
       <p class="muted">Stand 2026-12-25 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
 
       <p style="margin-top:12px">Die MeshCom Watch macht aus der LilyGo T-Watch eine tragbare MeshCom-Station
@@ -280,6 +280,10 @@
 
       <p class="muted" style="margin-top:18px"><b>🆕&nbsp;Zuletzt dazugekommen</b></p>
       <ul class="changelog">
+        <li>⏰&nbsp;<b>Mehrere Wecker auf einmal</b> – stehen zwei auf derselben Minute, klingeln sie nacheinander, und
+            jeder schlummert für sich (1.0.7.35).</li>
+        <li>✍️&nbsp;<b>Weiterschreiben beim Senden</b> – wer während der Aussendung weitertippt, behält den neuen Text
+            (1.0.7.35).</li>
         <li>💾&nbsp;<b>Vollständige Sicherung</b> – die Textsicherung enthält jetzt auch alle Wecker, Helligkeit und
             Anzeigedauer, Vibration, GPS-Vorverstärker, die Netzfrequenz-Verbindung und das Aussehen des
             Zifferblatts. Neu einzustellen sind danach nur Drehung, Achsen des Lagesensors, APRS-Schlüssel und
@@ -546,6 +550,9 @@
         <summary><span class="fold-head"><b>🗓️ Versionsgeschichte</b>
           <span class="fold-teaser">Was seit 1.0.4.40 dazukam – für alle, die per Update nachziehen</span></span></summary>
         <ul class="changelog verlauf">
+          <li><b>1.0.7.35</b> – Mehrere Wecker zur selben Minute klingeln nacheinander und schlummern einzeln, beim Senden
+              kann man weiterschreiben, die Vibrations-Kachel folgt <code>--vib</code>, <code>--help</code> zeigt auch lange
+              Beschreibungen vollständig.</li>
           <li><b>1.0.7.34</b> – Weihnachtsfrau 🤶 (150 Emojis, 33 Flaggen).</li>
           <li><b>1.0.7.33</b> – Kirche, Sonne hinter Wolke, Gans und zwei Gesichter: ⛪ 🌥️ 😆 🪿 😋 (149 Emojis, 33 Flaggen).</li>
           <li><b>1.0.7.32</b> – Stoppschild 🛑 mit Schriftzug STOP (144 Emojis, 33 Flaggen), Gruppennummern ohne führende

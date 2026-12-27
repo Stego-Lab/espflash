@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.7.34</title>
+  <title>MeshCom Watch — Handbuch 1.0.7.35</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -185,9 +185,9 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.7.34</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.35</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>26.12.2026</td></tr>
+    <tr><td>Stand</td><td>27.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -199,7 +199,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.7.34</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.7.35</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -433,7 +433,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.7.34) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.7.35) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -1491,10 +1491,12 @@ steht „kein Wort” — dann mit der Modustaste auf <code>ABC</code> oder
 <code>abc</code> wechseln (von <code>T9</code> aus zweimal bzw. dreimal
 tippen) und das Wort Buchstabe für Buchstabe tippen.</p>
 <p>Höchstens 160 Byte; der Zähler steht unten rechts im Textfeld, ein
-Umlaut zählt doppelt. Nach dem grünen Haken ist der Entwurf geleert; bei
-Rot bleibt der Text zum erneuten Senden stehen.
-<strong>Weiterleiten</strong> geht so: Meldung öffnen, Doppeltipp,
-Langdruck, Langdruck aufs Textfeld, anderes Ziel wählen, senden.</p>
+Umlaut zählt doppelt. Nach dem grünen Haken ist der gesendete Text weg;
+bei Rot bleibt er zum erneuten Senden stehen. Wer während des Sendens
+weiterschreibt, behält das Neue: Entfernt wird nur, was wirklich
+hinausging (seit 1.0.7.35). <strong>Weiterleiten</strong> geht so:
+Meldung öffnen, Doppeltipp, Langdruck, Langdruck aufs Textfeld, anderes
+Ziel wählen, senden.</p>
 <h2 data-number="4.6" id="module-zwei-seiten"><span class="header-section-number">4.6</span> Module — zwei Seiten</h2>
 <p>Die erste Kachelseite <strong>UHR</strong> trägt, was die Uhr selbst
 betrifft: WLAN, Akku, GPS, Web, NTP, BLE, Audio, Vibration und MQTT.
@@ -1503,7 +1505,9 @@ Jede Kachel ist Schalter und Anzeige zugleich. Die Vibrations-Kachel
 beim Meldungseingang vibriert: <strong>rot</strong> = aus (auch keine
 Tipp-Quittungen), <strong>blau</strong> = nur Meldungen über UDP
 (Internet/WLAN), <strong>orange</strong> = nur über LoRa,
-<strong>grün</strong> = beide.</p>
+<strong>grün</strong> = beide. Seit 1.0.7.35 folgt sie auch dem Befehl
+<code>--vib</code>: Nach <code>--vib alles off</code> steht sie auf „VIB
+AUS“, der nächste Tipp führt zu „VIB UDP“.</p>
 <p>Ein Wisch nach unten führt auf <strong>MESHCOM</strong>: LoRa,
 Positionsbake (APRS), Track, Quittungen, Weiterleitung (Relay) und
 Gateway, also alles rund ums Funken. Bake, Quittungen, Track und Relay
@@ -1651,7 +1655,9 @@ ganze Breite, und auch die Krone schaltet ihn aus. Alle zwei Sekunden
 vibriert die Uhr und/oder piept, je nach Signal. Reagiert niemand, hört
 der Wecker nach zehn Minuten von selbst auf. Einmalige Wecker und Wecker
 mit Datum schalten sich nach dem Klingeln selbst aus; die Karte bleibt
-stehen und lässt sich neu stellen.</p>
+stehen und lässt sich neu stellen. Stehen mehrere Wecker auf derselben
+Minute, klingeln sie nacheinander, und jeder schlummert für sich (seit
+1.0.7.35).</p>
 <blockquote>
 <p>⚠️ <strong>Der Ton braucht das Modul Audio.</strong> Ist es aus
 (Kachel rot oder Lautstärke 0), vibriert ein Wecker mit „Ton“ trotzdem —
@@ -1662,7 +1668,7 @@ den nächsten Weckzeitpunkt hinweg. Am Kabel geht es mit
 <code>--wecker</code> (anzeigen),
 <code>--wecker add 06:30 Mo,Di,Mi,Do,Fr</code>,
 <code>--wecker del 1</code> und <code>--wecker test 1</code> (klingelt
-sofort).</p>
+sofort, der Wecker bleibt danach gestellt).</p>
 <h2 data-number="4.12" id="kalender"><span class="header-section-number">4.12</span> Kalender</h2>
 <p>Vom <strong>Wecker nach oben wischen</strong> (seit 1.0.5.28; vorher
 direkt vom Ziffernblatt) zeigt den laufenden Monat (seit 1.0.3.126):
@@ -4735,7 +4741,7 @@ ob das Netz die Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.7.34 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.7.35 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>

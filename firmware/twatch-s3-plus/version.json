@@ -1,4 +1,4 @@
 {
-  "version": "1.0.7.34",
-  "notes": "Neues Emoji: Weihnachtsfrau (150 Emojis, 33 Flaggen); dazu Kirche, Sonne hinter Wolke, lachend, Gans und lecker aus 1.0.7.33"
+  "version": "1.0.7.35",
+  "notes": "Mehrere Wecker zur selben Minute klingeln nacheinander und schlummern einzeln, beim Senden kann man weiterschreiben, Vibrations-Kachel folgt --vib, --help vollstaendig"
 }
