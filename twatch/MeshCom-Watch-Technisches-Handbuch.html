@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.7.36</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.7.37</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -189,7 +189,7 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.7.36</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.37</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
     <tr><td>Stand</td><td>28.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
@@ -203,7 +203,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.36</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.37</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -12446,7 +12446,9 @@ Description „not available in all products”; ein unbekannter Schlüssel
 ließe die ganze VALSET-Nachricht scheitern.</li>
 <li><strong>Kein Live/Predictive Orbits</strong> (die Nachfolger von
 AssistNow Online/Offline): bräuchten Internet unterwegs bzw. einen
-Dienst-Schlüssel; Autonomous leistet das Wesentliche ohne beides.</li>
+Dienst-Schlüssel; Autonomous leistet das Wesentliche ohne beides.
+Überholt für Predictive Orbits: Die holt die Uhr seit 1.0.4.88 per WLAN,
+siehe 28.7.</li>
 </ul>
 <p>Die Zeit-Aiding-Genauigkeit ließe sich mit einem Puls auf
 <code>EXTINT</code> in den Mikrosekundenbereich bringen (IM 3.10.2) —
@@ -12480,27 +12482,43 @@ Profil-Token (Anleitung Klick für Klick im Handbuch, Kapitel Module →
 <li>Mit Chipcode: fehlen Sätze für den heutigen UTC-Tag oder sind sie
 älter als 24 h →
 <code>GET assistnow.services.u-blox.com/GetAssistNowData.ashx?chipcode=…&amp;data=uporb_7&amp;gnss=gps,glo</code>
-(7 Tage GPS+GLONASS, 29 988 Byte, 357 UBX-MGA-ANO-Rahmen à 84 Byte, 51
-je Tag) ins PSRAM (<code>CR_GpsAid_AnoSetRaw</code>). Läuft das Modul,
-wird sofort eingespeist.</li>
+(7 Tage GPS+GLONASS, UBX-MGA-ANO-Rahmen à 84 Byte, einer je Satellit und
+Tag: am 06.09. 29 988 Byte mit 51 je Tag, am 28.12. 32 928 Byte mit 56
+je Tag; Platz ist für 40 KB, <code>CR_GPSANO_STROM_MAX</code>) ins PSRAM
+(<code>CR_GpsAid_AnoSetRaw</code>). Läuft das Modul, wird sofort
+eingespeist.</li>
 <li>Einspeisen (<code>CR_GpsAid</code>): nach Zeit- und Positions-Aiding
 die Sätze des UTC-Tages, einer je Loop-Durchlauf, mit Warten auf die
 MGA-Quittung (CFG-NAVSPG-ACKAIDING ist an; Frist 250 ms). Gemessen: 51
 Sätze in 1,8 s, alle angenommen.</li>
 </ol>
 <p><strong>HTTPS:</strong> derselbe tls_mini/BearSSL-Weg wie die
-OTA-Versionsprüfung, verschlüsselt ohne Ankerprüfung (die stürzt in
-tls_mini sporadisch ab, CR_OTA.cpp). Zwei Fallstricke, beide am 06.09.
-gemessen: (a) der TLS-Eingangspuffer muss <strong>16 709 Byte</strong>
-fassen — mit dem OTA-Wert 8 192 brach der 30-KB-Abruf mit HTTP −11 und 0
-Byte ab, weil der Dienst volle 16-KB-Sätze schickt; (b)
-<code>setReuse(false)</code> plus Auswerten von Content-Length, sonst
-wartet das Lesen bis zur 15-s-Frist (ZTP dauerte 16,5 s statt ~2 s). Der
-Abruf blockiert den Hauptlauf ~2 s (Abruf) bzw. ~2 s (ZTP); Fristen: 90
-s nach Boot, 24 h nach Erfolg, 60 min nach Fehler, nach Neustart
-frühestens 60 min nach dem letzten Abruf (NVS <code>anoTs</code>,
-Kontingent Evaluation 300/Monat). Speicherwache: größter freier interner
-Block ≥ 20 KB, sonst 5 min vertagt.</p>
+OTA-Versionsprüfung. Seit E-71 prüft die Uhr die Echtheit des Servers
+(Amazon Root CA 1). Zwei Fallstricke, beide am 06.09. gemessen: (a) der
+TLS-Eingangspuffer muss <strong>16 709 Byte</strong> fassen — mit dem
+OTA-Wert 8 192 brach der 30-KB-Abruf mit HTTP −11 und 0 Byte ab, weil
+der Dienst volle 16-KB-Sätze schickt; (b) <code>setReuse(false)</code>
+plus Auswerten von Content-Length, sonst wartet das Lesen bis zur
+15-s-Frist (ZTP dauerte 16,5 s statt ~2 s). Der Abruf blockiert den
+Hauptlauf ~2 s (Abruf) bzw. ~2 s (ZTP); Fristen: 90 s nach Boot, 24 h
+nach Erfolg, nach Fehlern in Folge 1, 2, 4, dann 8 h (seit 1.0.7.37; bei
+Netzfehlern immer 60 min), nach Neustart frühestens 60 min nach dem
+letzten Abruf (NVS <code>anoTs</code>, Kontingent Evaluation
+300/Monat).</p>
+<p><strong>Speicherwache (seit 1.0.7.37, E-117):</strong> Der Abruf
+startet ab 4500 Byte am Stück und 14 000 Byte insgesamt im DMA-fähigen
+Speicher und 64 KB am Stück im PSRAM, sonst wird er 5 min vertagt
+(<code>CR_GpsAno_SpeicherReicht()</code>). Vorher verlangte die Uhr 20
+KB am Stück im internen Speicher. Das war der falsche Speicher: Alles
+über 4096 Byte (<code>CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL</code>) legt
+<code>malloc</code> zuerst ins PSRAM, auch den TLS-Eingangspuffer.
+Intern liegen nur <code>br_ssl_client_context</code> (3408 Byte),
+<code>br_x509_minimal_context</code> (3064 Byte), der Sendepuffer (2048
+Byte) und Kleinkram. Gemessen wird <code>MALLOC_CAP_DMA</code>, weil
+<code>MALLOC_CAP_INTERNAL</code> knapp 8 KB RTC-RAM mitzählt, die WLAN
+und BLE nicht nutzen können. Ab 48 h ohne neuen Abruf melden
+<code>--gpsano</code>, <code>--info</code> und die WebUI die Daten als
+überfällig.</p>
 <p><strong>Messung 06.09.2026, draußen, 3–4 GPS-Satelliten mit 21–35
 dBHz, echter Kaltstart per <code>--gps kalt</code> (CFG-RST mit
 BBR-Löschung — ein Abschalten der Schiene reicht wegen der Pufferzelle
@@ -12523,8 +12541,7 @@ Reihenfolge am 19.12.: Panic um 18:02 UTC mit Abzug, Neustart, Ablage
 ungültig, neuer Abruf um 18:04:02 UTC. Gemessen: 29 988 Byte in 576 ms
 geschrieben, nach Neustart übernommen und beim Modulstart eingespeist,
 kein neuer Abruf. Alter = Abruf-Zeitstempel im Kopf/NVS, nicht die
-Ladezeit. <strong>Offen:</strong> Ankerprüfung, sobald tls_mini stabil
-ist. Werkzeuge: <code>tools/assistnow_ztp.py</code> (Registrierung,
+Ladezeit. Werkzeuge: <code>tools/assistnow_ztp.py</code> (Registrierung,
 Abruf und Übertragung vom Mac aus, <code>--gpsano b64</code>),
 <code>--gps ident</code>, <code>--gps kalt</code>,
 <code>--gpsano holen|ztp|feed</code>.</p>

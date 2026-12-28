@@ -1,4 +1,4 @@
 {
-  "version": "1.0.7.36",
-  "notes": "Silvester- und Neujahrskarte am SENDEN-Schirm (wechselt um Mitternacht), sieben neue Emojis, als Gateway meldet die Uhr auch ihren Empfangspegel"
+  "version": "1.0.7.37",
+  "notes": "GPS-Bahndaten (AssistNow) werden wieder täglich geholt, überfällige Daten sind in --info und auf der Webseite der Uhr sichtbar"
 }
