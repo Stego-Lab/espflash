@@ -51,7 +51,7 @@
     <!-- weihnachten: Grusskarte, nur mit html.xmas sichtbar -->
     <section class="gruss">
       <h2>🥂 Guten Rutsch ins neue Jahr</h2>
-      <p>MeshCom Watch 1.0.7.37 wünscht über Funk einen guten Rutsch: Auf dem SENDEN-Schirm wartet eine
+      <p>MeshCom Watch 1.0.7.38 wünscht über Funk einen guten Rutsch: Auf dem SENDEN-Schirm wartet eine
         Silvesterkarte mit deinem Locator, um Mitternacht wird daraus „Prosit Neujahr“ 🥂🍾🎆🎇🎉🎊🍀🐷. Einspielen über die Luft: Update-Schirm öffnen, grünen Knopf
         antippen.</p>
       <p>Prosit Neujahr und 73 de Christian, OE3LCR</p>
@@ -73,8 +73,8 @@
       <label class="field">
         <span class="field-label">Board / Firmware</span>
         <select id="board">
-          <option value="twatch-s3-plus" data-version="1.0.7.37">
-            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.7.37
+          <option value="twatch-s3-plus" data-version="1.0.7.38">
+            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.7.38
           </option>
           <option value="heltec-wireless-paper" data-version="v4.35p - v4.35p.09.01">
             Heltec Wireless Paper — MeshCom v4.35p - v4.35p.09.01
@@ -185,7 +185,7 @@
     </section>
 
     <section class="card" data-fw="twatch-s3-plus" hidden>
-      <h2>Diese Firmware: MeshCom Watch v1.0.7.37<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
+      <h2>Diese Firmware: MeshCom Watch v1.0.7.38<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
       <p class="muted">Stand 2026-12-28 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
 
       <p style="margin-top:12px">Die MeshCom Watch macht aus der LilyGo T-Watch eine tragbare MeshCom-Station
@@ -280,6 +280,8 @@
 
       <p class="muted" style="margin-top:18px"><b>🆕&nbsp;Zuletzt dazugekommen</b></p>
       <ul class="changelog">
+        <li>⚡&nbsp;<b>Netzfrequenz unterwegs</b> – ist der eigene Broker nicht erreichbar, fragt die Uhr immer seltener nach
+            und verbindet sich zurück im Heimnetz sofort wieder (1.0.7.38).</li>
         <li>🛰️&nbsp;<b>Schneller GPS-Fix</b> – die Uhr holt die Bahndaten für den GPS-Empfänger wieder zuverlässig jeden Tag und
             zeigt an, wenn sie überfällig sind. Betrifft Uhren mit AssistNow-Zugang (1.0.7.37).</li>
         <li>🥂&nbsp;<b>Silvester- und Neujahrskarte</b> – ab 27. Dezember wünscht der SENDEN-Schirm einen guten Rutsch, ab
@@ -555,6 +557,8 @@
         <summary><span class="fold-head"><b>🗓️ Versionsgeschichte</b>
           <span class="fold-teaser">Was seit 1.0.4.40 dazukam – für alle, die per Update nachziehen</span></span></summary>
         <ul class="changelog verlauf">
+          <li><b>1.0.7.38</b> – Netzfrequenz: längere Pausen, solange der eigene Broker nicht erreichbar ist; <code>--gps</code>
+              zeigt bei Versuchen ohne Fix, wie lange der Empfänger wirklich gesucht hat.</li>
           <li><b>1.0.7.37</b> – GPS-Bahndaten (AssistNow) werden wieder täglich geholt; <code>--info</code> und die Webseite der
               Uhr zeigen, wenn sie überfällig sind.</li>
           <li><b>1.0.7.36</b> – Silvester- und Neujahrskarte, neue Emojis 🥂🍾🎆🎇🎉🎊🍀 (157 Emojis, 33 Flaggen); als
@@ -902,7 +906,7 @@
       <a href="https://github.com/icssw-org/MeshCom-Firmware" target="_blank" rel="noopener">MeshCom</a>
       (<a href="https://icssw.org" target="_blank" rel="noopener">icssw.org</a>)
     </p>
-    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-28 12:17 (CET)</p>
+    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-28 16:56 (CET)</p>
   </footer>
 
   <script src="app.js?v=20261115"></script>

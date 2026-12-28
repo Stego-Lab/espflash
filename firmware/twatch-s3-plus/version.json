@@ -1,4 +1,4 @@
 {
-  "version": "1.0.7.37",
-  "notes": "GPS-Bahndaten (AssistNow) werden wieder täglich geholt, überfällige Daten sind in --info und auf der Webseite der Uhr sichtbar"
+  "version": "1.0.7.38",
+  "notes": "1.0.7.38: Netzfrequenz fragt unterwegs seltener nach dem eigenen Broker und verbindet sich im Heimnetz sofort wieder; --gps zeigt bei Versuchen ohne Fix die echte Suchzeit."
 }
