@@ -1,4 +1,4 @@
 {
-  "version": "1.0.7.35",
-  "notes": "Mehrere Wecker zur selben Minute klingeln nacheinander und schlummern einzeln, beim Senden kann man weiterschreiben, Vibrations-Kachel folgt --vib, --help vollstaendig"
+  "version": "1.0.7.36",
+  "notes": "Silvester- und Neujahrskarte am SENDEN-Schirm (wechselt um Mitternacht), sieben neue Emojis, als Gateway meldet die Uhr auch ihren Empfangspegel"
 }

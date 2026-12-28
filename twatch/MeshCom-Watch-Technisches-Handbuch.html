@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.7.35</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.7.36</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -189,9 +189,9 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.7.35</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.36</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>27.12.2026</td></tr>
+    <tr><td>Stand</td><td>28.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -203,7 +203,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.35</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.36</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -3302,6 +3302,18 @@ von selbst hintereinander gelegt. Mit echter Gleichzeitigkeit fällt
 diese unsichtbare Absicherung weg — und ein Fehler, der jahrelang
 unentdeckt schlief, wurde in 3 von 12 Starts zum Neustart. Diese
 Geschichte steht in Kapitel 7 (SPI).</p>
+<p><strong>Auch der I²C-Bus ist geteilt (Stand 1.0.7.36,
+W-THR-15).</strong> Die Befreiung eines hängenden Hauptbusses
+(<code>CR_Power_I2cBefreien()</code>, ebenso <code>--i2cpegel</code>)
+baut ihn mit <code>Wire.end()</code> ab. Startet in diesem Moment ein
+Ton, spricht der Wiedergabe-Task den AXP2101 auf dem abgebauten Bus an;
+im Core 4.0.0 bleibt dabei der Wire-Mutex belegt,
+<code>Wire.begin()</code> wartet ewig und der Schleifenwächter startet
+die Uhr neu. Nur vorher zu fragen, ob ein Ton läuft, reicht nicht. Die
+Befreiung belegt darum das Belegt-Merkmal des Tons für ihre ganze Dauer
+selbst (<code>CR_I2cTonSperre</code>). Töne aus dieser Zeit warten in
+der Warteschlange (drei Plätze), <code>CR_Audio_Loop()</code> spielt sie
+danach.</p>
 <p><strong>Ein zu schneller Hauptablauf schadet auch.</strong> Nach der
 Korrektur lief er ungebremst mit 1000–4000 Hz und kostete den
 Anzeige-Task 126 Aussetzer in 29 Sekunden. Warum das so ist und was
@@ -4542,19 +4554,26 @@ oder den Langdruck auf eine Textkarte. <code>static_assert</code> in
 <code>test_sendekartenregel</code> nageln Kennungen und Folge als Zahl
 fest. Die Logzeilen „Frist Karte N …“ nennen seitdem den
 <strong>Platz</strong> in der Liste
-(<code>CR_SendeKarten_Platz(idx, s_weihnachtDa) + 1</code>), die
-Ping-Logs „Ping-Karte“.</p>
-<p><strong>Weihnachtskarte (seit 1.0.7.27, 261224-xms, E-110).</strong>
-Kennung 11, Platz zwischen Gruß und TEST, sichtbar nur im Dezember bei
-gestellter Uhr. <code>cr_quickreply_weihnacht_auffrischen()</code>
-entscheidet das bei jedem Betreten, setzt alle Karten neu (ohne die
-Karte rücken TEST und Ping auf) und würfelt einmal
-(<code>esp_random()</code>). Der Text kommt aus
-<code>CR_WeihnachtRegel_Zeile()</code> (Host-Suite
-<code>test_weihnachtregel</code>): derselbe Wurf ergibt denselben Text,
+(<code>CR_SendeKarten_Platz(idx, s_fest != CR_FEST_KEINES) + 1</code>),
+die Ping-Logs „Ping-Karte“.</p>
+<p><strong>Festkarte (seit 1.0.7.27, 261224-xms, E-110; Jahreswechsel
+seit 1.0.7.36, E-116).</strong> Kennung 11, Platz zwischen Gruß und
+TEST, nur bei gestellter Uhr. Das Fest folgt dem Ortsdatum
+(<code>CR_Festkarte_Fest()</code>): 1.–26.12. Weihnachten, 27.–31.12.
+Silvester, 1.–6.1. Neujahr.
+<code>cr_quickreply_fest_auffrischen()</code> entscheidet das bei jedem
+Betreten, setzt alle Karten neu (ohne die Karte rücken TEST und Ping
+auf) und würfelt einmal (<code>esp_random()</code>). Der Text kommt aus
+<code>CR_Festkarte_Zeile()</code> (Host-Suite
+<code>test_festkarteregel</code>): derselbe Wurf ergibt denselben Text,
 damit Karte und Funkspruch gleich sind. Verschiedene Emojis füllen bis
-höchstens 159 Byte auf (Puffer 160); elf stehen zur Wahl (🦌 seit
-1.0.7.30).</p>
+höchstens 159 Byte auf (Puffer 160); elf stehen je Fest zur Wahl; zum
+Jahreswechsel steht 🥂 immer vorn und 🍾 immer als erstes am Ende.
+Wechselt das Fest bei offenem Schirm (Mitternacht), zieht
+<code>cr_quickreply_fest_wechsel()</code> die Karte im Takt der
+Gruß-Karte nach, aber nicht während Frist, Aussendung oder Hinweis.
+Erscheinen und Verschwinden verschieben die Liste und warten auf das
+nächste Betreten.</p>
 <p>Den Wortlaut der Gruß-Karte baut <code>CR_GrussRegel.h</code>
 (<code>CR_GrussRegel_Zeile()</code>, Host-Suite
 <code>test_grussregel</code>): Gruß nach Ortsstunde mit den Grenzen
@@ -5000,7 +5019,7 @@ auf völlig verschiedene Weise erzeugt und eingebunden.</p>
 <tr>
 <td><strong>Emoji-Bildschrift</strong></td>
 <td><code>src/CR_EmojiData.cpp</code></td>
-<td>183 Bilder (150 Emojis, 33 Flaggen)</td>
+<td>190 Bilder (157 Emojis, 33 Flaggen)</td>
 <td>farbige Emojis im Funkverkehr</td>
 </tr>
 </tbody>
@@ -5171,8 +5190,8 @@ sondern ein Bild.</p>
 <tbody>
 <tr>
 <td>Zeichenvorrat</td>
-<td><strong>183</strong> Bilder: 150 Emojis und 33 Flaggen
-(<code>CR_EmojiData.cpp</code>, Stand 1.0.7.35); die ZWJ-Folgen 🧑‍🎄 🐦‍⬛ 🐦‍🔥
+<td><strong>190</strong> Bilder: 157 Emojis und 33 Flaggen
+(<code>CR_EmojiData.cpp</code>, Stand 1.0.7.36); die ZWJ-Folgen 🧑‍🎄 🐦‍⬛ 🐦‍🔥
 liegen wie die Flaggen auf Privatgebrauchs-Codepunkten (U+F0300–U+F0302,
 Tabelle <code>cr_emoji_zwj_folgen[]</code> in
 <code>CR_Emoji.cpp</code>)</td>
@@ -5458,6 +5477,13 @@ selbst <code>hostByName()</code>. Wer einem Client einen Namen statt
 einer Adresse gibt, blockiert, ohne es im eigenen Code zu sehen. MQTT
 bekommt deshalb seit 1.0.6.57 eine aufgelöste Adresse
 (<code>client.setServer(IPAddress, port)</code>).</p>
+<p><strong>Auch das Abmelden schreibt (Stand 1.0.7.36,
+W-BLK-07).</strong> <code>client.disconnect()</code> sendet ein
+DISCONNECT-Paket und wartete beim Ausschalten von MQTT bei totem Netz
+bis 10 s. Der Modulschalter ruft darum <code>WZ_MQTT_Trennen()</code>:
+abgemeldet wird nur bei bestehender Verbindung und schreibbarem Socket
+(<code>CR_MqttSchreibRegel_Trennen()</code>), sonst wird nur der Socket
+geschlossen.</p>
 <p><strong>Was bleibt:</strong> Ein <code>client.connect()</code> zum
 MQTT-Broker wartet bis etwa 1,7 s (700 ms TCP, 1 s auf die Antwort des
 Brokers). Er läuft höchstens einmal je Durchlauf und nach einer
@@ -6703,6 +6729,16 @@ Gruppe <code>Nachbarzahl,RSSI,SNR;</code> an die Nutzlast, RSSI ohne
 Vorzeichen. Die Uhr tut das, solange die Nutzlast danach höchstens 106
 Zeichen hat; die Nachbarzahl ist die Zahl ihrer direkt gehörten
 Stationen.</p>
+<p><strong>HEY als Gateway (seit 1.0.7.36).</strong> Einen über Funk
+gehörten HEY lädt die Uhr mit derselben Gruppe und ihrem Rufzeichen am
+Ende des Pfads hoch (<code>CR_MeshCom_BuildHeyUpload()</code>),
+Hop-Zähler und Kennungen im Schwanz bleiben, die Prüfsumme ist neu.
+Passt die Gruppe nicht, geht der Rahmen unverändert. Das Server-Bit hält
+nur beim HEY nicht vom Hochladen ab (<code>CR_GwUp_DarfHoch()</code>);
+was die Uhr selbst aus dem Server gefunkt hat, geht nie wieder hoch. Der
+Nachbarschaftsbericht (<code>@</code> an <code>HN</code>) ist kein HEY
+und geht nie zum Server
+(<code>CR_MeshCom_IstNachbarbericht()</code>).</p>
 <h2 id="der-positionsteil">18.7 Der Positionsteil</h2>
 <p>Bei Typ <code>!</code> ist der Nutztext kein Freitext, sondern ein
 festes Format:</p>
