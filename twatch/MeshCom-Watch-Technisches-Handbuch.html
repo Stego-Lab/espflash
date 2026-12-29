@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.7.40</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.7.42</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -189,7 +189,7 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.7.40</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.42</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
     <tr><td>Stand</td><td>29.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
@@ -203,7 +203,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.40</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.42</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -691,6 +691,10 @@ Server-Schema</a></li>
 voraussetzt</a></li>
 <li><a href="#herkunftsprüfung-für-schreibende-anfragen-seit-1.0.6.5" id="toc-herkunftsprüfung-für-schreibende-anfragen-seit-1.0.6.5">23.6
 Herkunftsprüfung für schreibende Anfragen (seit 1.0.6.5)</a></li>
+<li><a href="#zwei-unterschriften-am-abbild-seit-1.0.7.41" id="toc-zwei-unterschriften-am-abbild-seit-1.0.7.41">23.7 Zwei
+Unterschriften am Abbild (seit 1.0.7.41)</a></li>
+<li><a href="#prüfsummen-der-bau-pakete-seit-1.0.7.41" id="toc-prüfsummen-der-bau-pakete-seit-1.0.7.41">23.8 Prüfsummen der
+Bau-Pakete (seit 1.0.7.41)</a></li>
 </ul></li>
 <li><a href="#der-akku-was-gemessen-ist-und-was-nicht" id="toc-der-akku-was-gemessen-ist-und-was-nicht">24 Der Akku: was
 gemessen ist — und was nicht</a>
@@ -10250,6 +10254,107 @@ dem Antwort-Handler. Damit das funktioniert, müssen <code>Origin</code>
 und <code>Referer</code> per <code>collectHeaders()</code> gesammelt
 werden; ohne diesen Aufruf liefert der WebServer die Kopfzeilen leer
 zurück, und die Prüfung ließe alles durch.</p>
+<h2 id="zwei-unterschriften-am-abbild-seit-1.0.7.41">23.7 Zwei
+Unterschriften am Abbild (seit 1.0.7.41)</h2>
+<p>Die Uhr spielt per Funk nur ein, was mit einem eingebauten Schlüssel
+unterschrieben ist, und zwar doppelt: mit ECDSA P-256 und mit ML-DSA-65.
+Warum zwei, steht in E-120; die Regel selbst stammt aus E-72.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Teil der Datei</th>
+<th>Länge</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abbild</td>
+<td>L</td>
+<td><code>firmware.bin</code>, unverändert</td>
+</tr>
+<tr>
+<td>ML-DSA-Block</td>
+<td>3328</td>
+<td><code>MCWSIGQ1</code>, Fassung, L, Unterschrift über L und SHA-512
+des Abbilds</td>
+</tr>
+<tr>
+<td>Anhang</td>
+<td>128</td>
+<td><code>MCWSIG01</code>, Fassung, L + 3328, ECDSA-Unterschrift über
+Abbild und Block</td>
+</tr>
+</tbody>
+</table>
+<p>Beim Hochladen aus dem Browser kennt die Uhr die Dateigröße nicht.
+Sie hält deshalb immer die letzten 3456 Byte zurück und schreibt nur,
+was sicher zum Abbild gehört. Erst wenn alles da ist, fällt das Urteil,
+und nur an einer Stelle (<code>cr_ota_abschliessen()</code>) wird
+aktiviert. Bei einer Ablehnung bleibt die laufende Firmware die einzige
+startfähige.</p>
+<table>
+<thead>
+<tr>
+<th>Urteil</th>
+<th>Release-Abbild</th>
+<th>Entwicklerabbild</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>beide gültig, derselbe Name</td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>nicht signiert</td>
+<td>nein</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>nur ECDSA gültig, kein Block</td>
+<td>nein</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>falsch, beschädigt, Länge passt nicht</td>
+<td>nein</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>kein Speicher zum Rechnen</td>
+<td>nein</td>
+<td>nein</td>
+</tr>
+</tbody>
+</table>
+<p>Ohne eingebauten Schlüssel verlangt auch das Release-Abbild nichts.
+<code>--info</code> nennt bei den Selbsttests „OtaSig”: Beim Start
+rechnet die Uhr einen festen Vektor nach, je Verfahren eine gültige
+Unterschrift und zwei, die sie ablehnen muss (465 ms bei 240 MHz).</p>
+<p>Per Kabel geht weiterhin alles. Ein Schutz gegen das Zurückspielen
+eines älteren, gültig signierten Abbilds ist die Unterschrift nicht.</p>
+<h2 id="prüfsummen-der-bau-pakete-seit-1.0.7.41">23.8 Prüfsummen der
+Bau-Pakete (seit 1.0.7.41)</h2>
+<p>Eine Unterschrift sagt nur, dass das Abbild von diesem Rechner kommt.
+Steckt der Schadcode in einem Paket, aus dem es gebaut wurde, wird er
+mit unterschrieben. <code>tools/pakete_pruefen.py</code> vergleicht
+deshalb Plattform, Werkzeugkette, Bibliotheken und das Python von
+PlatformIO (rund 78 000 Dateien, etwa 5 s) mit
+<code>tools/pakete.sha256.json</code>. <code>ota_release.sh</code> ruft
+es vor den Host-Tests und nach dem Bau auf und bricht bei jeder
+Abweichung ab.</p>
+<p>⚠️ Nach einem gewollten Update der Plattform oder einer Bibliothek:
+<code>tools/pakete_pruefen.py erfassen --neu</code>, die genannten
+Änderungen lesen, die Liste mit einchecken. Das <code>penv</code> teilen
+sich alle PlatformIO-Projekte auf dem Rechner, auch deren Updates
+schlagen hier an.</p>
 <h1 id="der-akku-was-gemessen-ist-und-was-nicht">24 Der Akku: was
 gemessen ist — und was nicht</h1>
 <p>Die Akkulaufzeit ist ein erklärtes Projektziel. Dieses Kapitel sagt,

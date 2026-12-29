@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.7.40</title>
+  <title>MeshCom Watch — Handbuch 1.0.7.42</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -185,7 +185,7 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.7.40</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.42</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
     <tr><td>Stand</td><td>29.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
@@ -199,7 +199,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.7.40</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.7.42</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -318,12 +318,14 @@ Aussendungen</a>
 Abbild zuerst setzen</a></li>
 <li><a href="#die-update-adresse" id="toc-die-update-adresse"><span class="toc-section-number">8.3</span> Die Update-Adresse</a></li>
 <li><a href="#versionsprüfung" id="toc-versionsprüfung"><span class="toc-section-number">8.4</span> Versionsprüfung</a></li>
-<li><a href="#über-usb" id="toc-über-usb"><span class="toc-section-number">8.5</span> Über USB</a></li>
-<li><a href="#einmal-per-kabel-der-meldungsspeicher-seit-1.0.3.123" id="toc-einmal-per-kabel-der-meldungsspeicher-seit-1.0.3.123"><span class="toc-section-number">8.6</span> Einmal per Kabel: der
+<li><a href="#nur-unterschriebene-updates-seit-1.0.7.42" id="toc-nur-unterschriebene-updates-seit-1.0.7.42"><span class="toc-section-number">8.5</span> Nur unterschriebene Updates (seit
+1.0.7.42)</a></li>
+<li><a href="#über-usb" id="toc-über-usb"><span class="toc-section-number">8.6</span> Über USB</a></li>
+<li><a href="#einmal-per-kabel-der-meldungsspeicher-seit-1.0.3.123" id="toc-einmal-per-kabel-der-meldungsspeicher-seit-1.0.3.123"><span class="toc-section-number">8.7</span> Einmal per Kabel: der
 Meldungsspeicher (seit 1.0.3.123)</a></li>
-<li><a href="#einstellungen-sichern-und-wiederherstellen-seit-1.0.3.125-text-seit-1.0.3.132" id="toc-einstellungen-sichern-und-wiederherstellen-seit-1.0.3.125-text-seit-1.0.3.132"><span class="toc-section-number">8.7</span> Einstellungen sichern und
+<li><a href="#einstellungen-sichern-und-wiederherstellen-seit-1.0.3.125-text-seit-1.0.3.132" id="toc-einstellungen-sichern-und-wiederherstellen-seit-1.0.3.125-text-seit-1.0.3.132"><span class="toc-section-number">8.8</span> Einstellungen sichern und
 wiederherstellen (seit 1.0.3.125, Text seit 1.0.3.132)</a></li>
-<li><a href="#ablauf-nach-dem-browser-flashen-sichern-flashen-wiederherstellen-seit-1.0.4.13" id="toc-ablauf-nach-dem-browser-flashen-sichern-flashen-wiederherstellen-seit-1.0.4.13"><span class="toc-section-number">8.8</span> Ablauf nach dem Browser-Flashen:
+<li><a href="#ablauf-nach-dem-browser-flashen-sichern-flashen-wiederherstellen-seit-1.0.4.13" id="toc-ablauf-nach-dem-browser-flashen-sichern-flashen-wiederherstellen-seit-1.0.4.13"><span class="toc-section-number">8.9</span> Ablauf nach dem Browser-Flashen:
 sichern, flashen, wiederherstellen (seit 1.0.4.13)</a></li>
 </ul></li>
 <li><a href="#akku-und-laufzeit" id="toc-akku-und-laufzeit"><span class="toc-section-number">9</span> Akku und Laufzeit</a>
@@ -433,7 +435,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.7.40) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.7.42) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -3964,10 +3966,56 @@ bereitliegt, und zeigt das Ergebnis an.</p>
 (<code>CR_VERSION</code>), nicht die des Ursprungsprojekts. Der Grund
 steht im Anhang — es ist die Geschichte eines Fehlers, der zweimal einen
 Tag Arbeit gekostet hat.</p>
-<h2 data-number="8.5" id="über-usb"><span class="header-section-number">8.5</span> Über USB</h2>
+<h2 data-number="8.5" id="nur-unterschriebene-updates-seit-1.0.7.42"><span class="header-section-number">8.5</span> Nur unterschriebene Updates
+(seit 1.0.7.42)</h2>
+<p>Jedes Update vom Projekt-Server trägt zwei digitale Unterschriften.
+Ab 1.0.7.42 spielt die Uhr über Funk nur noch ein, was damit
+unterschrieben ist. Das gilt für den Update-Schirm, die App und das
+Hochladen im Browser. Zu tun ist dafür nichts.</p>
+<p>Lehnt die Uhr eine Datei ab, läuft die bisherige Firmware unverändert
+weiter, und der Update-Schirm nennt den Grund:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Meldung</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abbild ist nicht signiert</td>
+<td>Datei ohne Unterschrift: ein älteres, ein selbst gebautes oder ein
+unvollständig geladenes Abbild</td>
+</tr>
+<tr>
+<td>nur einfach signiert, ML-DSA fehlt</td>
+<td>Die zweite Unterschrift fehlt</td>
+</tr>
+<tr>
+<td>Signatur ungueltig oder Abbild veraendert</td>
+<td>Datei verändert oder von jemand anderem unterschrieben</td>
+</tr>
+<tr>
+<td>Signatur-Anhang beschaedigt, Signatur passt nicht zur
+Dateilaenge</td>
+<td>Datei beschädigt, bitte noch einmal laden</td>
+</tr>
+<tr>
+<td>zu wenig Speicher zum Pruefen der Signatur</td>
+<td>Uhr neu starten und noch einmal versuchen</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Per Kabel geht weiterhin jedes Abbild</strong>, auch ein
+älteres oder selbst gebautes.</p>
+<h2 data-number="8.6" id="über-usb"><span class="header-section-number">8.6</span> Über USB</h2>
 <p>Der zuverlässigste Weg bleibt das Kabel. Vorgehen wie bei der
 Erstinbetriebnahme.</p>
-<h2 data-number="8.6" id="einmal-per-kabel-der-meldungsspeicher-seit-1.0.3.123"><span class="header-section-number">8.6</span> Einmal per Kabel: der
+<h2 data-number="8.7" id="einmal-per-kabel-der-meldungsspeicher-seit-1.0.3.123"><span class="header-section-number">8.7</span> Einmal per Kabel: der
 Meldungsspeicher (seit 1.0.3.123)</h2>
 <p>Seit 1.0.3.123 speichert die Uhr jede Meldung <strong>sofort beim
 Eintreffen</strong> in einem eigenen Bereich des Flash-Speichers (256
@@ -3983,7 +4031,7 @@ auch ohne Kabel: Der Meldungsschirm blendet nach dem Start einmal den
 Hinweis „Nur 30 Meldungen bleiben gesichert. Einmal per Kabel flashen”
 ein, und <code>--info</code> nennt die Lage in der Zeile
 „Meldungsspeicher”.</p>
-<h2 data-number="8.7" id="einstellungen-sichern-und-wiederherstellen-seit-1.0.3.125-text-seit-1.0.3.132"><span class="header-section-number">8.7</span> Einstellungen sichern und
+<h2 data-number="8.8" id="einstellungen-sichern-und-wiederherstellen-seit-1.0.3.125-text-seit-1.0.3.132"><span class="header-section-number">8.8</span> Einstellungen sichern und
 wiederherstellen (seit 1.0.3.125, Text seit 1.0.3.132)</h2>
 <p>Unten auf der Seite <strong>Einstellungen</strong> gibt es den
 Abschnitt <strong>Sicherung</strong>: „Sicherung herunterladen” liefert
@@ -4058,7 +4106,7 @@ kommt automatisch 10 s nach der letzten Zeile, statt den Block bei der
 ersten Kennwortzeile abzureißen. <code>--importSET</code> bleibt der
 Komfortweg — er zählt die Zeilen mit und meldet am Ende einen
 Bericht.</p>
-<h2 data-number="8.8" id="ablauf-nach-dem-browser-flashen-sichern-flashen-wiederherstellen-seit-1.0.4.13"><span class="header-section-number">8.8</span> Ablauf nach dem
+<h2 data-number="8.9" id="ablauf-nach-dem-browser-flashen-sichern-flashen-wiederherstellen-seit-1.0.4.13"><span class="header-section-number">8.9</span> Ablauf nach dem
 Browser-Flashen: sichern, flashen, wiederherstellen (seit 1.0.4.13)</h2>
 <p>Seit dem Flasher-Stand vom 7. September 2026 bleibt der
 Einstellungsspeicher beim Browser-Flash erhalten: Der Flasher schreibt
@@ -4771,7 +4819,7 @@ ob das Netz die Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.7.40 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.7.42 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>
