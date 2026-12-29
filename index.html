@@ -51,7 +51,7 @@
     <!-- weihnachten: Grusskarte, nur mit html.xmas sichtbar -->
     <section class="gruss">
       <h2>🥂 Guten Rutsch ins neue Jahr</h2>
-      <p>MeshCom Watch 1.0.7.38 wünscht über Funk einen guten Rutsch: Auf dem SENDEN-Schirm wartet eine
+      <p>MeshCom Watch 1.0.7.40 wünscht über Funk einen guten Rutsch: Auf dem SENDEN-Schirm wartet eine
         Silvesterkarte mit deinem Locator, um Mitternacht wird daraus „Prosit Neujahr“ 🥂🍾🎆🎇🎉🎊🍀🐷. Einspielen über die Luft: Update-Schirm öffnen, grünen Knopf
         antippen.</p>
       <p>Prosit Neujahr und 73 de Christian, OE3LCR</p>
@@ -73,8 +73,8 @@
       <label class="field">
         <span class="field-label">Board / Firmware</span>
         <select id="board">
-          <option value="twatch-s3-plus" data-version="1.0.7.38">
-            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.7.38
+          <option value="twatch-s3-plus" data-version="1.0.7.40">
+            LilyGo T-Watch-S3-Plus &amp; T-Watch-S3 — MeshCom Watch v1.0.7.40
           </option>
           <option value="heltec-wireless-paper" data-version="v4.35p - v4.35p.09.01">
             Heltec Wireless Paper — MeshCom v4.35p - v4.35p.09.01
@@ -185,8 +185,8 @@
     </section>
 
     <section class="card" data-fw="twatch-s3-plus" hidden>
-      <h2>Diese Firmware: MeshCom Watch v1.0.7.38<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
-      <p class="muted">Stand 2026-12-28 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
+      <h2>Diese Firmware: MeshCom Watch v1.0.7.40<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
+      <p class="muted">Stand 2026-12-29 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
 
       <p style="margin-top:12px">Die MeshCom Watch macht aus der LilyGo T-Watch eine tragbare MeshCom-Station
         am Handgelenk: Meldungen über LoRa auf 433&nbsp;MHz senden und empfangen, die eigene Position baken,
@@ -280,6 +280,9 @@
 
       <p class="muted" style="margin-top:18px"><b>🆕&nbsp;Zuletzt dazugekommen</b></p>
       <ul class="changelog">
+        <li>✉️&nbsp;<b>300 Meldungen im Blick</b> – die Uhr hält jetzt die neuesten 300 statt 100 Meldungen bereit, und auf
+            ihrer Webseite reicht „Anzeige je Reiter“ von 10 bis 300. Die Seite lädt dabei deutlich schneller. Dazu das
+            Emoji 😩 (1.0.7.40).</li>
         <li>⚡&nbsp;<b>Netzfrequenz unterwegs</b> – ist der eigene Broker nicht erreichbar, fragt die Uhr immer seltener nach
             und verbindet sich zurück im Heimnetz sofort wieder (1.0.7.38).</li>
         <li>🛰️&nbsp;<b>Schneller GPS-Fix</b> – die Uhr holt die Bahndaten für den GPS-Empfänger wieder zuverlässig jeden Tag und
@@ -363,7 +366,7 @@
 
       <details class="fold">
         <summary><span class="fold-head"><b>✉️ Meldungen</b>
-          <span class="fold-teaser">Übersicht nach Gruppen · Schreiben mit T9 · 150 Emojis und 33 Flaggen · Ton je Gruppe</span></span></summary>
+          <span class="fold-teaser">Übersicht nach Gruppen · Schreiben mit T9 · 158 Emojis und 33 Flaggen · Ton je Gruppe</span></span></summary>
         <ul class="changelog">
           <li><b>Übersicht nach Ebenen</b> – farbige Felder für <b>ALL</b>, <b>DM</b> und bis zu sechs
               eigene Gruppen (<code>--setgrc</code>): volle Farbe = Ungelesenes, hell = nichts Neues,
@@ -396,7 +399,7 @@
           <li><b>Gelesen und gelöscht</b> – „Alle als gelesen“ auf der Webseite, die Uhr zieht sofort
               mit. Ein Langdruck auf ein Feld der Übersicht bietet „Alle löschen“ und „Nur gelesene
               löschen“.</li>
-          <li><b>Emojis, Flaggen und Schrift</b> – 150 Emojis und 33 Länderflaggen 🇦🇹🇩🇪🇨🇭 als Bildschrift;
+          <li><b>Emojis, Flaggen und Schrift</b> – 158 Emojis und 33 Länderflaggen 🇦🇹🇩🇪🇨🇭 als Bildschrift;
               die Schrift deckt neben Deutsch auch die Sprachen der Nachbarländer ab (ę ż ć ś ń …).</li>
           <li><b>Ton je Ebene</b> – ALL, DM und jede Gruppe einzeln auf <b>laut</b>, <b>leise</b> (kein
               Ton, Vibration und Schirm bleiben) oder <b>stumm</b> (nichts, der Schirm bleibt dunkel).
@@ -557,6 +560,8 @@
         <summary><span class="fold-head"><b>🗓️ Versionsgeschichte</b>
           <span class="fold-teaser">Was seit 1.0.4.40 dazukam – für alle, die per Update nachziehen</span></span></summary>
         <ul class="changelog verlauf">
+          <li><b>1.0.7.40</b> – 300 statt 100 Meldungen auf Uhr und Webseite, „Anzeige je Reiter“ mit den Stufen 10, 20,
+              30, 50, 100, 150, 200 und 300, schnellere Meldungsseite, neues Emoji 😩 (158 Emojis, 33 Flaggen).</li>
           <li><b>1.0.7.38</b> – Netzfrequenz: längere Pausen, solange der eigene Broker nicht erreichbar ist; <code>--gps</code>
               zeigt bei Versuchen ohne Fix, wie lange der Empfänger wirklich gesucht hat.</li>
           <li><b>1.0.7.37</b> – GPS-Bahndaten (AssistNow) werden wieder täglich geholt; <code>--info</code> und die Webseite der
@@ -906,7 +911,7 @@
       <a href="https://github.com/icssw-org/MeshCom-Firmware" target="_blank" rel="noopener">MeshCom</a>
       (<a href="https://icssw.org" target="_blank" rel="noopener">icssw.org</a>)
     </p>
-    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-28 16:56 (CET)</p>
+    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-29 13:53 (CET)</p>
   </footer>
 
   <script src="app.js?v=20261115"></script>

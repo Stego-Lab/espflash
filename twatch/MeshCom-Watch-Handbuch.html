@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.7.38</title>
+  <title>MeshCom Watch — Handbuch 1.0.7.40</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -185,9 +185,9 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.7.38</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.40</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>28.12.2026</td></tr>
+    <tr><td>Stand</td><td>29.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -199,7 +199,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.7.38</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.7.40</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -433,7 +433,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.7.38) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.7.40) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -1210,10 +1210,13 @@ der Ton-Knopf der Webseite (siehe „Module”).</p>
 loeschen”</strong> räumt die Ebene komplett, <strong>„Nur gelesene
 loeschen”</strong> lässt Ungelesenes stehen. Bei <strong>ALL</strong>
 heißt „alle” wirklich alle: auch DM und alle Gruppen, die Tafel sagt es
-dazu. Gelöscht wird endgültig — auf der Uhr, in der Webseite und im
-Meldungsspeicher der Uhr; auch nach einem Neustart oder nach Stromlos
-kommen die Meldungen nicht zurück. Wer alles gelöscht hat, sieht danach
-eine leere Liste, keine Demo-Meldungen.</p>
+dazu. Gelöscht wird endgültig, was in der Liste steht (höchstens 300
+Meldungen) — auf der Uhr, in der Webseite und im Meldungsspeicher. Der
+Speicher hält aber bis zu 960 Meldungen. Was dort älter ist, wird nicht
+gelöscht, sondern läuft mit neuen Meldungen von selbst aus; nach einem
+Neustart rücken solche älteren Meldungen in die Liste nach. Wer alles
+gelöscht hat, sieht bis dahin eine leere Liste, keine
+Demo-Meldungen.</p>
 <p>Rechts neben dem Rufzeichen steht, <strong>wann</strong> die Meldung
 kam (seit 1.0.4.51): heute die Uhrzeit („20:30”), vom Vortag das Wort
 <strong>„gestern”</strong>, davor Wochentag und Datum — <strong>„Di
@@ -1270,7 +1273,7 @@ bei den Schirmen selbst. Man kann nicht ins Leere blättern.</p>
 <p>Systemtelegramme des Netzes werden ausgefiltert — sie kämen sonst im
 Fünfminutentakt, 288-mal am Tag, und würden sowohl die Liste als auch
 den Schlaf der Uhr stören.</p>
-<p><strong>Emojis und Flaggen:</strong> Meldungen zeigen 157 Emojis als
+<p><strong>Emojis und Flaggen:</strong> Meldungen zeigen 158 Emojis als
 kleine Bilder (Wetter, Stimmung, Seefahrt, Weihnachten …).
 Zusammengesetzte Emojis wie die Weihnachtsperson 🧑‍🎄 (Person +
 Christbaum, seit 1.0.6.31), die Krähe 🐦‍⬛ und den Phönix 🐦‍🔥 (seit
@@ -2913,10 +2916,13 @@ zuletzt reicht die Uhr ihn selbst weiter („TX”)</figcaption>
 </figure>
 <p>Die Seite <strong>Meldungen</strong> zeigt seit 1.0.4.95 je Reiter
 nur die <strong>10 neuesten</strong> Meldungen; über die Leiste „Anzeige
-je Reiter” lassen sich 20, 30, 50 oder 100 wählen (die Wahl steckt in
-der Adresse und überlebt die Selbstaktualisierung). Grund: Mit allen 100
-Zeilen brauchte die Seite 20 Sekunden, mit 10 Zeilen eine — und die Uhr
-rendert in dieser Zeit nichts anderes.</p>
+je Reiter” lassen sich 20, 30, 50, 100 und seit 1.0.7.40 auch 150, 200
+oder 300 wählen (die Wahl steckt in der Adresse und überlebt die
+Selbstaktualisierung). 300 sind alle Meldungen, die Uhr und Webseite
+bereithalten (bis 1.0.7.38 waren es 100). Je mehr Zeilen, desto länger
+lädt die Seite, und solange sie lädt, ist die Uhr damit beschäftigt.
+Deshalb ruht über 100 die Stufe ⏱; neue Meldungen holt die Seite
+trotzdem, aber nicht, während man weiter unten liest.</p>
 <p>Auf der Seite <strong>Status</strong> steht unter dem Akku-Wert seit
 1.0.4.52 eine Zeile <strong>Chip</strong> — die Chip-Temperatur des
 Ladereglers (AXP2101), nicht die Umgebungstemperatur. Ohne PMU-Sonde
@@ -2959,9 +2965,10 @@ wieder auf „aus” stellt.</td>
 <p>Die Seite <strong>Meldungen</strong> braucht die Stufe nicht: Sie
 erneuert sich von selbst, sobald eine neue Meldung auf der Uhr
 eingetroffen ist — auch bei ⏱ „aus”. Beides hält sich zurück, solange
-man gerade in ein Textfeld tippt: Ein halb geschriebener Meldungstext
-geht durch das Neuladen nicht verloren. Ein Browser-Reiter im
-Hintergrund fragt die Uhr nicht ab — das schont den Akku.</p>
+man gerade in ein Textfeld tippt oder bei mehr als 100 Zeilen weiter
+unten liest: Ein halb geschriebener Meldungstext geht durch das Neuladen
+nicht verloren. Ein Browser-Reiter im Hintergrund fragt die Uhr nicht ab
+— das schont den Akku.</p>
 <p><strong>Ebenen-Reiter (seit 1.0.4.41):</strong> Über der
 Meldungstabelle stehen dieselben Ebenen wie auf dem Meldungsschirm der
 Uhr — <strong>ALL</strong>, <strong>DM</strong> und jeder belegte
@@ -3964,17 +3971,18 @@ Erstinbetriebnahme.</p>
 Meldungsspeicher (seit 1.0.3.123)</h2>
 <p>Seit 1.0.3.123 speichert die Uhr jede Meldung <strong>sofort beim
 Eintreffen</strong> in einem eigenen Bereich des Flash-Speichers (256
-KB, Platz für über 1000 Meldungen samt Datum und Lesestand). Nach jedem
-Neustart, Update oder Stromlos sind die letzten 100 wieder da. Dafür
-braucht die Uhr <strong>einmal eine neue Aufteilung des
-Flash-Speichers</strong>, und die kommt nicht per OTA: einmal per
-USB-Kabel oder über den Browser-Flasher (craith.cloud/espflash) flashen.
-Wer nur per OTA aktualisiert, hat weiterhin die letzten 30 Meldungen —
-die Uhr meldet das beim Start im Log
-(<code>Partition &#39;msgs&#39; fehlt</code>). Seit 1.0.6.58 sagt sie es auch
-ohne Kabel: Der Meldungsschirm blendet nach dem Start einmal den Hinweis
-„Nur 30 Meldungen bleiben gesichert. Einmal per Kabel flashen” ein, und
-<code>--info</code> nennt die Lage in der Zeile „Meldungsspeicher”.</p>
+KB, Platz für 960 Meldungen samt Datum und Lesestand). Nach jedem
+Neustart, Update oder Stromlos sind die letzten 300 wieder da (bis
+1.0.7.38: 100). Dafür braucht die Uhr <strong>einmal eine neue
+Aufteilung des Flash-Speichers</strong>, und die kommt nicht per OTA:
+einmal per USB-Kabel oder über den Browser-Flasher
+(craith.cloud/espflash) flashen. Wer nur per OTA aktualisiert, hat
+weiterhin die letzten 30 Meldungen — die Uhr meldet das beim Start im
+Log (<code>Partition &#39;msgs&#39; fehlt</code>). Seit 1.0.6.58 sagt sie es
+auch ohne Kabel: Der Meldungsschirm blendet nach dem Start einmal den
+Hinweis „Nur 30 Meldungen bleiben gesichert. Einmal per Kabel flashen”
+ein, und <code>--info</code> nennt die Lage in der Zeile
+„Meldungsspeicher”.</p>
 <h2 data-number="8.7" id="einstellungen-sichern-und-wiederherstellen-seit-1.0.3.125-text-seit-1.0.3.132"><span class="header-section-number">8.7</span> Einstellungen sichern und
 wiederherstellen (seit 1.0.3.125, Text seit 1.0.3.132)</h2>
 <p>Unten auf der Seite <strong>Einstellungen</strong> gibt es den
@@ -4763,7 +4771,7 @@ ob das Netz die Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.7.38 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.7.40 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>
