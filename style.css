@@ -147,6 +147,12 @@ esp-web-install-button { display: inline-block; margin: 4px 0 18px; }
   border-color: var(--warn-border);
   color: var(--warn-text);
 }
+.alert-info {
+  margin-bottom: 14px;
+  background: #10243a;
+  border: 1px solid #2f6db5;
+  color: #cfe4ff;
+}
 .alert-error {
   background: var(--err-bg);
   border-color: var(--err-border);

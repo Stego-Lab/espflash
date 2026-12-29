@@ -76,9 +76,13 @@ const KNOWN_BOARDS = [
     flash: ["16MB"], psram: null, hwid: [55], bridge: "native USB / CH9102",
     photo: "img/lilygo-t3s3.jpg",
     hint: "ESP32-S3 · SX1262/SX1276 · 0,96″ OLED" },
+  { id: "t-watch-s3-plus", name: "Lilygo T-Watch S3 / S3 Plus", family: "ESP32-S3",
+    flash: ["16MB"], psram: true, hwid: [61], bridge: "native USB",
+    photo: "img/twatch-face-192.png",
+    hint: "ESP32-S3 (8 MB PSRAM) · SX1262 · Touch-Display 240×240 · GNSS (Plus)" },
   { id: "tbeam-1w", name: "Lilygo T-Beam 1W", family: "ESP32-S3",
     flash: ["16MB"], psram: true, hwid: [51], bridge: "native USB",
-    photo: "img/tbeam-1w.jpg",
+    photo: "img/lilygo-tbeam-1w.jpg",
     hint: "ESP32-S3 · 1-W-PA · GNSS" },
   { id: "tbeam-supreme", name: "Lilygo T-Beam Supreme", family: "ESP32-S3",
     flash: ["16MB"], psram: true, hwid: [47], bridge: "native USB",
@@ -253,7 +257,11 @@ let transport = null;
 let esploader = null;
 let connected = false;
 
-const logEl = $("adv-log");
+// Das Protokoll steht dort, wo gerade gearbeitet wird: beim Verbinden in Schritt 1,
+// beim Flashen in Schritt 2.
+const connLogEl = $("adv-connect-log");
+const flashLogEl = $("adv-log");
+let logEl = connLogEl;
 const term = {
   clean() {
     if (logEl) logEl.textContent = "";
@@ -276,7 +284,10 @@ const elOffsetSel = $("adv-offset");
 const elCustomOffset = $("adv-offset-custom");
 const elErase = $("adv-erase");
 const elInfo = $("adv-info");
-const elStatus = $("adv-status");
+const elStatus = $("adv-status"); // Schritt 2: Flashen
+const elConnStatus = $("adv-connect-status"); // Schritt 1: Verbinden (direkt unter dem Knopf)
+const elNext = $("adv-next");
+const elToConsole = $("adv-to-console");
 const elProg = $("adv-progress");
 const elProgBar = $("adv-progress-bar");
 
@@ -433,7 +444,7 @@ function showDetection(facts) {
 
 elConnect?.addEventListener("click", async () => {
   try {
-    setStatus(elStatus, "Port wählen…");
+    setStatus(elConnStatus, "Port wählen…");
     device = await navigator.serial.requestPort();
     transport = new Transport(device, false);
     // baudrate = Ziel-Rate für den Flash-Transfer (schnell). esptool-js synct
@@ -445,39 +456,41 @@ elConnect?.addEventListener("click", async () => {
       terminal: term,
     });
 
-    setStatus(elStatus, "Verbinde & erkenne Chip…");
+    setStatus(elConnStatus, "Verbinde & erkenne Chip… (der Bildschirm des Geräts wird jetzt dunkel)");
+    logEl = connLogEl;
     term.clean();
     const chipDesc = await esploader.main(); // erkennt Chip, startet Stub
 
-    setStatus(elStatus, "Lese Hardware-Daten…");
+    setStatus(elConnStatus, "Lese Hardware-Daten…");
     const facts = await readChipFacts(chipDesc);
     showDetection(facts);
 
     connected = true;
     setFlashEnabled(true);
+    if (elNext) elNext.hidden = false;
     const cand = matchCandidates({
       family: facts.family,
       flash: facts.flash,
       psram: facts.psram,
     });
     setStatus(
-      elStatus,
+      elConnStatus,
       cand.length === 1
-        ? `✓ Verbunden – ${cand[0].name} erkannt.`
+        ? `✓ Verbunden – ${cand[0].name} erkannt. Das Gerät wartet im Flash-Modus, sein Bildschirm ist dunkel. Weiter mit der Konsole oder mit Schritt 2.`
         : cand.length > 1
-        ? `✓ Verbunden – ${cand.length} mögliche Module. Konsole für eindeutige Erkennung.`
+        ? `✓ Verbunden – ${cand.length} mögliche Module, siehe unten. Das Gerät wartet im Flash-Modus, sein Bildschirm ist dunkel. Weiter mit der Konsole oder mit Schritt 2.`
         : "✓ Verbunden. Du kannst jetzt eine Datei flashen.",
       "ok"
     );
   } catch (e) {
-    setStatus(elStatus, "Fehler: " + (e?.message || e), "err");
+    setStatus(elConnStatus, "Fehler: " + (e?.message || e), "err");
     await cleanup();
   }
 });
 
 elDisconnect?.addEventListener("click", async () => {
   await stopAll();
-  setStatus(elStatus, "Gestoppt – Verbindung getrennt.");
+  setStatus(elConnStatus, "Gestoppt – Verbindung getrennt.");
 });
 
 async function cleanup() {
@@ -488,8 +501,9 @@ async function cleanup() {
   connected = false;
   setFlashEnabled(false);
   if (elProg) elProg.hidden = true;
-  if (elInfo) elInfo.hidden = true;
-  renderGallery([]);
+  if (elNext) elNext.hidden = true;
+  // Tabelle und Galerie bleiben stehen: Sie sind das Ergebnis des Auslesens, und die
+  // Konsole bestaetigt darin das Board. Das naechste Verbinden ueberschreibt sie.
   try {
     if (t) await t.disconnect();
   } catch (_) {}
@@ -521,6 +535,8 @@ elFlash?.addEventListener("click", async () => {
   try {
     if (elProg) elProg.hidden = false;
     setProgress(0);
+    logEl = flashLogEl;
+    term.clean();
     setStatus(elStatus, "Lese Datei…");
     const buf = await file.arrayBuffer();
     const data = u8ToBinaryString(new Uint8Array(buf));
@@ -564,6 +580,8 @@ const elConStart = $("adv-con-start");
 const elConStop = $("adv-con-stop");
 const elConClear = $("adv-con-clear");
 const elConInfo = $("adv-con-info");
+const elConSave = $("adv-con-save");
+const elConReboot = $("adv-con-reboot");
 const elBaud = $("adv-baud");
 const elConOut = $("adv-con-out");
 const elConStatus = $("adv-con-status");
@@ -588,6 +606,14 @@ function scanPanel(text) {
   }
 }
 
+// Galerie und Tabelle oben auf das eine bestätigte Board setzen
+function confirmBoard(board, beleg) {
+  renderGallery([board], { confirmed: true });
+  const dd = elInfo && !elInfo.hidden ? elInfo.querySelector("dd") : null;
+  if (dd)
+    dd.innerHTML = `eindeutig <b>${esc(board.name)}</b> · von der Firmware bestätigt (${esc(beleg)})`;
+}
+
 // MeshCom-„--info“ gibt die HWID in zwei Formaten aus:
 //   • Serial-Klartext: „…NODE 57 <Heltec Wireless Paper>…“ (HWID + Langname)
 //   • Phone/JSON:      „"HWID":57“
@@ -606,6 +632,16 @@ function scanHwid(text) {
     const jsonM = conBuf.match(/"?HWID"?\s*[:=]\s*"?(\d{1,3})/i);
     if (jsonM) hwid = parseInt(jsonM[1], 10);
   }
+  // Die MeshCom-Uhr nennt keine HWID, ihr „--info“ beginnt aber unverwechselbar mit
+  // „===== Firmware: 1.0.7.42 (Basis 42.0.3.1)“.
+  const watchM = conBuf.match(/=====\s*Firmware:\s*([\d.]+)\s*\(Basis /);
+  if (hwid == null && watchM) {
+    const watch = KNOWN_BOARDS.find((b) => b.id === "t-watch-s3-plus");
+    hwidFound = true;
+    setStatus(elConStatus, `✓ Eindeutig erkannt: ${watch.name} (MeshCom-Uhr ${watchM[1]})`, "ok");
+    confirmBoard(watch, `MeshCom-Uhr ${watchM[1]}`);
+    return;
+  }
   if (hwid == null) return;
 
   const board = BOARD_BY_HWID.get(hwid);
@@ -617,13 +653,7 @@ function scanHwid(text) {
       `✓ Eindeutig erkannt: ${board.name} (HWID ${hwid})`,
       "ok"
     );
-    // Galerie oben auf das eine bestätigte Board setzen
-    renderGallery([board], { confirmed: true });
-    if (elInfo && !elInfo.hidden) {
-      const dd = elInfo.querySelector("dd");
-      if (dd)
-        dd.innerHTML = `eindeutig <b>${esc(board.name)}</b> · von der Firmware bestätigt (HWID ${hwid})`;
-    }
+    confirmBoard(board, `HWID ${hwid}`);
   } else {
     setStatus(
       elConStatus,
@@ -637,6 +667,7 @@ function setConRunning(on) {
   conRunning = on;
   if (elConStart) elConStart.disabled = on;
   if (elConInfo) elConInfo.disabled = !on;
+  if (elConReboot) elConReboot.disabled = !on;
   // „Stoppen“ bleibt immer klickbar (siehe stopAll).
 }
 
@@ -652,6 +683,7 @@ function resetPanel() {
 
 elConClear?.addEventListener("click", () => {
   if (elConOut) elConOut.textContent = "";
+  setSaveEnabled();
   resetPanel();
 });
 
@@ -676,22 +708,48 @@ elConInfo?.addEventListener("click", async () => {
   await sendCmd("--info");
 });
 
-elConStart?.addEventListener("click", async () => {
-  if (connected) {
-    setStatus(
-      elConStatus,
-      "Bitte zuerst „Stoppen“ — der Port ist noch von der Auslese-/Flash-Session belegt.",
-      "err"
-    );
-    return;
+// Oeffnet conPort. Kommt der Port aus Schritt 1, hat das Stoppen das Geraet neu gestartet:
+// Boards mit eigenem USB verschwinden dabei kurz und melden sich neu an. Deshalb bis zu
+// 6 s lang erneut versuchen, auch mit dem neu angemeldeten Port desselben Geraets.
+async function connectConsole(baud, retry) {
+  const want = conPort.getInfo?.() || {};
+  const ende = Date.now() + (retry ? 6000 : 0);
+  for (;;) {
+    if (!conPort) throw new Error("gestoppt");
+    try {
+      conTransport = new Transport(conPort, false);
+      await conTransport.connect(baud);
+      return;
+    } catch (e) {
+      if (!conPort || Date.now() >= ende) throw e; // conPort leer = inzwischen gestoppt
+      setStatus(elConStatus, "Gerät startet neu, warte auf den Port…");
+      await sleep(400);
+      const same = (await navigator.serial.getPorts()).filter((p) => {
+        const i = p.getInfo?.() || {};
+        return i.usbVendorId === want.usbVendorId && i.usbProductId === want.usbProductId;
+      });
+      // Nur wechseln, wenn es eindeutig ist, sonst traefe es ein fremdes Geraet.
+      if (conPort && same.length === 1) conPort = same[0];
+    }
   }
+}
+
+// Ein Software-Neustart laesst die USB-Verbindung stehen: Der Mitschnitt laeuft ab der ersten
+// Zeile des Chips weiter (an der T-Watch gemessen, 29.12.2026).
+elConReboot?.addEventListener("click", async () => {
+  setStatus(elConStatus, "Neustart angefordert, die Verbindung bleibt bestehen…");
+  await sendCmd("--REBOOT");
+});
+
+// port: schon freigegebener Port aus Schritt 1; ohne ihn fragt der Browser nach.
+async function startConsole(port) {
+  if (conRunning || conPort) return;
   try {
     resetPanel();
-    setStatus(elConStatus, "Port wählen…");
-    conPort = await navigator.serial.requestPort();
-    conTransport = new Transport(conPort, false);
+    if (!port) setStatus(elConStatus, "Port wählen…");
+    conPort = port || (await navigator.serial.requestPort());
     const baud = parseInt(elBaud?.value || "115200", 10);
-    await conTransport.connect(baud);
+    await connectConsole(baud, !!port);
     await resetToApp(conTransport); // Board neu starten → App-Ausgabe
     setConRunning(true);
     setStatus(
@@ -710,6 +768,7 @@ elConStart?.addEventListener("click", async () => {
         const txt = dec.decode(chunk, { stream: true });
         elConOut.textContent += txt;
         elConOut.scrollTop = elConOut.scrollHeight;
+        setSaveEnabled();
         conBuf = (conBuf + txt).slice(-8000);
         scanPanel(txt);
         scanHwid(txt);
@@ -721,6 +780,48 @@ elConStart?.addEventListener("click", async () => {
   } finally {
     await conCleanup();
   }
+}
+
+// Ist Schritt 1 noch verbunden, wird dessen Port freigegeben und gleich weiterverwendet.
+let switching = false;
+async function openConsole() {
+  if (switching || conRunning) return;
+  switching = true;
+  let port = null;
+  try {
+    if (connected) {
+      port = device;
+      await stopAll();
+      setStatus(elConnStatus, "Ausgelesen – weiter in der Konsole (Schritt 3).", "ok");
+    }
+  } finally {
+    switching = false;
+  }
+  elConOut?.scrollIntoView({ behavior: "smooth", block: "center" });
+  await startConsole(port);
+}
+elConStart?.addEventListener("click", openConsole);
+elToConsole?.addEventListener("click", openConsole);
+
+// ── Konsolentext als Datei speichern ─────────────────────────────────────────
+// Der Text bleibt im Browser, gespeichert wird nur auf dem eigenen Rechner.
+function setSaveEnabled() {
+  if (elConSave) elConSave.disabled = !elConOut?.textContent;
+}
+elConSave?.addEventListener("click", () => {
+  const text = elConOut?.textContent || "";
+  if (!text) return;
+  const d = new Date();
+  const z = (n) => String(n).padStart(2, "0");
+  const name =
+    `konsole-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}` +
+    `-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.txt`;
+  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 elConStop?.addEventListener("click", async () => {

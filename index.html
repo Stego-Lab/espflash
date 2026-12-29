@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Zifferblatt der MeshCom Watch" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css?v=20261115" />
+  <link rel="stylesheet" href="style.css?v=20261229" />
   <!-- Weihnachtskleid, wirkt nur vom 1. Dezember bis 6. Jaenner -->
   <link rel="stylesheet" href="weihnachten.css?v=20261224" />
   <script src="weihnachten.js?v=20261224"></script>
@@ -327,8 +327,8 @@
         <li>✉️&nbsp;<b>300 Meldungen im Blick</b> – die Uhr hält jetzt die neuesten 300 statt 100 Meldungen bereit, und auf
             ihrer Webseite reicht „Anzeige je Reiter“ von 10 bis 300. Die Seite lädt dabei deutlich schneller. Dazu das
             Emoji 😩 (1.0.7.40).</li>
-        <li>⚡&nbsp;<b>Netzfrequenz unterwegs</b> – ist der eigene Broker nicht erreichbar, fragt die Uhr immer seltener nach
-            und verbindet sich zurück im Heimnetz sofort wieder (1.0.7.38).</li>
+        <li>⚡&nbsp;<b>Sparsamer unterwegs</b> – wer sich die 50 Hz des Stromnetzes auf die Uhr holt: Ist der eigene MQTT-Broker
+            nicht erreichbar, fragt sie immer seltener nach und verbindet sich zurück im Heimnetz sofort wieder (1.0.7.38).</li>
         <li>🛰️&nbsp;<b>Schneller GPS-Fix</b> – die Uhr holt die Bahndaten für den GPS-Empfänger wieder zuverlässig jeden Tag und
             zeigt an, wenn sie überfällig sind. Betrifft Uhren mit AssistNow-Zugang (1.0.7.37).</li>
         <li>🥂&nbsp;<b>Silvester- und Neujahrskarte</b> – ab 27. Dezember wünscht der SENDEN-Schirm einen guten Rutsch, ab
@@ -339,7 +339,7 @@
         <li>✍️&nbsp;<b>Weiterschreiben beim Senden</b> – wer während der Aussendung weitertippt, behält den neuen Text
             (1.0.7.35).</li>
         <li>💾&nbsp;<b>Vollständige Sicherung</b> – die Textsicherung enthält jetzt auch alle Wecker, Helligkeit und
-            Anzeigedauer, Vibration, GPS-Vorverstärker, die Netzfrequenz-Verbindung und das Aussehen des
+            Anzeigedauer, Vibration, GPS-Vorverstärker, die Verbindung zum eigenen MQTT-Broker und das Aussehen des
             Zifferblatts. Neu einzustellen sind danach nur Drehung, Achsen des Lagesensors, APRS-Schlüssel und
             AssistNow-Zugang (1.0.7.31).</li>
         <li>🎄&nbsp;<b>Weihnachtskarte</b> – im Dezember steht sie auf dem SENDEN-Schirm unter der Gruß-Karte:
@@ -350,9 +350,9 @@
             (1.0.7.30).</li>
         <li>🦌&nbsp;<b>27 neue Emojis</b> – 🤶 ⛪ 🌥️ 😆 🪿 😋 🛑 🍴 🏔️ 🦌 🍗 🍷 🍽️ 🎁 🐹 👼 ✨ ⛵ 🤗 🌳 😇 🔮 🍵 🥐 🦉 🐷 🕯️, dazu die Flagge von
             Kuwait 🇰🇼 (1.0.7.34).</li>
-        <li>👋&nbsp;<b>Gruß-Karte und Netzfrequenz</b> – eine Karte auf dem SENDEN-Schirm grüßt je nach
-            Tageszeit mit Locator, Datum, laufender Uhrzeit und Vorname. Wer zu Hause die Netzfrequenz
-            misst, bringt sie per MQTT auf die neue Kachel <b>Netz</b>, in den Gruß und als eigenen Kanal
+        <li>👋&nbsp;<b>Gruß-Karte und Stromnetz-Frequenz</b> – eine Karte auf dem SENDEN-Schirm grüßt je nach
+            Tageszeit mit Locator, Datum, laufender Uhrzeit und Vorname. Wer zu Hause mit einem eigenen Messgerät
+            die Frequenz des Stromnetzes misst (die 50 Hz aus der Steckdose), bringt sie per MQTT auf die neue Kachel <b>Netz</b>, in den Gruß und als eigenen Kanal
             nach aprs.fi (1.0.7.16–1.0.7.21).</li>
       </ul>
       <p class="muted" style="margin-top:6px; font-size:0.9em">Alles Frühere steht unten in der
@@ -475,7 +475,7 @@
               gehen auf Wunsch alle 30&nbsp;Minuten als APRS-Telemetrie an den MeshCom-Server
               (<code>--tele on</code>, ab Werk aus);
               Positionsbake mit eigenem APRS-Symbol und Kommentar.</li>
-          <li><b>Netzfrequenz vom eigenen Messer</b> – die Kachel <b>Netz</b> zeigt den Wert aus dem
+          <li><b>Frequenz des Stromnetzes (50 Hz)</b> – wer sie zu Hause selbst misst: Die Kachel <b>Netz</b> zeigt den Wert aus dem
               eigenen MQTT-Broker, färbt sich bei Abweichungen gelb oder rot und führt per Langdruck zu
               den letzten sechs Messungen. Einrichten auf der Webseite oder mit <code>--netz</code>.</li>
           <li><b>Webseite der Uhr</b> – <code>--web on</code>: Status, Meldungen lesen und senden,
@@ -608,7 +608,7 @@
               Browser läuft auch bei dunklem Schirm mit vollem Tempo.</li>
           <li><b>1.0.7.40</b> – 300 statt 100 Meldungen auf Uhr und Webseite, „Anzeige je Reiter“ mit den Stufen 10, 20,
               30, 50, 100, 150, 200 und 300, schnellere Meldungsseite, neues Emoji 😩 (158 Emojis, 33 Flaggen).</li>
-          <li><b>1.0.7.38</b> – Netzfrequenz: längere Pausen, solange der eigene Broker nicht erreichbar ist; <code>--gps</code>
+          <li><b>1.0.7.38</b> – Stromnetz-Frequenz (50 Hz): längere Pausen, solange der eigene Broker nicht erreichbar ist; <code>--gps</code>
               zeigt bei Versuchen ohne Fix, wie lange der Empfänger wirklich gesucht hat.</li>
           <li><b>1.0.7.37</b> – GPS-Bahndaten (AssistNow) werden wieder täglich geholt; <code>--info</code> und die Webseite der
               Uhr zeigen, wenn sie überfällig sind.</li>
@@ -629,7 +629,7 @@
           <li><b>1.0.7.29</b> – Fürs Festessen und den Winter: 🏔️ 🦌 🍗 🍷 🍽️ (142 Emojis, 33 Flaggen).</li>
           <li><b>1.0.7.27</b> – Weihnachtskarte auf dem SENDEN-Schirm (nur im Dezember).</li>
           <li><b>1.0.7.26</b> – Weihnachtsausgabe: 🎁 🐹 👼 ✨ ⛵ (137 Emojis, 33 Flaggen).</li>
-          <li><b>1.0.7.16–1.0.7.21</b> – Kachel und Einzelheiten zur Netzfrequenz über MQTT, eigener Kanal
+          <li><b>1.0.7.16–1.0.7.21</b> – Kachel und Einzelheiten zur Frequenz des Stromnetzes (50 Hz) über MQTT, eigener Kanal
               auf aprs.fi; Gruß-Karte mit Locator, Ortszeit und Vorname.</li>
           <li><b>1.0.7.6–1.0.7.15</b> – Uhrchip hält die Zeit im Nachtschlaf; Sendefrist wartet auf freien
               Funk; Langdruck ab 0,6&nbsp;s; genauere Absturzberichte in <code>--info</code>;
@@ -807,14 +807,25 @@
           eingegrenzt. Teilen sich mehrere Boards denselben Chip, hilft die
           <b>serielle Konsole</b> (Schritt&nbsp;3) bei der eindeutigen Erkennung.
         </p>
+        <p class="muted">
+          Das Gerät wartet dabei im <b>Flash-Modus</b>: Seine Firmware steht, der
+          <b>Bildschirm bleibt dunkel</b>. Das ist normal. „Stoppen“ startet es neu.
+          Die Ausgabe der Firmware zeigt die Konsole in Schritt&nbsp;3, sie öffnet
+          sich hier auf der Seite und nicht in einem eigenen Fenster.
+        </p>
         <div class="adv-row">
           <button class="btn btn-primary" id="adv-connect">🔌 Verbinden &amp; auslesen</button>
           <button class="btn btn-stop" id="adv-disconnect">⏹ Stoppen</button>
+        </div>
+        <p class="adv-status" id="adv-connect-status" role="status"></p>
+        <div class="adv-row" id="adv-next" hidden>
+          <button class="btn btn-primary" id="adv-to-console">▶ Weiter zur Konsole</button>
         </div>
         <div class="adv-detect">
           <dl id="adv-info" class="adv-info" hidden></dl>
           <div id="adv-gallery" class="adv-gallery" hidden></div>
         </div>
+        <pre class="adv-log" id="adv-connect-log" aria-label="Protokoll vom Verbinden"></pre>
         <p class="muted adv-nrf-note">
           <b>Hinweis nRF52-Boards</b> (RAK4631, Lilygo T-Echo, Heltec T114):
           Diese sprechen kein esptool-Protokoll und können hier
@@ -865,10 +876,19 @@
           Liest die Ausgabe der laufenden Firmware. Läuft bereits MeshCom,
           fragt <b>„ℹ Board abfragen“</b> per <code>--info</code> die
           <b>HWID</b> ab – damit ist das Modul <b>eindeutig</b> bestimmt
-          (Foto oben wird bestätigt). Bitte vorher oben <b>„Stoppen“</b>,
-          falls noch verbunden – der Port kann nur einmal gleichzeitig
-          genutzt werden.
+          (Foto oben wird bestätigt). Beim Start der Konsole startet das Gerät neu.
+          <b>„Als Datei speichern“</b> legt den ganzen Text als <code>.txt</code>
+          ab. Bitte vor dem Weitergeben durchsehen: Es können Rufzeichen,
+          Standort oder WLAN-Name darin stehen.
         </p>
+        <div class="alert alert-info">
+          <strong>💡 Den ganzen Start mitlesen:</strong> Ein Neustart mit <code>--REBOOT</code>
+          <b>trennt die Verbindung nicht</b>. So siehst du den kompletten Bootvorgang ab der ersten
+          Zeile, mit dem Grund des Neustarts, und kannst ihn danach als Datei speichern. Dafür gibt es den Knopf
+          <b>„Neustart mitlesen“</b>. Die <b>RST-Taste</b> dagegen und das Aus- und Einschalten
+          <b>brechen die Verbindung ab</b>: Bis das Terminal wieder verbunden ist, sind die ersten Zeilen
+          schon vorbei. Das gilt in jedem Terminalprogramm.
+        </div>
         <div class="adv-row">
           <label class="field">
             <span class="field-label">Baudrate</span>
@@ -882,7 +902,9 @@
           <div class="adv-row adv-grow adv-con-buttons">
             <button class="btn btn-primary" id="adv-con-start">▶ Konsole starten</button>
             <button class="btn btn-ghost" id="adv-con-info" disabled title="Sendet --info an die MeshCom-Firmware und liest die HWID für die eindeutige Board-Erkennung">ℹ Board abfragen</button>
+            <button class="btn btn-ghost" id="adv-con-reboot" disabled title="Sendet --REBOOT, die Verbindung bleibt dabei bestehen">↻ Neustart mitlesen</button>
             <button class="btn btn-stop" id="adv-con-stop">⏹ Stoppen</button>
+            <button class="btn btn-ghost" id="adv-con-save" disabled>💾 Als Datei speichern</button>
             <button class="btn btn-ghost" id="adv-con-clear">Leeren</button>
           </div>
         </div>
@@ -961,6 +983,6 @@
   </footer>
 
   <script src="app.js?v=20261115"></script>
-  <script type="module" src="advanced.js"></script>
+  <script type="module" src="advanced.js?v=20261229"></script>
 </body>
 </html>
