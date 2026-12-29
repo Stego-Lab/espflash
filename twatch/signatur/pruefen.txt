@@ -1,0 +1,29 @@
+#!/bin/sh
+# Prueft die beiden Unterschriften einer firmware.bin der MeshCom Watch, nur mit OpenSSL (ab 3.5) und Bordmitteln.
+# Aufruf: sh pruefen.txt firmware.bin        (oe3lcr-ecdsa.pub und oe3lcr-mldsa.pub im selben Ordner)
+set -eu
+datei=${1:?Aufruf: sh pruefen.txt firmware.bin}
+hier=$(cd "$(dirname "$0")" && pwd)
+t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
+
+gesamt=$(($(wc -c < "$datei")))
+[ "$gesamt" -gt 3456 ] || { echo "Datei zu kurz"; exit 1; }
+abbild=$((gesamt - 3456))                                  # 3328 Byte ML-DSA-Block + 128 Byte Anhang
+tail -c 128 "$datei" > "$t/anhang"
+tail -c 3456 "$datei" | head -c 3328 > "$t/block"
+[ "$(head -c 8 "$t/anhang")" = MCWSIG01 ] || { echo "kein Anhang: nicht signiert"; exit 1; }
+[ "$(head -c 8 "$t/block")" = MCWSIGQ1 ] || { echo "kein ML-DSA-Block: nur einfach signiert"; exit 1; }
+
+# 1. ECDSA P-256 mit SHA-256 ueber Abbild und Block
+derlen=$(od -An -tu1 -j9 -N1 "$t/anhang" | tr -d ' ')
+tail -c +17 "$t/anhang" | head -c "$derlen" > "$t/ecdsa.der"
+head -c $((gesamt - 128)) "$datei" | openssl dgst -sha256 -verify "$hier/oe3lcr-ecdsa.pub" -signature "$t/ecdsa.der" \
+  > /dev/null 2>&1 && echo "ECDSA P-256: gueltig" || { echo "ECDSA P-256: UNGUELTIG"; exit 1; }
+
+# 2. ML-DSA-65 ueber Laenge (4 Byte, little endian) und SHA-512 des Abbilds, Kontext MCW-OTA-1
+{ tail -c +13 "$t/block" | head -c 4; head -c "$abbild" "$datei" | openssl dgst -sha512 -binary; } > "$t/botschaft"
+tail -c +17 "$t/block" | head -c 3309 > "$t/mldsa.sig"
+openssl pkeyutl -verify -pubin -inkey "$hier/oe3lcr-mldsa.pub" -rawin -in "$t/botschaft" -sigfile "$t/mldsa.sig" \
+  -pkeyopt context-string:MCW-OTA-1 > /dev/null 2>&1 && echo "ML-DSA-65:   gueltig" || { echo "ML-DSA-65:   UNGUELTIG"; exit 1; }
+
+echo "Beide Unterschriften gueltig, Abbild $abbild Byte."

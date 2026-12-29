@@ -184,6 +184,46 @@
       </ul>
     </section>
 
+    <section class="card" id="signatur" data-fw="twatch-s3-plus" hidden>
+      <h2>🔐 Ist das Update echt? Deine Uhr prüft es selbst</h2>
+      <p style="margin:0">Immer wieder kapern Angreifer fremde Software-Projekte und verteilen darüber Schadprogramme. Damit das
+        hier nicht passiert, spielt die Uhr über WLAN nur Updates ein, die zwei digitale Siegel tragen. Das Video zeigt in gut
+        einer Minute, wie das funktioniert, ganz ohne Vorwissen.</p>
+      <video controls playsinline preload="none" poster="twatch/signatur/update-signatur.jpg" width="1920" height="1080"
+             style="display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:14px;border-radius:10px;border:1px solid var(--border);background:#0d1117">
+        <source src="twatch/signatur/update-signatur.mp4" type="video/mp4">
+      </video>
+      <p class="muted" style="margin:6px 0 0; font-size:0.88em">77 Sekunden, mit Untertiteln · Stimme: KI-generiert</p>
+      <ul class="changelog" style="margin-top:14px">
+        <li><b>Was ein Siegel beweist:</b> Das Update kommt von hier, und unterwegs hat niemand etwas daran verändert.</li>
+        <li><b>Warum zwei:</b> Das eine Verfahren (ECDSA) ist seit Jahren erprobt, das andere (<b>ML-DSA</b>) soll auch
+            Quantenrechnern standhalten. Ein Fälscher müsste beide knacken.</li>
+        <li><b>Was du tun musst:</b> nichts. Die Uhr prüft bei jedem Update über WLAN von selbst.</li>
+      </ul>
+      <details class="fold">
+        <summary><span class="fold-head"><b>❓ Häufige Fragen dazu</b>
+          <span class="fold-teaser">Ablehnung · eigene Firmware · ältere Uhren · Flashen per Kabel</span></span></summary>
+        <ul class="changelog">
+          <li><b>Was passiert, wenn ein Siegel nicht passt?</b> Die Uhr verwirft die Datei und nennt den Grund am Update-Schirm. Die
+              bisherige Firmware läuft weiter, Einstellungen und Meldungen bleiben. Meist genügt es, noch einmal zu laden.</li>
+          <li><b>Kann ich noch eigene Firmware aufspielen?</b> Ja, per USB-Kabel geht jedes Abbild.</li>
+          <li><b>Auf meiner Uhr läuft noch eine ältere Version.</b> Einfach wie gewohnt aktualisieren. Ab 1.0.7.42 prüft die Uhr
+              dann jedes weitere Update.</li>
+          <li><b>Und beim Flashen hier im Browser?</b> Am Kabel prüft die Uhr die Siegel nicht. Dort schützt dich die verschlüsselte
+              Verbindung zu dieser Seite: Achte auf <code>https://www.craith.cloud</code>.</li>
+          <li><b>Was ist ML-DSA?</b> Ein neues Verfahren für digitale Unterschriften, 2024 vom US-Institut NIST als Norm FIPS&nbsp;204
+              veröffentlicht. Es ist so gebaut, dass auch ein künftiger Quantenrechner die Unterschrift nicht fälschen können soll. Das
+              bekanntere ML-KEM ist damit verwandt, tauscht aber Schlüssel aus und kann nicht unterschreiben.</li>
+          <li><b>Ist das Update damit geheim?</b> Nein, jeder kann es herunterladen und ansehen. Das Siegel beweist die Herkunft, es
+              versteckt nichts.</li>
+        </ul>
+      </details>
+      <p style="margin:24px 0 6px">
+        <a class="btn btn-blue" href="twatch/signatur.html#technik" target="_blank" rel="noopener"
+           style="text-decoration:none">🔧 So ist es technisch gelöst</a>
+      </p>
+    </section>
+
     <section class="card" data-fw="twatch-s3-plus" hidden>
       <h2>Diese Firmware: MeshCom Watch v1.0.7.42<br>für die LilyGo T-Watch-S3-Plus <i>und</i> T-Watch-S3</h2>
       <p class="muted">Stand 2026-12-29 · für LilyGo T-Watch-S3-Plus und T-Watch-S3 (ESP32-S3) · OE3LCR</p>
@@ -281,7 +321,8 @@
       <p class="muted" style="margin-top:18px"><b>🆕&nbsp;Zuletzt dazugekommen</b></p>
       <ul class="changelog">
         <li>🔐&nbsp;<b>Nur noch unterschriebene Updates</b> – jedes Update trägt zwei digitale Unterschriften, eine davon mit
-            einem Verfahren, das auch Quantenrechnern standhalten soll. Ab dieser Version nimmt die Uhr über Funk nichts anderes mehr an.
+            ML-DSA, einem Verfahren, das auch Quantenrechnern standhalten soll. Ab dieser Version nimmt die Uhr über WLAN nichts anderes mehr an
+            (<a href="#signatur">Video dazu</a>).
             Einzustellen ist nichts, per Kabel geht weiterhin jedes Abbild (1.0.7.42).</li>
         <li>✉️&nbsp;<b>300 Meldungen im Blick</b> – die Uhr hält jetzt die neuesten 300 statt 100 Meldungen bereit, und auf
             ihrer Webseite reicht „Anzeige je Reiter“ von 10 bis 300. Die Seite lädt dabei deutlich schneller. Dazu das
@@ -916,7 +957,7 @@
       <a href="https://github.com/icssw-org/MeshCom-Firmware" target="_blank" rel="noopener">MeshCom</a>
       (<a href="https://icssw.org" target="_blank" rel="noopener">icssw.org</a>)
     </p>
-    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-29 16:08 (CET)</p>
+    <p class="muted">© craith.cloud · 73! 📡 · Stand 2026-12-29 17:43 (CET)</p>
   </footer>
 
   <script src="app.js?v=20261115"></script>
