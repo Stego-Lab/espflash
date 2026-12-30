@@ -1,4 +1,4 @@
 {
-  "version": "1.0.7.42",
-  "notes": "Updates nur noch mit zwei gueltigen Unterschriften, Hochladen bei dunklem Schirm schneller"
+  "version": "1.0.7.43",
+  "notes": "Sicherung wird in einem Zug gespeichert, Konsole zeigt Meldungen lesbar"
 }

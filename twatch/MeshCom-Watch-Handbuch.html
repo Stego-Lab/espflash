@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Handbuch 1.0.7.42</title>
+  <title>MeshCom Watch — Handbuch 1.0.7.43</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -185,9 +185,9 @@ h1 { border-bottom-color: var(--blau-hell); }
   <div class="deckblatt-unter">LilyGo T-Watch-S3-Plus · Amateurfunk über LoRa 433 MHz</div>
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
-    <tr><td>Firmware</td><td>1.0.7.42</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.43</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>29.12.2026</td></tr>
+    <tr><td>Stand</td><td>30.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -199,7 +199,7 @@ h1 { border-bottom-color: var(--blau-hell); }
 
 <div class="umbruch"></div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Handbuch 1.0.7.42</h1>
+<h1 class="title">MeshCom Watch — Handbuch 1.0.7.43</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -370,17 +370,19 @@ Beleuchtung ist an</a></li>
 <li><a href="#die-karte-wird-sofort-rot" id="toc-die-karte-wird-sofort-rot"><span class="toc-section-number">10.3</span> Die Karte wird sofort
 rot</a></li>
 <li><a href="#kein-empfang" id="toc-kein-empfang"><span class="toc-section-number">10.4</span> Kein Empfang</a></li>
-<li><a href="#kein-wetter-kein-gateway-obwohl-das-wlan-verbunden-ist" id="toc-kein-wetter-kein-gateway-obwohl-das-wlan-verbunden-ist"><span class="toc-section-number">10.5</span> Kein Wetter, kein Gateway, obwohl
+<li><a href="#empfang-in-der-konsole-mitlesen" id="toc-empfang-in-der-konsole-mitlesen"><span class="toc-section-number">10.5</span> Empfang in der Konsole
+mitlesen</a></li>
+<li><a href="#kein-wetter-kein-gateway-obwohl-das-wlan-verbunden-ist" id="toc-kein-wetter-kein-gateway-obwohl-das-wlan-verbunden-ist"><span class="toc-section-number">10.6</span> Kein Wetter, kein Gateway, obwohl
 das WLAN verbunden ist</a></li>
-<li><a href="#die-uhr-lädt-am-kabel-nicht" id="toc-die-uhr-lädt-am-kabel-nicht"><span class="toc-section-number">10.6</span> Die Uhr lädt am Kabel
+<li><a href="#die-uhr-lädt-am-kabel-nicht" id="toc-die-uhr-lädt-am-kabel-nicht"><span class="toc-section-number">10.7</span> Die Uhr lädt am Kabel
 nicht</a></li>
-<li><a href="#ein-update-hat-den-stand-zurückgesetzt" id="toc-ein-update-hat-den-stand-zurückgesetzt"><span class="toc-section-number">10.7</span> Ein Update hat den Stand
+<li><a href="#ein-update-hat-den-stand-zurückgesetzt" id="toc-ein-update-hat-den-stand-zurückgesetzt"><span class="toc-section-number">10.8</span> Ein Update hat den Stand
 zurückgesetzt</a></li>
-<li><a href="#die-uhr-zeigt-1200-oder-eine-alte-zeit" id="toc-die-uhr-zeigt-1200-oder-eine-alte-zeit"><span class="toc-section-number">10.8</span> Die Uhr zeigt 12:00 (oder eine
+<li><a href="#die-uhr-zeigt-1200-oder-eine-alte-zeit" id="toc-die-uhr-zeigt-1200-oder-eine-alte-zeit"><span class="toc-section-number">10.9</span> Die Uhr zeigt 12:00 (oder eine
 alte Zeit)</a></li>
-<li><a href="#was-ist-zuletzt-schiefgegangen-seit-1.0.6.58" id="toc-was-ist-zuletzt-schiefgegangen-seit-1.0.6.58"><span class="toc-section-number">10.9</span> Was ist zuletzt schiefgegangen?
+<li><a href="#was-ist-zuletzt-schiefgegangen-seit-1.0.6.58" id="toc-was-ist-zuletzt-schiefgegangen-seit-1.0.6.58"><span class="toc-section-number">10.10</span> Was ist zuletzt schiefgegangen?
 (seit 1.0.6.58)</a></li>
-<li><a href="#befehle-aus-der-meshcom-firmware-seit-1.0.6.58" id="toc-befehle-aus-der-meshcom-firmware-seit-1.0.6.58"><span class="toc-section-number">10.10</span> Befehle aus der MeshCom-Firmware
+<li><a href="#befehle-aus-der-meshcom-firmware-seit-1.0.6.58" id="toc-befehle-aus-der-meshcom-firmware-seit-1.0.6.58"><span class="toc-section-number">10.11</span> Befehle aus der MeshCom-Firmware
 (seit 1.0.6.58)</a></li>
 </ul></li>
 <li><a href="#anhang" id="toc-anhang"><span class="toc-section-number">11</span> Anhang</a>
@@ -435,7 +437,7 @@ weiterentwickelt von <strong>Christian Raith (OE3LCR)</strong>. Die
 Bedienung ist eigenständig, der Funk-Kern wird vom Ursprungsprojekt
 nachgezogen. Beide Teile stehen unter MIT-Lizenz.</p>
 <p>Die Uhr trägt deshalb <strong>zwei Versionsnummern</strong>: die
-eigene (1.0.7.42) und die des Standes, auf dem sie aufsetzt (SMashCom42
+eigene (1.0.7.43) und die des Standes, auf dem sie aufsetzt (SMashCom42
 42.0.3.1). Beide stehen auf dem Info-Schirm.</p>
 <h2 data-number="1.3" id="wie-dieses-handbuch-zu-lesen-ist"><span class="header-section-number">1.3</span> Wie dieses Handbuch zu lesen
 ist</h2>
@@ -2799,9 +2801,9 @@ hält eine eigene TCP-Verbindung mit einem Lebenszeichen alle 60
 Sekunden, solange Netz eingeschaltet ist und WLAN besteht.</p>
 </blockquote>
 <h2 data-number="6.7" id="die-uhr-im-browser"><span class="header-section-number">6.7</span> Die Uhr im Browser</h2>
-<p>Die Kachel <strong>Web</strong> (Globus, zweite Kachelseite) startet
-einen kleinen Webserver auf der Uhr; sobald er läuft, zeigt der
-Untertext der Kachel die Adresse, die man im Browser eintippt
+<p>Die Kachel <strong>Web</strong> (Globus, auf der ersten Kachelseite
+UHR) startet einen kleinen Webserver auf der Uhr; sobald er läuft, zeigt
+der Untertext der Kachel die Adresse, die man im Browser eintippt
 (<code>--web on</code> tut dasselbe über die Konsole). Der Browser fragt
 nach dem Benutzer <code>admin</code> und dem Update-Kennwort aus dem
 Kapitel <a href="#firmware-aktualisieren">Firmware aktualisieren</a> —
@@ -2812,7 +2814,8 @@ Adresse (etwa am Handy-Hotspot statt daheim) meldest du dich dort einmal
 neu an. Die Seiten: <strong>Status</strong>, <strong>Meldungen</strong>
 (lesen und senden), <strong>Stationen</strong>, <strong>LoRa</strong>,
 <strong>Akku</strong>, <strong>Einstellungen</strong>,
-<strong>Erweitert</strong>, <strong>Hilfe</strong>.</p>
+<strong>Erweitert</strong>, <strong>Hilfe</strong>,
+<strong>Update</strong> (siehe <a href="#firmware-aktualisieren">Firmware aktualisieren</a>).</p>
 <p>Seit 1.0.6.5 nimmt die Uhr Änderungen (Senden, Einstellungen,
 Neustart, Update) nur von ihrer eigenen Seite an. Schickt eine andere
 Webseite im selben Browser ein Formular an die Uhr, antwortet sie mit
@@ -3969,7 +3972,7 @@ Tag Arbeit gekostet hat.</p>
 <h2 data-number="8.5" id="nur-unterschriebene-updates-seit-1.0.7.42"><span class="header-section-number">8.5</span> Nur unterschriebene Updates
 (seit 1.0.7.42)</h2>
 <p>Jedes Update vom Projekt-Server trägt zwei digitale Unterschriften.
-Ab 1.0.7.42 spielt die Uhr über Funk nur noch ein, was damit
+Ab 1.0.7.42 spielt die Uhr über WLAN nur noch ein, was damit
 unterschrieben ist. Das gilt für den Update-Schirm, die App und das
 Hochladen im Browser. Zu tun ist dafür nichts.</p>
 <p>Lehnt die Uhr eine Datei ab, läuft die bisherige Firmware unverändert
@@ -4078,10 +4081,14 @@ Einstellungen, keine Aktionen wie <code>--ping</code> oder
 ein Kennwort-Befehl einen Neustart, steht das im Bericht, und der Knopf
 „Neustart” ist gleich daneben. Eine JSON-Sicherung aus 1.0.3.125 wird
 weiterhin angenommen. War das Senden beim Sichern gesperrt, ist es das
-nach dem Zurückspielen auch (seit 1.0.7.30). Vor einem Flash über den
-Browser-Flasher trotzdem sichern: seit 7. September 2026 bleiben die
-Einstellungen dabei zwar stehen (siehe unten), mit angehaktem „Erase
-device” sind sie aber weg.</p>
+nach dem Zurückspielen auch (seit 1.0.7.30). Seit 1.0.7.43 speichert die
+Uhr beim Zurückspielen alles in einem Zug am Ende; davor dauerte eine
+volle Sicherung rund 30 Sekunden, und die Uhr konnte dabei neu starten.
+War der Digipeater beim Sichern an, bleibt er es auch dann, wenn das
+Senden gerade gesperrt ist (leerer Akku, Sendeleistung 0). Vor einem
+Flash über den Browser-Flasher trotzdem sichern: seit 7. September 2026
+bleiben die Einstellungen dabei zwar stehen (siehe unten), mit
+angehaktem „Erase device” sind sie aber weg.</p>
 <p><strong>Dasselbe über die USB-Konsole (seit 1.0.3.132):</strong>
 <code>--exportSET</code> gibt die Einstellungen als fertige
 Konsolenbefehle aus, eine Zeile je Wert
@@ -4558,6 +4565,20 @@ Hand aus — so lässt sich in zehn Sekunden messen, ob der Soft-Weg an
 einem bestimmten Port wirkt. Ehrlich gesagt: Die Physik (weicher Port
 unter Startlast) können die Stufen nur abfedern.</p>
 <h1 data-number="10" id="fehlersuche"><span class="header-section-number">10</span> Fehlersuche</h1>
+<blockquote>
+<p>💡 <strong>Den ganzen Start mitlesen und speichern:</strong> Ein
+Neustart mit <code>--REBOOT</code> <strong>trennt die USB-Verbindung
+nicht</strong>. Die serielle Konsole läuft weiter und zeigt den
+kompletten Bootvorgang ab der ersten Zeile, mit dem Grund des Neustarts
+(<code>rst:…</code>), und der Text lässt sich danach speichern.
+<strong>RST-Taste</strong> und Aus- und Einschalten (Krone länger als
+sechs Sekunden) brechen die Verbindung dagegen ab: Die Uhr startet ohne
+Wartezeit, und bis das Terminal wieder verbunden ist, sind die ersten
+Zeilen schon vorbei. Das gilt in jedem Terminalprogramm. Auf der
+Flashpage gibt es dafür im Experten-Modus unter „Serielle Konsole“ die
+Knöpfe <strong>„Neustart mitlesen“</strong> und <strong>„Als Datei
+speichern“</strong>.</p>
+</blockquote>
 <h2 data-number="10.1" id="der-schirm-bleibt-schwarz-die-beleuchtung-ist-an"><span class="header-section-number">10.1</span> Der Schirm bleibt schwarz, die
 Beleuchtung ist an</h2>
 <p>Die Uhr startet gerade. Der Startvorgang dauert einige Sekunden, weil
@@ -4596,7 +4617,20 @@ steht. Steht dort „HOERT NICHT“, startet die Uhr den Empfang von selbst
 neu (zuerst nach einer Sekunde, dann in wachsendem Abstand bis zu einer
 Minute); die Zeile zählt mit, wie oft das nötig war. „sendet gerade“ ist
 kein Fehler.</p>
-<h2 data-number="10.5" id="kein-wetter-kein-gateway-obwohl-das-wlan-verbunden-ist"><span class="header-section-number">10.5</span> Kein Wetter, kein Gateway,
+<h2 data-number="10.5" id="empfang-in-der-konsole-mitlesen"><span class="header-section-number">10.5</span> Empfang in der Konsole
+mitlesen</h2>
+<p>Jede empfangene Meldung steht seit 1.0.7.43 als lesbare Zeile in der
+Konsole (hier mit Testrufzeichen):</p>
+<pre><code>[LoRa RX] Text A5000001 von OE0AAA-1 ueber OE0AAA-2 an 20: Guten Morgen
+[LoRa RX] Quittung A5000002 fuer A5000001 (Gateway)
+&lt;&lt; GATE: Text A5000003 von OE0AAA-3 an *: Servus aus dem Netz</code></pre>
+<p><code>[LoRa RX]</code> kam über die Antenne,
+<code>&lt;&lt; GATE:</code> über das WLAN vom Server. Umlaute und Emojis
+bleiben, sofern das Terminal UTF-8 anzeigt; alles, was ein Terminal
+nicht darstellen kann, erscheint als Punkt. Wer die ersten und letzten
+Bytes eines Funkrahmens braucht, schaltet sie mit
+<code>--setDEBUG 5</code> zu.</p>
+<h2 data-number="10.6" id="kein-wetter-kein-gateway-obwohl-das-wlan-verbunden-ist"><span class="header-section-number">10.6</span> Kein Wetter, kein Gateway,
 obwohl das WLAN verbunden ist</h2>
 <p>Die Uhr muss dafür Servernamen in Adressen auflösen.
 <code>--info</code> zeigt in der Zeile „Namensaufloesung“ je Ziel
@@ -4609,7 +4643,7 @@ weiter.</p>
 die Uhr nicht senden konnte, weil die Verbindung zum Broker stockte, und
 wie oft sie die Verbindung deshalb selbst getrennt und neu aufgebaut
 hat. Beides sollte im Normalbetrieb bei null stehen.</p>
-<h2 data-number="10.6" id="die-uhr-lädt-am-kabel-nicht"><span class="header-section-number">10.6</span> Die Uhr lädt am Kabel
+<h2 data-number="10.7" id="die-uhr-lädt-am-kabel-nicht"><span class="header-section-number">10.7</span> Die Uhr lädt am Kabel
 nicht</h2>
 <p>Zeigt das Batteriesymbol <strong><code>~</code> statt des
 Ladeblitzes</strong>, ist die USB-Quelle zu schwach und der Ladestrom
@@ -4617,10 +4651,10 @@ wurde auf null geregelt (VINDPM, siehe Kapitel Akku). Kräftigere Quelle
 oder anderes Kabel verwenden; hartnäckige Fälle löst die Krone (länger
 als sechs Sekunden halten, dann neu anstecken). <code>--akku</code>
 zählt mit, wie lange dieser Zustand insgesamt bestand.</p>
-<h2 data-number="10.7" id="ein-update-hat-den-stand-zurückgesetzt"><span class="header-section-number">10.7</span> Ein Update hat den Stand
+<h2 data-number="10.8" id="ein-update-hat-den-stand-zurückgesetzt"><span class="header-section-number">10.8</span> Ein Update hat den Stand
 zurückgesetzt</h2>
 <p>Server und Uhr trugen dieselbe Versionsnummer. Siehe Anhang.</p>
-<h2 data-number="10.8" id="die-uhr-zeigt-1200-oder-eine-alte-zeit"><span class="header-section-number">10.8</span> Die Uhr zeigt 12:00 (oder eine
+<h2 data-number="10.9" id="die-uhr-zeigt-1200-oder-eine-alte-zeit"><span class="header-section-number">10.9</span> Die Uhr zeigt 12:00 (oder eine
 alte Zeit)</h2>
 <p>Die Uhr kennt fünf Zeitquellen, nach ihrem Rang: <strong>NTP</strong>
 über WLAN (bei jedem WLAN-Verbinden und danach stündlich), das
@@ -4650,7 +4684,7 @@ die beste war. Im Log stehen <code>[RTC]</code>,
 <code>[MESH] Systemzeit aus dem Funknetz gestellt</code> und
 <code>[TZ] Zeitquelle seit dem Start</code>. Fehlt alles, hat die Uhr
 weder Fix noch Netz.</p>
-<h2 data-number="10.9" id="was-ist-zuletzt-schiefgegangen-seit-1.0.6.58"><span class="header-section-number">10.9</span> Was ist zuletzt
+<h2 data-number="10.10" id="was-ist-zuletzt-schiefgegangen-seit-1.0.6.58"><span class="header-section-number">10.10</span> Was ist zuletzt
 schiefgegangen? (seit 1.0.6.58)</h2>
 <p>Die Uhr merkt sich die letzten zwölf Fehlerzeilen seit dem Start,
 auch wenn kein Kabel steckt und niemand das Log mitliest.
@@ -4709,7 +4743,7 @@ belegt war</td>
 Speicher, der größte Block und der Tiefstand seit dem Start. Das
 Neustart-Journal trägt seit 1.0.6.58 den Speicherstand kurz vor dem
 Neustart („Heap 31k frei, Block 22k”).</p>
-<h2 data-number="10.10" id="befehle-aus-der-meshcom-firmware-seit-1.0.6.58"><span class="header-section-number">10.10</span> Befehle aus der
+<h2 data-number="10.11" id="befehle-aus-der-meshcom-firmware-seit-1.0.6.58"><span class="header-section-number">10.11</span> Befehle aus der
 MeshCom-Firmware (seit 1.0.6.58)</h2>
 <p>Wer die Befehle der MeshCom-Firmware gewohnt ist, kann einige davon
 unverändert eingeben. Die Uhr führt sie als ihren eigenen Befehl aus und
@@ -4819,7 +4853,7 @@ ob das Netz die Uhr versteht</td>
 </tr>
 <tr>
 <td>Firmware</td>
-<td>1.0.7.42 (Basis SMashCom42 42.0.3.1)</td>
+<td>1.0.7.43 (Basis SMashCom42 42.0.3.1)</td>
 </tr>
 </tbody>
 </table>

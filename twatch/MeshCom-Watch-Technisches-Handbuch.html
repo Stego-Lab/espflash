@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.7.42</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.7.43</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -189,9 +189,9 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.7.42</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.43</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>29.12.2026</td></tr>
+    <tr><td>Stand</td><td>30.12.2026</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -203,7 +203,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.42</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.43</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -8687,9 +8687,16 @@ sucht tagelang an der falschen Stelle.</p>
 selbst gesendete Pakete im <strong>gleichen Format</strong> aus. Das war
 die Voraussetzung, um beide überhaupt vergleichen zu können:</p>
 <pre><code>[LoRa RX]  #2  49 Bytes  RSSI -86.0 dBm  SNR -0.5 dB
+[LoRa RX] HEY 316D10DE von OE3LCR-20 an HG: R6;
 [LoRa HDR] 40 DE 10 6D 31 93 4F 45 33 4C 43 52 2D 32 30 2C (49 Bytes gesamt)
 [LoRa END] 31 33 3B 00 2A 88 0B 0F 23 8A 70 7E (ab Byte 37)
 [MESH] @ von OE3LCR-20 an * (ID 316D10DE, 3 Hops uebrig, weitergereicht, ohne POS)</code></pre>
+<p>Seit 1.0.7.43 baut <code>CR_FunkZeile.h</code> die zweite Zeile
+(E-121): Art, Kennung, Absender, Weg, Ziel und Text statt der rohen
+Bytes; dieselbe Funktion bedient <code>&lt;&lt; GATE:</code> und den
+Funkmitschnitt. <code>[LoRa HDR]</code> und <code>[LoRa END]</code>
+erscheinen erst ab <code>--setDEBUG 5</code>. Die Werte oben sind ein
+Beispiel für den Aufbau, kein zusammenhängender Mitschnitt.</p>
 <p>Kopf und Schwanz in Hex, dazwischen die Auswertung im Klartext. Ohne
 diese Ausgabe wäre der Vergleich zwischen Originalen und Weiterleitungen
 (Kapitel 19.1) nicht möglich gewesen — sie ist kein Beiwerk, sondern das
