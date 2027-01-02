@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MeshCom Watch — Technisches Handbuch 1.0.7.45</title>
+  <title>MeshCom Watch — Technisches Handbuch 1.0.7.46</title>
   <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -189,9 +189,9 @@ a { color: inherit; text-decoration: none; }
   <div class="deckblatt-linie"></div>
   <table class="deckblatt-daten">
     <tr><td>Gerät</td><td>LilyGo T-Watch-S3-Plus (ESP32-S3)</td></tr>
-    <tr><td>Firmware</td><td>1.0.7.45</td></tr>
+    <tr><td>Firmware</td><td>1.0.7.46</td></tr>
     <tr><td>Basis</td><td>SMashCom42 42.0.3.1</td></tr>
-    <tr><td>Stand</td><td>01.01.2027</td></tr>
+    <tr><td>Stand</td><td>02.01.2027</td></tr>
     <tr><td>Verfasser</td><td>Christian Raith, OE3LCR</td></tr>
     <tr><td>Grundlage</td><td>Wolfgang Zelinka, OE3WAS</td></tr>
   </table>
@@ -203,7 +203,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 <header id="title-block-header">
-<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.45</h1>
+<h1 class="title">MeshCom Watch — Technisches Handbuch 1.0.7.46</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -2051,7 +2051,7 @@ dem Info-Schirm erscheinen sie getrennt, dazu die Protokollfassung —
 drei Zeilen, drei verschiedene Fragen:</p>
 <pre><code>SMC42 | FW 1.0.3.0      ← unser Stand
 Basis 42.0.2.9          ← worauf er aufsetzt
-MeshCom 4.41A           ← welche Sprache die Uhr im Netz spricht</code></pre>
+MeshCom 4.42A           ← welche Sprache die Uhr im Netz spricht</code></pre>
 <h2 id="das-format-ist-streng">4.3 ⚠️ Das Format ist streng</h2>
 <p><code>cr_ota_parse_version()</code> verlangt <strong>genau vier rein
 numerische Felder</strong> und weist alles andere ab
@@ -6739,10 +6739,15 @@ Ende des Pfads hoch (<code>CR_MeshCom_BuildHeyUpload()</code>),
 Hop-Zähler und Kennungen im Schwanz bleiben, die Prüfsumme ist neu.
 Passt die Gruppe nicht, geht der Rahmen unverändert. Das Server-Bit hält
 nur beim HEY nicht vom Hochladen ab (<code>CR_GwUp_DarfHoch()</code>);
-was die Uhr selbst aus dem Server gefunkt hat, geht nie wieder hoch. Der
-Nachbarschaftsbericht (<code>@</code> an <code>HN</code>) ist kein HEY
-und geht nie zum Server
-(<code>CR_MeshCom_IstNachbarbericht()</code>).</p>
+was die Uhr selbst aus dem Server gefunkt hat, geht nie wieder hoch.</p>
+<p><strong>Nachbarschaftsbericht (<code>@</code> an <code>HN</code>,
+seit 1.0.7.46 wie v4.42a).</strong> Er ist kein HEY: Er nennt, wen sein
+Absender direkt hört, und wird nie weitergereicht. Als Gateway lädt die
+Uhr den über Funk gehörten Bericht unverändert hoch, wenn der Absender
+eingerichtet ist und der Pfad kein Komma hat
+(<code>CR_GwUp_HnDarfHoch()</code>). Kommt einer vom Server zurück,
+strahlt sie ihn nie ab, sonst läse jeder Empfänger eine falsche
+Direktverbindung heraus. Die Uhr selbst sendet keinen.</p>
 <h2 id="der-positionsteil">18.7 Der Positionsteil</h2>
 <p>Bei Typ <code>!</code> ist der Nutztext kein Freitext, sondern ein
 festes Format:</p>
@@ -8159,10 +8164,14 @@ verbraucht keinen Platz, und die über Funk zurückgehörte eigene
 Abstrahlung wird nicht noch einmal weitergeleitet.</p>
 <p>Bewusst anders als die Vorlage, im Vergleichstest festgehalten: Steht
 das eigene Rufzeichen schon im Quellpfad, strahlt die Uhr nicht ab (die
-Vorlage hängt es ein zweites Mal an). Würde der Pfad mit dem eigenen
-Rufzeichen länger als 119 Zeichen, strahlt die Uhr nicht ab (die Vorlage
-sendet dann einen Pfad, den kein Empfänger mehr zerlegt). Ein Paket ohne
-Endezeichen <code>0x7E</code> strahlt die Uhr nicht ab.</p>
+Vorlage hängt es ein zweites Mal an). Ausnahme seit 1.0.7.46, wie in
+v4.42a: Der Briefkasten des Servers wiederholt eine nummerierte
+Direktmeldung der Uhr selbst (<code>WIR,MBX&gt;ANNA</code>, neue
+Kennung); ist die Uhr zugleich das Gateway der Empfängerin, muss sie
+hinaus (<code>cr_mesh_briefkasten()</code>). Würde der Pfad mit dem
+eigenen Rufzeichen länger als 119 Zeichen, strahlt die Uhr nicht ab (die
+Vorlage sendet dann einen Pfad, den kein Empfänger mehr zerlegt). Ein
+Paket ohne Endezeichen <code>0x7E</code> strahlt die Uhr nicht ab.</p>
 <blockquote>
 <p>⚠️ <strong>Die Reihenfolge ist entscheidend.</strong> Die Quittung
 auf eine empfangene Meldung wird <strong>hinter</strong> der Entdopplung
